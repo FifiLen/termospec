@@ -16,7 +16,7 @@ await usePageSeo("koncesja");
 
     <div class="design-shell pb-[clamp(3.5rem,4.1vw,5rem)]">
       <article v-bind="studioEditable(koncesja.id)" class="rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-white p-[clamp(1.5rem,3.85vw,4.6rem)]">
-        <div class="grid max-w-[64rem] gap-[clamp(1rem,1.3vw,1.55rem)]">
+        <div class="grid gap-[clamp(1rem,1.3vw,1.55rem)]">
           <p
             v-for="paragraph in koncesja.paragraphs"
             :key="paragraph"
@@ -29,7 +29,7 @@ await usePageSeo("koncesja");
         <section
           v-if="koncesja.documents.length"
           aria-labelledby="koncesja-documents-title"
-          class="mt-[clamp(2.25rem,3.4vw,4rem)] max-w-[64rem]"
+          class="mt-[clamp(2.25rem,3.4vw,4rem)]"
         >
           <h2
             id="koncesja-documents-title"
