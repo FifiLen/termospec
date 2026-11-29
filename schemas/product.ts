@@ -49,6 +49,7 @@ export const productCatalogueCategorySlugs = [
   "",
   "agregaty-chlodnicze",
   "chlodnice-powietrza",
+  "wymienniki-ciepla",
   "parowniki",
   "chlodnice-wyparne-wody",
   "systemy-redukcji-cisnienia",

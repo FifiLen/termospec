@@ -85,11 +85,19 @@ categories:
         kind: description
     groups: []
   - number: "03"
+    label: Wymienniki ciepła
+    slug: wymienniki-ciepla
+    render:
+      src: /images/products/catalogue-renders/wymienniki-ciepla-rdzen-rurowy.jpg
+      alt: Przemysłowy wymiennik ciepła Termospec z widocznym rdzeniem rurowym
+    entries: []
+    groups: []
+  - number: "04"
     label: Parowniki
     slug: parowniki
     entries: []
     groups:
-      - number: 03A
+      - number: 04A
         label: Parowniki powietrza
         slug: parowniki-powietrza
         render:
@@ -97,7 +105,7 @@ categories:
           alt: Parownik powietrza bezpośredniego działania Termospec
         entries:
           - { id: parowniki-powietrza-ts-pb, label: Typoszereg TS-150/PB – TS/PB-900, kind: series }
-      - number: 03B
+      - number: 04B
         label: Parowniki wodne
         slug: parowniki-wodne
         render:
@@ -105,7 +113,7 @@ categories:
           alt: Parownik wodny Termospec
         entries:
           - { id: parowniki-wodne-ts-pp, label: Typoszereg TS-150/PP – TS/PP-900, kind: series }
-  - number: "04"
+  - number: "05"
     label: Chłodnice wyparne wody
     slug: chlodnice-wyparne-wody
     render:
@@ -119,7 +127,7 @@ categories:
         label: Inne moce w zakresie 100–1000 kW, według indywidualnych potrzeb klienta
         kind: description
     groups: []
-  - number: "05"
+  - number: "06"
     label: Systemy redukcji ciśnienia
     slug: systemy-redukcji-cisnienia
     entries:
@@ -127,7 +135,7 @@ categories:
       - { id: systemy-redukcji-cisnienia-stacje, label: Stacje redukcji ciśnień, kind: description }
       - { id: systemy-redukcji-cisnienia-podajnik-pompowy, label: Trójkomorowy podajnik pompowy (6–35 MW), kind: description }
     groups: []
-  - number: "06"
+  - number: "07"
     label: Zbiorniki ciśnieniowe
     slug: zbiorniki-cisnieniowe
     render:
@@ -136,12 +144,15 @@ categories:
     entries:
       - { id: zbiorniki-cisnieniowe-skraplacze, label: Skraplacze o mocy 10–4000 kW, kind: description }
       - id: zbiorniki-cisnieniowe-parowniki
-        label: Parowniki — przejdź do kategorii 03
+        label: Parowniki — przejdź do kategorii 04
         kind: description
         targetSlug: parowniki
-      - { id: zbiorniki-cisnieniowe-wymienniki-ciepla, label: Wymienniki ciepła, kind: description }
+      - id: zbiorniki-cisnieniowe-wymienniki-ciepla
+        label: Wymienniki ciepła — przejdź do kategorii 03
+        kind: description
+        targetSlug: wymienniki-ciepla
     groups: []
-  - number: "07"
+  - number: "08"
     label: Systemy sterownicze
     slug: systemy-sterownicze
     note: do dalszej rozbudowy
@@ -150,7 +161,7 @@ categories:
       alt: System sterowniczy Termospec
     entries: []
     groups: []
-  - number: "08"
+  - number: "09"
     label: Wentylatory
     slug: wentylatory
     note: do dalszej rozbudowy
@@ -159,7 +170,7 @@ categories:
       alt: Wentylator przemysłowy Termospec
     entries: []
     groups: []
-  - number: "09"
+  - number: "10"
     label: Inne
     slug: inne
     entries:

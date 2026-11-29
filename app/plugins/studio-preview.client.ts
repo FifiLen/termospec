@@ -3,6 +3,7 @@ import { aboutSchema } from "~~/schemas/about";
 import { companySchema } from "~~/schemas/company";
 import { fundingSchema } from "~~/schemas/funding";
 import { homeSchema } from "~~/schemas/home";
+import { koncesjaSchema } from "~~/schemas/koncesja";
 import { rodoSchema } from "~~/schemas/rodo";
 import { seoSchema } from "~~/schemas/seo";
 import { serviceSchema, type ServiceContent } from "~~/schemas/service";
@@ -12,6 +13,7 @@ import type { AboutContent } from "~/composables/useAbout";
 import type { CompanyContent } from "~/composables/useCompany";
 import type { FundingContent } from "~/composables/useFunding";
 import type { HomeContent } from "~/composables/useHome";
+import type { KoncesjaContent } from "~/composables/useKoncesja";
 import type { RodoContent } from "~/composables/useRodo";
 import type { SeoContent } from "~/composables/usePageSeo";
 import type { StudioHost } from "~~/types/studio";
@@ -33,6 +35,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   const studioSeo = useState<SeoContent | null>("studio-seo", () => null);
   const studioFunding = useState<FundingContent | null>("studio-funding", () => null);
   const studioRodo = useState<RodoContent | null>("studio-rodo", () => null);
+  const studioKoncesja = useState<KoncesjaContent | null>("studio-koncesja", () => null);
   const studioServices = useState<ServiceContent[] | null>("studio-services", () => null);
 
   let refreshTimer: number | undefined;
@@ -57,6 +60,7 @@ export default defineNuxtPlugin((nuxtApp) => {
       studioSeo.value = null;
       studioFunding.value = null;
       studioRodo.value = null;
+      studioKoncesja.value = null;
       studioServices.value = null;
       return;
     }
@@ -120,6 +124,12 @@ export default defineNuxtPlugin((nuxtApp) => {
       const rodo = rodoSchema.safeParse(rodoDocument);
       if (rodo.success && typeof rodoDocument?.id === "string") {
         studioRodo.value = { ...rodo.data, id: rodoDocument.id };
+      }
+
+      const koncesjaDocument = documents.find((document) => document.fsPath === "koncesja.yml");
+      const koncesja = koncesjaSchema.safeParse(koncesjaDocument);
+      if (koncesja.success && typeof koncesjaDocument?.id === "string") {
+        studioKoncesja.value = { ...koncesja.data, id: koncesjaDocument.id };
       }
 
       const serviceResults = documents

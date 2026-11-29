@@ -1,9 +1,9 @@
 hero:
   slides:
     - title: |-
-        Systemy dla górnictwa
-        i przemysłu.
-      lead: Projektujemy i produkujemy rozwiązania techniczne przeznaczone do pracy w wymagających warunkach podziemnych.
+        Systemy klimatyzacji
+        dla górnictwa i przemysłu.
+      lead: Tworzymy rozwiązania techniczne przeznaczone do pracy w wymagających warunkach, zarówno kopalnianych jak i powierzchniowych instalacjach przemysłowych.
       presentation: nakladka
       image:
         alt: Urządzenia chłodnicze i wentylacyjne Termospec w wyrobisku podziemnym
@@ -20,8 +20,8 @@ hero:
         - value: blisko 30 lat
           label: doświadczenia
         - value: 500 MW
-          label: łącznej mocy chłodniczej
-        - value: kopalnie / tunele
+          label: łącznej mocy chłodniczej sprzedanych urządzeń
+        - value: kopalnie / tunele / instalacje przemysłowe
           label: obszary zastosowań
       primaryLink:
         label: zobacz produkty
@@ -30,9 +30,9 @@ hero:
         label: zobacz realizacje
         href: "#realizacje"
     - title: |-
-        Kontrola warunków
-        pracy pod ziemią.
-      lead: Projektujemy i obsługujemy układy klimatyzacji centralnej kopalń oraz systemy redukcji ciśnienia wody.
+        Klimatyzacja centralna kopalń
+        i systemy redukcji ciśnienia wody.
+      lead: Pełna kontrola temperatury, przepływu i ciśnienia wody pod ziemią.
       presentation: nakladka
       image:
         alt: Rurociągi instalacji klimatyzacji centralnej w wyrobisku podziemnym
@@ -49,8 +49,8 @@ hero:
         - value: blisko 30 lat
           label: doświadczenia
         - value: 500 MW
-          label: łącznej mocy chłodniczej
-        - value: kopalnie / tunele
+          label: łącznej mocy chłodniczej sprzedanych urządzeń
+        - value: kopalnie / tunele / instalacje przemysłowe
           label: obszary zastosowań
       primaryLink:
         label: zobacz produkty
@@ -59,9 +59,38 @@ hero:
         label: zobacz realizacje
         href: "#realizacje"
     - title: |-
+        Wysoko wydajne
+        wymienniki ciepła.
+      lead: Oferujemy szeroką gamę wymienników ciepła dla bardzo wymagających warunków pracy i otoczenia.
+      presentation: nakladka
+      image:
+        alt: Wymiennik ciepła Termospec zainstalowany w wyrobisku podziemnym
+        desktop:
+          src: /images/hero/hero-wymienniki-ciepla.jpg
+          position: center center
+        mobile:
+          src: /images/hero/hero-wymienniki-ciepla.jpg
+          position: left center
+      caption:
+        label: ""
+        text: górnictwo / przemysł
+      facts:
+        - value: blisko 30 lat
+          label: doświadczenia
+        - value: 500 MW
+          label: łącznej mocy chłodniczej sprzedanych urządzeń
+        - value: kopalnie / tunele / instalacje przemysłowe
+          label: obszary zastosowań
+      primaryLink:
+        label: zobacz produkty
+        href: /produkty#wymienniki-ciepla
+      secondaryLink:
+        label: zobacz realizacje
+        href: "#realizacje"
+    - title: |-
         Profesjonalna
         obróbka stali.
-      lead: Oferujemy obróbkę skrawaniem, wycinanie i wykrawanie laserowe. Nasz doświadczony zespół i nowoczesne rozwiązania to gwarancja jakości i terminowości realizacji.
+      lead: Oferujemy obróbkę skrawaniem, wycinanie i wykrawanie laserowe, zarówno dla serii, jak i dla pojedynczych elementów.
       presentation: nakladka
       image:
         alt: Obróbka skrawaniem stali na frezarce CNC w zakładzie Termospec
@@ -86,7 +115,7 @@ hero:
         label: zobacz realizacje
         href: "#realizacje"
     - title: Od projektu do utrzymania instalacji.
-      lead: Łączymy zaplecze projektowe, produkcję urządzeń, uruchomienia oraz obsługę serwisową rozwiązań przemysłowych.
+      lead: Łączymy zaplecze projektowe, produkcję urządzeń, uruchomienia oraz obsługę serwisową i poserwisową.
       presentation: nakladka
       image:
         alt: Model techniczny agregatu chłodniczego Termospec przechodzący w gotowe urządzenie
@@ -103,8 +132,8 @@ hero:
         - value: blisko 30 lat
           label: doświadczenia
         - value: 500 MW
-          label: łącznej mocy chłodniczej
-        - value: kopalnie / tunele
+          label: łącznej mocy chłodniczej sprzedanych urządzeń
+        - value: kopalnie / tunele / instalacje przemysłowe
           label: obszary zastosowań
       primaryLink:
         label: zobacz produkty

@@ -40,7 +40,7 @@ export const navigation = [
 
 ## Company Data
 
-The owner-confirmed `koncesja` link is the final page link in the desktop and mobile main navigation, after `kontakt`. `/koncesja` is intentionally empty for now, retaining the shared header/footer and a visually hidden heading. Its search entry contains only the confirmed title; document copy and files remain unauthored.
+The owner-confirmed `koncesja` link is the final page link in the desktop and mobile main navigation, after `kontakt`. `/koncesja` shows the client-supplied concession notice (Dawid Kałużny, 2026-11-25): two paragraphs about concession no. 1/2026 for methane extraction from the „Anna” deposit and a `Dokumenty do pobrania` list of four PDFs (concession, RDOŚ decision, MKiŚ decision, A3 area map). Copy and document list live in the Studio-editable `content/koncesja.yml`; the PDF files are in `public/documents/koncesja/`. The client asked for the same presentation as on the old site, which could not be opened for comparison (TLS certificate error), so the page uses the RODO card pattern.
 
 Company identity and contact details live in the Studio-editable `content/company.yml` (validated by `schemas/company.ts`, served by `/api/content/company`, read through `useCompany`):
 
@@ -255,13 +255,14 @@ The client-confirmed navigation tree is stored in `content/catalogue.yml` and cu
 
 1. `Agregaty chłodnicze` — piston-compressor TS-150–TS-400 models, screw-compressor TS-300–TS-800 models, two-compressor TS-500/600/700 models, high-power TS-990/1200/2000/2500/3000 models, the TS1–TS60 low-power series, and mobile cooling devices marked for later expansion.
 2. `Chłodnice powietrza` — CPO-30/50, CP-250/300/400/500 plus individual 10–1000 kW units.
-3. `Parowniki` — TS-150/PB–TS/PB-900 air series and TS-150/PP–TS/PP-900 water series.
-4. `Chłodnice wyparne wody` — CWW-200/300/450 plus individual 100–1000 kW units.
-5. `Systemy redukcji ciśnienia` — low/high-pressure valves, pressure-reduction stations, and the 6–35 MW three-chamber pump feeder.
-6. `Zbiorniki ciśnieniowe` — 10–4000 kW condensers, a cross-reference to `Parowniki`, and heat exchangers.
-7. `Systemy sterownicze` — marked for later expansion.
-8. `Wentylatory` — marked for later expansion.
-9. `Inne` — cooling points/chilled-water distributors, ventilation dams, and hydrogen-sulfide reduction installations.
+3. `Wymienniki ciepła` — added by the client on 2026-11-25 as the third category, with its own render; no models yet (inquiry empty state).
+4. `Parowniki` — TS-150/PB–TS/PB-900 air series and TS-150/PP–TS/PP-900 water series.
+5. `Chłodnice wyparne wody` — CWW-200/300/450 plus individual 100–1000 kW units.
+6. `Systemy redukcji ciśnienia` — low/high-pressure valves, pressure-reduction stations, and the 6–35 MW three-chamber pump feeder.
+7. `Zbiorniki ciśnieniowe` — 10–4000 kW condensers and cross-references to `Parowniki` and `Wymienniki ciepła`.
+8. `Systemy sterownicze` — marked for later expansion.
+9. `Wentylatory` — marked for later expansion.
+10. `Inne` — cooling points/chilled-water distributors, ventilation dams, and hydrogen-sulfide reduction installations.
 
 This confirmed taxonomy now drives the visible `/produkty` catalogue directly. The older `content/products/*.yml` family records remain available in Nuxt Studio as detailed product-content drafts for later catalogue development, but they no longer replace or reduce the nine-category public index.
 
@@ -342,7 +343,7 @@ Current `/produkty` page state:
 - A published `content/products/*` record with `cataloguePlacement` is attached to its taxonomy location as a compact, closed product disclosure. Opening it reveals the complete inline technical sheet. A category-level record is placed after that category's family list; a group-level record stays inside its group. Nuxt Studio additionally previews placed drafts with a visible `Szkic` marker. The sheet renders only authored fields: title/model code, lead/short description, supplied media, headline specifications, the full technical-data table and notes, descriptive sections, applications, features, components, related devices, service scope, and downloads. The current experimental sheet is treated as a designed full-width technical document: its opening places product identity and headline specifications on one neutral `surface` card beside one primary render, followed by numbered narrative sections and a quiet supporting column. The optional `headerSketch` is one visible but low-opacity technical watermark centered across the complete product document; it does not tile and is never rendered as standalone media below a narrative section. Typographic hierarchy and whitespace organize the content; divider lines are reserved for genuine tabular data.
 - Model and series entries within a category or family are interactive horizontal tabs. The first entry is selected by default, the active label uses a solid burgundy background with white text instead of an underline, and a matching detailed product record is rendered as that tab's panel. While the selected product sheet is in view, its tab row remains sticky below the global header. Selecting another model from a scrolled position replaces the product and smoothly reveals the beginning of its sheet, so the visitor does not need to return manually to the original tab position. Model labels without detailed records remain valid selectors and do not produce placeholder copy.
 - Exact product types are displayed individually. Range-only branches use one compact `Typoszereg` line, and descriptive capabilities such as custom power ranges remain one full-width line instead of appearing as product models.
-- The `Zbiorniki ciśnieniowe` entry for `Parowniki` links to main category `03`, as requested by the client.
+- The `Zbiorniki ciśnieniowe` entries for `Parowniki` and `Wymienniki ciepła` link to main categories `04` and `03`, as requested by the client. A new category slug must also be added to `productCatalogueCategorySlugs` in `schemas/product.ts`.
 - The route uses native Vue/template markup for the catalogue surface instead of Nuxt UI page/dashboard primitives, so the visual rhythm follows the current homepage: white surfaces, thin lines, burgundy accents, square geometry, and strong industrial imagery. The narrow product index uses Nuxt UI `UCollapsible` only as its accessible animated disclosure primitive; category clicks reveal their child navigation without moving the catalogue page.
 - The page intentionally avoids product detail routes, product-card links, product-level purchase/contact CTAs, prices, ratings, carts, and promotional ecommerce badges.
 - Search is diacritic-insensitive and filters the complete hierarchy by main category, subcategory, exact type, series, and descriptive capability. Client brief notes such as `do dalszej rozbudowy` remain editable in `content/catalogue.yml` but are intentionally hidden from the public catalogue, navigation menus, and search index.
@@ -407,7 +408,7 @@ Sources, in index order:
 - `/uslugi` — page intro (`about.profile.servicesIntro`, the same text the page lead shows) and every `services` record: label + intro + untitled sections + closing/CTA as `#<slug>`, titled sections and machines as sub-entries with the service label in the breadcrumb.
 - `/produkty` — every `catalogue.yml` category, group and entry with its own anchor (`#<category>`, `#<group>`, `#<entry id>`); entries include the published product's title, category, lead, short description, applications and features.
 - `/dofinansowania` — the `funding` record: heading plus one entry per project, titled with the project `name`.
-- `/rodo` — the `rodo` record (heading, intro, items); `/koncesja` — title only.
+- `/rodo` — the `rodo` record (heading, intro, items); `/koncesja` — the `koncesja` record (heading, paragraphs, document labels).
 
 Each entry has `id` (route + anchor), `title`, `titles` (breadcrumb) and `level` (breadcrumb depth + 1), the shape `UContentSearch` items are built from in `app.vue`. Published Studio edits reach search after the publish rebuild; Studio drafts are not indexed. Copy hardcoded in Vue templates is not indexed unless it is added to the generator. `tests/search-sections.test.ts` checks that every entry points to an existing route/anchor and that collection edits flow into the index.
 

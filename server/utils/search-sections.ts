@@ -108,9 +108,16 @@ interface SearchRodo {
   items: string[];
 }
 
+interface SearchKoncesja {
+  title: string;
+  paragraphs: string[];
+  documents: Array<{ label: string }>;
+}
+
 export interface SearchSources {
   funding: SearchFunding | null;
   rodo: SearchRodo | null;
+  koncesja: SearchKoncesja | null;
   // SEO description of each page (`content/seo.yml`), keyed by route.
   pageDescriptions: Record<string, string>;
   about: SearchAbout | null;
@@ -308,6 +315,15 @@ const rodoSections = (rodo: SearchRodo | null): SearchSection[] => [
   section("/rodo", rodo?.title ?? "RODO", [], text(rodo?.intro, rodo?.items ?? [])),
 ];
 
+const koncesjaSections = (koncesja: SearchKoncesja | null): SearchSection[] => [
+  section(
+    "/koncesja",
+    koncesja?.title ?? "Koncesja",
+    [],
+    text(koncesja?.paragraphs ?? [], (koncesja?.documents ?? []).map((document) => document.label)),
+  ),
+];
+
 // Page-level entries start with the page's SEO description, which summarises the page.
 const withPageDescription = (entry: SearchSection, description: string | undefined): SearchSection => {
   return entry.level === 1 && description
@@ -322,5 +338,5 @@ export const buildSearchSections = (sources: SearchSources): SearchSection[] => 
   ...productSections(sources.catalogue, sources.products),
   ...fundingSections(sources.funding),
   ...rodoSections(sources.rodo),
-  section("/koncesja", "Koncesja", [], ""),
+  ...koncesjaSections(sources.koncesja),
 ].map((entry) => withPageDescription(entry, sources.pageDescriptions[entry.id]));

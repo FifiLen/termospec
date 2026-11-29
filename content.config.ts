@@ -3,6 +3,7 @@ import { aboutSchema } from './schemas/about'
 import { companySchema } from './schemas/company'
 import { fundingSchema } from './schemas/funding'
 import { homeSchema } from './schemas/home'
+import { koncesjaSchema } from './schemas/koncesja'
 import { productSchema } from './schemas/product'
 import { productTranslationRecordSchema } from './schemas/product-translation'
 import { realizationSchema } from './schemas/realization'
@@ -100,6 +101,11 @@ export default defineContentConfig({
       type: 'data',
       source: 'rodo.yml',
       schema: rodoSchema,
+    }),
+    koncesja: defineCollection({
+      type: 'data',
+      source: 'koncesja.yml',
+      schema: koncesjaSchema,
     }),
     seo: defineCollection({
       type: 'data',

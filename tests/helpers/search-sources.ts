@@ -8,6 +8,7 @@ import { aboutSchema } from "../../schemas/about.ts";
 import { companySchema } from "../../schemas/company.ts";
 import { fundingSchema } from "../../schemas/funding.ts";
 import { homeSchema } from "../../schemas/home.ts";
+import { koncesjaSchema } from "../../schemas/koncesja.ts";
 import { productSchema } from "../../schemas/product.ts";
 import { realizationSchema } from "../../schemas/realization.ts";
 import { rodoSchema } from "../../schemas/rodo.ts";
@@ -47,6 +48,7 @@ export const loadSearchSources = async (): Promise<SearchSources> => {
   return {
     funding: fundingSchema.parse(await readYaml(path.join(contentRoot, "dofinansowania.yml"))),
     rodo: rodoSchema.parse(await readYaml(path.join(contentRoot, "rodo.yml"))),
+    koncesja: koncesjaSchema.parse(await readYaml(path.join(contentRoot, "koncesja.yml"))),
     pageDescriptions: Object.fromEntries(Object.entries(seoPageRoutes).map(([key, route]) => {
       return [route, seo[key as keyof typeof seoPageRoutes].opis];
     })),

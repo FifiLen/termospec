@@ -3,7 +3,7 @@ import { seoPageRoutes } from "../../../data/seo";
 import { orderServicesByLayout, serviceSlugFromPath } from "../../../data/services";
 
 export default defineEventHandler(async (event) => {
-  const [catalogue, about, company, services, realizations, home, products, seo, funding, rodo] = await Promise.all([
+  const [catalogue, about, company, services, realizations, home, products, seo, funding, rodo, koncesja] = await Promise.all([
     queryCollection(event, "catalogue").first(),
     queryCollection(event, "about").first(),
     queryCollection(event, "company").first(),
@@ -14,11 +14,13 @@ export default defineEventHandler(async (event) => {
     queryCollection(event, "seo").first(),
     queryCollection(event, "funding").first(),
     queryCollection(event, "rodo").first(),
+    queryCollection(event, "koncesja").first(),
   ]);
 
   const searchSections = buildSearchSections({
     funding: funding ?? null,
     rodo: rodo ?? null,
+    koncesja: koncesja ?? null,
     pageDescriptions: Object.fromEntries(Object.entries(seoPageRoutes).map(([key, route]) => {
       return [route, seo?.[key as keyof typeof seoPageRoutes]?.opis ?? ""];
     })),

@@ -83,7 +83,7 @@ Current product scope uses `/produkty` only; product detail pages are not planne
 The confirmed service categories use one index route, `/uslugi`, with anchored sections; service detail routes are not planned yet.
 There is no standalone contact page in the current implementation; contact CTAs target `/#kontakt`.
 The company page ends after its history section and no longer fetches team records or renders team/contact sections. The legacy `/zespol` route redirects to `/o-firmie` without the removed team anchor; the footer no longer links to that section.
-The owner-confirmed `/koncesja` route is prerendered and currently contains only an accessible page heading inside the shared site shell; its visible content remains empty.
+The owner-confirmed `/koncesja` route is prerendered and reads the Studio collection `koncesja` (`content/koncesja.yml`, `schemas/koncesja.ts`, `/api/content/koncesja`, `useKoncesja`, Studio draft preview in `studio-preview.client.ts`), following the RODO pattern. Downloadable PDFs are static files in `public/documents/koncesja/`, referenced by path from the collection.
 
 ## SEO Model
 
