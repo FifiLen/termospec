@@ -204,7 +204,7 @@ const hasProductScope = computed(() => {
           :key="`${spec.label}-${spec.value}`"
           class="py-5 sm:pe-6 xl:border-e xl:border-line xl:px-6 xl:first:ps-0 xl:last:border-e-0"
         >
-          <dt class="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-muted">
+          <dt class="text-xs font-bold uppercase tracking-[0.14em] text-muted">
             {{ spec.label }}
           </dt>
           <dd class="mt-2 text-base font-semibold leading-6 text-heading">{{ spec.value }}</dd>

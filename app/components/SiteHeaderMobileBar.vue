@@ -20,15 +20,15 @@ defineExpose({
 </script>
 
 <template>
-  <div class="flex min-h-[var(--site-header-bar)] w-full items-center rounded-[1.5rem] bg-white px-4 shadow-[0_14px_40px_rgb(10_24_71_/_0.09)] xl:hidden">
+  <div class="flex min-h-[var(--site-header-bar)] w-full items-center rounded-[1.5rem] bg-white px-3 shadow-[0_14px_40px_rgb(10_24_71_/_0.09)] lg:hidden">
     <NuxtLink class="inline-flex min-h-11 items-center" to="/" aria-label="Termospec, strona główna" @click="emit('navigate')">
-      <img src="/images/brand/termospec-logo.svg" alt="Termospec" width="160" height="23" class="h-auto w-32 sm:w-36">
+      <img src="/images/brand/termospec-logo.svg" alt="Termospec" width="160" height="23" class="h-auto w-28 min-[360px]:w-32 sm:w-36">
     </NuxtLink>
 
-    <div class="ms-auto flex items-center gap-2">
+    <div class="ms-auto flex items-center gap-1.5 ps-2 min-[360px]:gap-2">
       <button
         type="button"
-        class="grid size-11 place-items-center rounded-full bg-chip text-muted transition-colors hover:text-ink"
+        class="grid size-10 place-items-center rounded-full min-[360px]:size-11 bg-chip text-muted transition-colors hover:text-ink"
         aria-label="Otwórz wyszukiwanie"
         @click="isSearchOpen = true"
       >
@@ -50,7 +50,7 @@ defineExpose({
       <button
         type="button"
         data-accessibility-trigger
-        class="grid size-11 place-items-center rounded-full transition-colors"
+        class="grid size-10 place-items-center rounded-full min-[360px]:size-11 transition-colors"
         :class="accessibilityOpen ? 'bg-ink text-white' : 'bg-chip text-muted hover:text-ink'"
         aria-label="Ustawienia dostępności"
         aria-haspopup="dialog"
@@ -77,7 +77,7 @@ defineExpose({
       <button
         ref="menuButton"
         type="button"
-        class="grid size-11 place-items-center rounded-full bg-ink text-white transition-colors hover:bg-brand"
+        class="grid size-10 place-items-center rounded-full min-[360px]:size-11 bg-ink text-white transition-colors hover:bg-brand"
         aria-controls="mobile-navigation-panel"
         :aria-expanded="isOpen"
         :aria-label="isOpen ? 'Zamknij menu główne' : 'Otwórz menu główne'"

@@ -117,7 +117,7 @@ watch(
 
 onMounted(() => {
   updateScrollState();
-  desktopBreakpoint = window.matchMedia("(min-width: 80rem)");
+  desktopBreakpoint = window.matchMedia("(min-width: 64rem)");
   desktopBreakpoint.addEventListener("change", handleDesktopBreakpoint);
   window.addEventListener("scroll", updateScrollState, { passive: true });
   window.addEventListener("keydown", handleKeydown);

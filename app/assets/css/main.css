@@ -72,7 +72,7 @@
     --site-header-gap: 0.75rem;
     --site-header-bar: 4rem;
     --site-header-height: calc(var(--site-header-gap) + var(--site-header-bar));
-    --container: 1680px;
+    --container: 105rem;
   }
 
   @media (min-width: 40rem) {
@@ -81,7 +81,7 @@
     }
   }
 
-  @media (min-width: 80rem) {
+  @media (min-width: 64rem) {
     :root {
       --site-header-bar: clamp(4.5rem, 4.6vw, 5.5rem);
     }
@@ -91,7 +91,15 @@
     box-sizing: border-box;
   }
 
+  /*
+   * Above the 1920 px artboard the whole layout scales with the viewport
+   * (every size is in rem or vw), so wide monitors and low browser zoom show
+   * the same composition instead of a centred column with empty sides.
+   * Media queries still use the browser's default 16 px rem.
+   */
   html {
+    --text-scale: 1;
+    font-size: calc(var(--text-scale) * max(100%, 100vw / 120));
     background: var(--surface);
     font-family: var(--font-sans);
     text-rendering: geometricprecision;
@@ -100,11 +108,11 @@
   }
 
   html[data-accessibility-text-size="large"] {
-    font-size: 112.5%;
+    --text-scale: 1.125;
   }
 
   html[data-accessibility-text-size="largest"] {
-    font-size: 125%;
+    --text-scale: 1.25;
   }
 
   html[data-accessibility-contrast="high"] {
@@ -202,6 +210,14 @@
     font-weight: 700;
     line-height: 1.19;
     letter-spacing: -0.012em;
+    overflow-wrap: break-word;
+  }
+
+  /* Words such as „klimatyzacyjnych” are wider than a 320 px column at the base size. */
+  @media (max-width: 25rem) {
+    .design-heading {
+      font-size: clamp(2rem, 11vw, 2.35rem);
+    }
   }
 
   .design-lead {
@@ -367,7 +383,7 @@
     inset-block: 0;
     inset-inline-end: 0;
     z-index: -2;
-    width: min(64vw, 1120px);
+    width: min(64vw, 70rem);
     height: 100%;
     object-fit: cover;
     opacity: 0.46;
@@ -419,7 +435,7 @@
   }
 
   .hero-content p:not(.eyebrow) {
-    max-width: 620px;
+    max-width: 38.75rem;
     margin-top: 1.35rem;
     color: rgb(255 255 255 / 0.82);
     font-size: clamp(1.08rem, 2vw, 1.42rem);
@@ -714,7 +730,7 @@
     display: grid;
     gap: 1.2rem;
     align-self: start;
-    max-width: 760px;
+    max-width: 47.5rem;
   }
 
   .product-docs-sidebar h1 {
@@ -838,7 +854,7 @@
   }
 
   .product-detail-copy .lead {
-    max-width: 690px;
+    max-width: 43.125rem;
     color: var(--ink);
     font-size: clamp(1.05rem, 1.4vw, 1.22rem);
     line-height: 1.62;
@@ -848,7 +864,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0;
-    width: min(100%, 620px);
+    width: min(100%, 38.75rem);
     margin: 1.2rem 0 0;
     border-block: 1px solid var(--line);
   }
@@ -1001,7 +1017,7 @@
   }
 
   .product-inquiry p {
-    max-width: 650px;
+    max-width: 40.625rem;
     color: var(--muted);
   }
 
@@ -1032,7 +1048,7 @@
   .page-hero.compact p:not(.eyebrow) {
     grid-column: 7 / span 4;
     align-self: end;
-    max-width: 690px;
+    max-width: 43.125rem;
     margin-top: 1.2rem;
   }
 
@@ -1119,7 +1135,7 @@
   }
 
   .contact-cta p {
-    max-width: 620px;
+    max-width: 38.75rem;
     color: rgb(255 255 255 / 0.82);
   }
 
@@ -1158,7 +1174,7 @@
   }
 
   .about-hero-copy p:not(.eyebrow) {
-    max-width: 620px;
+    max-width: 38.75rem;
     margin-top: 1.35rem;
     color: var(--muted);
     font-size: clamp(1.08rem, 2vw, 1.42rem);

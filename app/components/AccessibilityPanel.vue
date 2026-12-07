@@ -100,14 +100,14 @@ onBeforeUnmount(() => {
       v-if="props.open"
       id="accessibility-panel"
       ref="panel"
-      class="absolute end-0 top-[calc(100%+0.75rem)] z-[60] w-[min(23rem,calc(100vw-2rem))] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_24px_70px_rgb(18_11_56_/_0.18)]"
+      class="absolute end-0 top-[calc(100%+0.75rem)] z-[60] max-h-[calc(100dvh-var(--site-header-height)-1.5rem)] w-[min(23rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-[1.5rem] bg-white shadow-[0_24px_70px_rgb(18_11_56_/_0.18)]"
       role="dialog"
       aria-modal="false"
       aria-labelledby="accessibility-panel-title"
     >
       <div class="flex items-start justify-between gap-5 bg-ink px-6 py-5 text-white">
         <div>
-          <p class="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-white/52">Dostępność</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/52">Dostępność</p>
           <h2 id="accessibility-panel-title" class="mt-1 text-lg font-semibold tracking-[-0.03em] text-white">Dostosuj widok</h2>
         </div>
         <button

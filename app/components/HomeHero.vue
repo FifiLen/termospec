@@ -543,14 +543,15 @@ onUnmounted(() => {
         </article>
       </div>
 
-      <div class="absolute inset-0 z-10">
+      <!-- Below lg the slides share one grid cell, so the hero grows with the tallest slide instead of clipping it. -->
+      <div class="relative z-10 grid min-h-[inherit] lg:absolute lg:inset-0 lg:block">
         <article
           v-for="(slide, index) in props.slides"
           :key="`content-${index}`"
           data-hero-content
           :aria-hidden="activeIndex !== index"
           :inert="activeIndex !== index"
-          class="invisible absolute inset-0"
+          class="invisible relative [grid-area:1/1] lg:absolute lg:inset-0"
         >
           <div
             v-if="slide.presentation !== 'pelny-kadr'"
@@ -611,7 +612,7 @@ onUnmounted(() => {
 
               <dl
                 data-hero-reveal
-                class="mt-[clamp(2rem,3vw,3.6rem)] hidden max-w-[clamp(18rem,31vw,37.25rem)] flex-wrap gap-x-[clamp(1.5rem,2.6vw,3.1rem)] gap-y-5 xl:flex-nowrap border-t-2 border-white pt-[clamp(1.75rem,3.3vw,3.95rem)] sm:flex"
+                class="mt-[clamp(2rem,3vw,3.6rem)] hidden max-w-[clamp(18rem,31vw,37.25rem)] flex-wrap gap-x-[clamp(1.5rem,2.6vw,3.1rem)] gap-y-5 xl:flex-nowrap border-t-2 border-white pt-[clamp(1.75rem,3.3vw,3.95rem)] lg:flex"
               >
                 <div
                   v-for="fact in slideFacts(slide)"
@@ -645,7 +646,11 @@ onUnmounted(() => {
               class="absolute inset-x-10 bottom-0 h-0.5 origin-left scale-x-0 bg-brand"
             />
 
-            <div class="flex items-center gap-[clamp(0rem,0.4vw,0.5rem)]" aria-label="Wybierz slajd">
+            <span class="ps-3 text-sm font-medium tabular-nums text-white sm:hidden" aria-hidden="true">
+              {{ String(activeIndex + 1).padStart(2, '0') }}<span class="text-white/55"> / {{ String(props.slides.length).padStart(2, '0') }}</span>
+            </span>
+
+            <div class="hidden items-center gap-[clamp(0rem,0.4vw,0.5rem)] sm:flex" aria-label="Wybierz slajd">
               <button
                 v-for="(_slide, index) in props.slides"
                 :key="`selector-${index}`"

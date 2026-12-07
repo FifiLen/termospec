@@ -140,7 +140,7 @@ const utilityCards = [
               :to="card.to"
               class="group rounded-[clamp(1.25rem,1.6vw,1.9rem)] bg-ink-deep px-[clamp(1.5rem,2vw,2.4rem)] py-[clamp(1.25rem,1.6vw,1.9rem)] transition-colors hover:bg-white/10"
             >
-              <span class="flex items-center gap-2 text-[clamp(0.72rem,0.72vw,0.86rem)] font-bold uppercase tracking-[0.1em] text-white">
+              <span class="flex items-center gap-2 text-[clamp(0.75rem,0.72vw,0.86rem)] font-bold uppercase tracking-[0.1em] text-white">
                 <span aria-hidden="true" class="text-brand">–</span>
                 {{ card.eyebrow }}
               </span>

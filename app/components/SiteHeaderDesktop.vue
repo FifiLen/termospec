@@ -26,6 +26,10 @@ const route = useRoute();
 const { open: isSearchOpen } = useContentSearch();
 const openMenu = ref<"products" | "services" | null>(null);
 
+// Between lg and xl (14" laptops with Windows scaling) the bar runs in a compact mode.
+const navLinkClass =
+  "whitespace-nowrap rounded-full px-2 py-2.5 text-[clamp(1rem,1.18vw,1.42rem)] font-bold transition-colors xl:px-[clamp(0.75rem,0.8vw,1rem)]";
+
 const focusProductMenu = async () => {
   openMenu.value = "products";
   await nextTick();
@@ -39,28 +43,26 @@ watch(() => route.fullPath, () => {
 
 <template>
   <div
-    class="relative hidden w-full xl:block"
+    class="relative hidden w-full lg:block"
     @mouseleave="openMenu = null"
     @keydown.esc="openMenu = null"
   >
-    <div class="grid min-h-[var(--site-header-bar)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-7 rounded-[1.75rem] bg-white px-[clamp(1.5rem,1.6vw,1.9rem)] shadow-[0_16px_50px_rgb(10_24_71_/_0.08)]">
-      <NuxtLink to="/" aria-label="Termospec, strona główna" class="inline-flex min-h-11 items-center pe-2">
-        <img src="/images/brand/termospec-logo.svg" alt="Termospec" width="275" height="40" class="h-auto w-[clamp(10rem,12vw,14.5rem)]">
+    <div class="grid min-h-[var(--site-header-bar)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-[1.75rem] bg-white px-[clamp(1rem,1.6vw,1.9rem)] xl:gap-7 shadow-[0_16px_50px_rgb(10_24_71_/_0.08)]">
+      <NuxtLink to="/" aria-label="Termospec, strona główna" class="inline-flex min-h-11 items-center xl:pe-2">
+        <img src="/images/brand/termospec-logo.svg" alt="Termospec" width="275" height="40" class="h-auto w-[clamp(8.5rem,12vw,14.5rem)]">
       </NuxtLink>
 
-      <nav class="flex items-center gap-[clamp(0.25rem,1.1vw,1.4rem)] ps-[clamp(1rem,5vw,6.5rem)]" aria-label="Główna nawigacja">
+      <nav class="flex items-center gap-[clamp(0rem,1.1vw,1.4rem)] xl:ps-[clamp(1rem,5vw,6.5rem)]" aria-label="Główna nawigacja">
         <NuxtLink
           to="/o-firmie"
-          class="rounded-full px-[clamp(0.75rem,0.8vw,1rem)] py-2.5 text-[clamp(1rem,1.18vw,1.42rem)] font-bold transition-colors"
-          :class="route.path === '/o-firmie' ? 'text-brand' : 'text-heading hover:text-brand'"
+          :class="[navLinkClass, route.path === '/o-firmie' ? 'text-brand' : 'text-heading hover:text-brand']"
         >
           O firmie
         </NuxtLink>
 
         <NuxtLink
           to="/produkty"
-          class="rounded-full px-[clamp(0.75rem,0.8vw,1rem)] py-2.5 text-[clamp(1rem,1.18vw,1.42rem)] font-bold transition-colors"
-          :class="openMenu === 'products' || route.path.startsWith('/produkty') ? 'text-brand' : 'text-heading hover:text-brand'"
+          :class="[navLinkClass, openMenu === 'products' || route.path.startsWith('/produkty') ? 'text-brand' : 'text-heading hover:text-brand']"
           :aria-expanded="openMenu === 'products'"
           aria-haspopup="true"
           aria-controls="desktop-products-menu"
@@ -74,8 +76,7 @@ watch(() => route.fullPath, () => {
 
         <NuxtLink
           to="/uslugi"
-          class="rounded-full px-[clamp(0.75rem,0.8vw,1rem)] py-2.5 text-[clamp(1rem,1.18vw,1.42rem)] font-bold transition-colors"
-          :class="openMenu === 'services' || route.path.startsWith('/uslugi') ? 'text-brand' : 'text-heading hover:text-brand'"
+          :class="[navLinkClass, openMenu === 'services' || route.path.startsWith('/uslugi') ? 'text-brand' : 'text-heading hover:text-brand']"
           :aria-expanded="openMenu === 'services'"
           aria-haspopup="true"
           aria-controls="desktop-services-menu"
@@ -86,23 +87,22 @@ watch(() => route.fullPath, () => {
           Usługi
         </NuxtLink>
 
-        <NuxtLink to="/#kontakt" class="rounded-full px-[clamp(0.75rem,0.8vw,1rem)] py-2.5 text-[clamp(1rem,1.18vw,1.42rem)] font-bold text-heading transition-colors hover:text-brand">
+        <NuxtLink to="/#kontakt" :class="[navLinkClass, 'text-heading hover:text-brand']">
           Kontakt
         </NuxtLink>
 
         <NuxtLink
           to="/koncesja"
-          class="rounded-full px-[clamp(0.75rem,0.8vw,1rem)] py-2.5 text-[clamp(1rem,1.18vw,1.42rem)] font-bold transition-colors"
-          :class="route.path === '/koncesja' ? 'text-brand' : 'text-heading hover:text-brand'"
+          :class="[navLinkClass, route.path === '/koncesja' ? 'text-brand' : 'text-heading hover:text-brand']"
         >
           Koncesja
         </NuxtLink>
       </nav>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 xl:gap-3">
         <button
           type="button"
-          class="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-chip px-4 text-sm text-muted transition-colors hover:text-ink"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2.5 rounded-full bg-chip px-3 text-sm text-muted transition-colors hover:text-ink xl:px-4"
           @click="isSearchOpen = true"
         >
           <svg
@@ -118,7 +118,7 @@ watch(() => route.fullPath, () => {
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-4-4" />
           </svg>
-          <span>szukaj</span>
+          <span class="sr-only xl:not-sr-only">szukaj</span>
         </button>
 
         <div class="flex min-h-11 items-center rounded-full bg-chip p-1 text-xs font-medium">
@@ -157,7 +157,7 @@ watch(() => route.fullPath, () => {
         <NuxtLink
           to="/dofinansowania"
           aria-label="Dofinansowanie ze środków Unii Europejskiej"
-          class="grid h-11 w-32 place-items-center overflow-hidden rounded-full bg-chip px-3 transition-colors hover:bg-field"
+          class="grid h-11 w-24 place-items-center overflow-hidden rounded-full bg-chip px-3 transition-colors hover:bg-field xl:w-32"
         >
           <NuxtImg src="/panel-dofinansowanie.png" alt="Unia Europejska" width="150" class="max-h-9 w-auto object-contain" />
         </NuxtLink>
