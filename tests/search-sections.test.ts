@@ -15,7 +15,7 @@ test("generated search sections link only to existing routes and anchors", async
     ...(category.groups ?? []).flatMap((group) => [group.slug, ...(group.entries ?? []).map((entry) => entry.id)]),
   ]));
   const pageAnchors: Record<string, Set<string>> = {
-    "/": new Set(["zakres", "realizacje", "kontakt"]),
+    "/": new Set(["zakres", "kontakt"]),
     "/o-firmie": new Set(["historia"]),
     "/uslugi": new Set(serviceLayoutSlugs),
     "/produkty": catalogueAnchors,
@@ -60,19 +60,6 @@ test("published Studio content flows into the search index", async () => {
     sections.some((section) => section.titles.includes("Usługa po edycji w Studio")),
     "sub-sections should carry the edited service label as breadcrumb",
   );
-});
-
-test("search shows only the realizations visible on the homepage", async () => {
-  const sources = await loadSearchSources();
-  const extra = { title: "Czwarta realizacja", industry: "Test", description: "Niewidoczna na stronie." };
-
-  const sections = buildSearchSections({ ...sources, realizations: [...sources.realizations, extra, extra] });
-  const realizationTitles = sections
-    .filter((section) => section.id === "/#realizacje" && section.level === 3)
-    .map((section) => section.title);
-
-  assert.equal(realizationTitles.length, Math.min(3, sources.realizations.length + 2));
-  assert.ok(!realizationTitles.includes("Czwarta realizacja") || sources.realizations.length < 3);
 });
 
 test("product entries carry the published product copy", async () => {

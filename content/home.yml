@@ -26,9 +26,6 @@ hero:
       primaryLink:
         label: zobacz produkty
         href: /produkty
-      secondaryLink:
-        label: zobacz realizacje
-        href: "#realizacje"
     - title: |-
         Klimatyzacja centralna kopalń
         i systemy redukcji ciśnienia wody.
@@ -55,9 +52,6 @@ hero:
       primaryLink:
         label: zobacz produkty
         href: /produkty
-      secondaryLink:
-        label: zobacz realizacje
-        href: "#realizacje"
     - title: |-
         Wysoko wydajne
         wymienniki ciepła.
@@ -84,9 +78,6 @@ hero:
       primaryLink:
         label: zobacz produkty
         href: /produkty#wymienniki-ciepla
-      secondaryLink:
-        label: zobacz realizacje
-        href: "#realizacje"
     - title: |-
         Profesjonalna
         obróbka stali.
@@ -111,9 +102,6 @@ hero:
       primaryLink:
         label: zobacz ofertę
         href: /uslugi
-      secondaryLink:
-        label: zobacz realizacje
-        href: "#realizacje"
     - title: Od projektu do utrzymania instalacji.
       lead: Łączymy zaplecze projektowe, produkcję urządzeń, uruchomienia oraz obsługę serwisową i poserwisową.
       presentation: nakladka
@@ -138,9 +126,6 @@ hero:
       primaryLink:
         label: zobacz produkty
         href: /produkty
-      secondaryLink:
-        label: zobacz realizacje
-        href: "#realizacje"
 scope:
   image:
     src: /images/home/zakres-siedziba-termospec.webp

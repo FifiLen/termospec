@@ -602,6 +602,7 @@ onUnmounted(() => {
                 </NuxtLink>
 
                 <NuxtLink
+                  v-if="slide.secondaryLink?.label && slide.secondaryLink?.href"
                   :to="slide.secondaryLink.href"
                   class="design-button min-h-[clamp(3rem,3.55vw,4.25rem)] px-[clamp(1.25rem,2.2vw,2.65rem)] text-[clamp(0.95rem,1.1vw,1.32rem)] border-[1.5px] border-white/90 text-white hover:border-white hover:bg-white hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >

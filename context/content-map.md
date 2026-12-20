@@ -13,7 +13,7 @@ This file defines the content structure for the Termospec website. It should be 
 
 ## Product Mega Menu
 
-The desktop product menu mirrors the `/produkty` index through the shared `ProductCatalogueIndex`: searchable categories, expandable families and model/series selectors. Selection updates a right-hand thumbnail using the exact family/category artwork from `content/catalogue.yml`, with the chosen model label and a `Zobacz w katalogu` link to its stable hash. Missing artwork stays absent. The panel fits the available viewport height and the index scrolls independently; the existing mobile main menu remains unchanged.
+The desktop product menu mirrors the `/produkty` index through the shared `ProductCatalogueIndex`: searchable categories, expandable families and model/series selectors. It opens with every main category collapsed (client request, 2026-12-18) and previews the first category (`Agregaty chłodnicze`, artwork falls back to its first family render) until the visitor opens a branch; searching still expands the first match. `/produkty` without a hash likewise shows the index collapsed while the sheet displays the first category; a hash or search expands the matching branch. Selection updates a right-hand thumbnail using the exact family/category artwork from `content/catalogue.yml`, with the chosen model label and a `Zobacz w katalogu` link to its stable hash. Missing artwork stays absent. The panel fits the available viewport height and the index scrolls independently; the existing mobile main menu remains unchanged.
 
 ## Suggested Navigation
 
@@ -96,9 +96,8 @@ export const homePage = {
 Current homepage composition (order follows the October 2026 PSD `strona glowna.psd` by Zbigniew Goik):
 
 - The homepage has one visually hidden `h1`: `Termospec — systemy chłodzenia i wentylacji dla przemysłu` (same as the page title); slide titles are `h2`.
-- `HomeHero` — full-viewport four-slide carousel sourced from Studio-editable `content/home.yml`: `Systemy dla górnictwa i przemysłu.`, `Kontrola warunków pracy pod ziemią.`, `Profesjonalna obróbka stali.`, `Od projektu do utrzymania instalacji.`. Each slide uses the supplied pre-darkened 1920×1241 banner (`/images/hero/hero-*.jpg`) with copy placed directly on the image: red-line caption, bold title, lead, red primary and white-outline secondary pill actions, a white rule and an optional per-slide `facts` row (max 3; empty falls back to the first three `metrics` from `content/about.yml`, passed in by `app/pages/index.vue` as `defaultFacts`). The supplied alternative engineer banner `hero-zespol-inzynierow.jpg` (PSD group `4b`) is stored but unused. A navy lower-right capsule holds `01–04` selectors and previous/next controls.
+- `HomeHero` — full-viewport four-slide carousel sourced from Studio-editable `content/home.yml`: `Systemy dla górnictwa i przemysłu.`, `Kontrola warunków pracy pod ziemią.`, `Profesjonalna obróbka stali.`, `Od projektu do utrzymania instalacji.`. Each slide uses the supplied pre-darkened 1920×1241 banner (`/images/hero/hero-*.jpg`) with copy placed directly on the image: red-line caption, bold title, lead, red primary pill action and an optional white-outline secondary pill action (`secondaryLink` renders only when both its label and address are filled; all slides currently show the primary action only), a white rule and an optional per-slide `facts` row (max 3; empty falls back to the first three `metrics` from `content/about.yml`, passed in by `app/pages/index.vue` as `defaultFacts`). The supplied alternative engineer banner `hero-zespol-inzynierow.jpg` (PSD group `4b`) is stored but unused. A navy lower-right capsule holds `01–04` selectors and previous/next controls.
 - `HomeScope` — `Zakres działalności` eyebrow, three-line heading and lead, the PSD headquarters composite `/images/home/zakres-siedziba-termospec.webp` (rounded panorama whose roof masses break out of the frame, one transparent static image, no motion), and three equal white cards (numbers `01–03` derived from card order, red PSD icons rendered as a brand-colored mask, divider, dash list, red pill action). The panorama (src/alt, rendered at a fixed ~3:1 ratio) and the cards (title, multi-line lead, points, icon, button label/link) come from `scope` in `content/home.yml`; the eyebrow, heading and lead stay in the template.
-- `HomeRealizations` — white section with eyebrow, heading/lead, the first three image cards (by `order`) from the Studio-editable `content/realizations/*.yml` collection rendered through `RealizationCard` (PSD aggregate imagery in `/images/realizations/realizacja-agregat-*.jpg`), a divider and the `zobacz więcej realizacji` CTA row. The PSD repeats one placeholder text on all three cards; the three distinct existing project texts are retained.
 - `HomeContactForm` — navy contact panel (address, office contacts, red `Serwis 24/7` box, Google map) beside the white technical inquiry form whose `Zakres zapytania technicznego` choices are the `contact.topics` labels from `content/home.yml` (the label is also the radio value); no topic is preselected. Backend handling is still not confirmed.
 - `HomePartners` — white section with eyebrow, heading/lead and one rounded logo strip (five slots visible on desktop, arrow-scrolled) based on `homePartners`. Replace neutral `Logo` slots with verified partner logos before publication.
 - `HomeProcess` — retained but not rendered.
@@ -126,9 +125,8 @@ Current homepage scope cards:
 - Every slide stores a title, short lead, layout (`nakladka` or `pelny-kadr`), accessible image description, separate desktop/mobile sources and focal positions, optional caption (rendered above the title), up to three `facts` (value + label), and primary/secondary links.
 - `schemas/home.ts` validates this structure and requests textarea and media-picker controls. `app/pages/index.vue` queries the single `home` data record and passes its slides to `HomeHero`.
 - Autoplay remains a presentation behavior in the component rather than client content: slides advance every 6.5 seconds, pause during pointer/focus interaction, retain arrow navigation, and respect reduced-motion preferences.
-- `content/realizations/*.yml` is the Studio source for realizations (one file per project: title, industry, description, image src/alt, order). Editors add them through the Studio-only `Dodaj realizację` form, which validates against `schemas/realization.ts`, picks images from the Studio media library, sets `order` for a start/end position and creates a Studio draft; the regular Studio form remains available for editing and reordering.
 - `content/company.yml` is the Studio source for company contact data shared by the footer, homepage contact panel, `/uslugi`, mobile menu and Organization JSON-LD (see `## Company Data`).
-- In Studio, double-clicking a section opens its source document: the hero (`home.yml`), each realization card, each `/uslugi` service section, and the company contact blocks (footer address and registry line, homepage contact panel, `/uslugi` contact line and hotline).
+- In Studio, double-clicking a section opens its source document: the hero (`home.yml`), each `/uslugi` service section, and the company contact blocks (footer address and registry line, homepage contact panel, `/uslugi` contact line and hotline).
 - Partners (placeholders) and the disabled `HomeProcess` steps are intentionally still sourced from `data/home.ts`. They should move to Studio individually after their client-facing field structure is agreed, rather than exposing unused or ambiguous fields all at once.
 
 ## Search Quick Links
@@ -162,7 +160,6 @@ Current supplemental search quick links:
 - `Serwis i wsparcie techniczne` → `/uslugi#serwis-24-7`
 - `O firmie` → `/o-firmie`
 - `Zakres działalności` → `/uslugi`
-- `Realizacje` → `/#realizacje`
 - `Formularz kontaktowy` → `/#kontakt`
 - `Dofinansowania i dotacje` → `/dofinansowania`
 - `RODO` → `/rodo`
@@ -255,14 +252,15 @@ The client-confirmed navigation tree is stored in `content/catalogue.yml` and cu
 
 1. `Agregaty chłodnicze` — piston-compressor TS-150–TS-400 models, screw-compressor TS-300–TS-800 models, two-compressor TS-500/600/700 models, high-power TS-990/1200/2000/2500/3000 models, the TS1–TS60 low-power series, and mobile cooling devices marked for later expansion.
 2. `Chłodnice powietrza` — CPO-30/50, CP-250/300/400/500 plus individual 10–1000 kW units.
-3. `Wymienniki ciepła` — added by the client on 2026-11-25 as the third category, with its own render; no models yet (inquiry empty state).
-4. `Parowniki` — TS-150/PB–TS/PB-900 air series and TS-150/PP–TS/PP-900 water series.
-5. `Chłodnice wyparne wody` — CWW-200/300/450 plus individual 100–1000 kW units.
-6. `Systemy redukcji ciśnienia` — low/high-pressure valves, pressure-reduction stations, and the 6–35 MW three-chamber pump feeder.
-7. `Zbiorniki ciśnieniowe` — 10–4000 kW condensers and cross-references to `Parowniki` and `Wymienniki ciepła`.
-8. `Systemy sterownicze` — marked for later expansion.
-9. `Wentylatory` — marked for later expansion.
-10. `Inne` — cooling points/chilled-water distributors, ventilation dams, and hydrogen-sulfide reduction installations.
+3. `Komory zraszania` — added by the client on 2026-12-18 between `Chłodnice powietrza` and `Parowniki`, with the supplied render (`komory-zraszania.jpg`); no models (inquiry button under the description).
+4. `Wymienniki ciepła` — added by the client on 2026-11-25, with its own render; no models and no description yet (inquiry empty state). Not present in the client's 2026-12-18 description file — see open questions.
+5. `Parowniki` — TS-150/PB–TS/PB-900 air series and TS-150/PP–TS/PP-900 water series.
+6. `Chłodnice wyparne wody` — CWW-200/300/450 plus individual 100–1000 kW units.
+7. `Systemy redukcji ciśnienia` — supplied station render (`systemy-redukcji-cisnienia.jpg`), low/high-pressure valves, pressure-reduction stations, and the 6–35 MW three-chamber pump feeder.
+8. `Zbiorniki ciśnieniowe` — 10–4000 kW condensers and cross-references to `Parowniki` and `Wymienniki ciepła`.
+9. `Systemy sterownicze` — marked for later expansion.
+10. `Wentylatory` — marked for later expansion.
+11. `Inne` — cooling points/chilled-water distributors, ventilation dams, and hydrogen-sulfide reduction installations.
 
 This confirmed taxonomy now drives the visible `/produkty` catalogue directly. The older `content/products/*.yml` family records remain available in Nuxt Studio as detailed product-content drafts for later catalogue development, but they no longer replace or reduce the nine-category public index.
 
@@ -343,7 +341,7 @@ Current `/produkty` page state:
 - A published `content/products/*` record with `cataloguePlacement` is attached to its taxonomy location as a compact, closed product disclosure. Opening it reveals the complete inline technical sheet. A category-level record is placed after that category's family list; a group-level record stays inside its group. Nuxt Studio additionally previews placed drafts with a visible `Szkic` marker. The sheet renders only authored fields: title/model code, lead/short description, supplied media, headline specifications, the full technical-data table and notes, descriptive sections, applications, features, components, related devices, service scope, and downloads. The current experimental sheet is treated as a designed full-width technical document: its opening places product identity and headline specifications on one neutral `surface` card beside one primary render, followed by numbered narrative sections and a quiet supporting column. The optional `headerSketch` is one visible but low-opacity technical watermark centered across the complete product document; it does not tile and is never rendered as standalone media below a narrative section. Typographic hierarchy and whitespace organize the content; divider lines are reserved for genuine tabular data.
 - Model and series entries within a category or family are interactive horizontal tabs. The first entry is selected by default, the active label uses a solid burgundy background with white text instead of an underline, and a matching detailed product record is rendered as that tab's panel. While the selected product sheet is in view, its tab row remains sticky below the global header. Selecting another model from a scrolled position replaces the product and smoothly reveals the beginning of its sheet, so the visitor does not need to return manually to the original tab position. Model labels without detailed records remain valid selectors and do not produce placeholder copy.
 - Exact product types are displayed individually. Range-only branches use one compact `Typoszereg` line, and descriptive capabilities such as custom power ranges remain one full-width line instead of appearing as product models.
-- The `Zbiorniki ciśnieniowe` entries for `Parowniki` and `Wymienniki ciepła` link to main categories `04` and `03`, as requested by the client. A new category slug must also be added to `productCatalogueCategorySlugs` in `schemas/product.ts`.
+- The `Zbiorniki ciśnieniowe` entries for `Parowniki` and `Wymienniki ciepła` link to main categories `05` and `04`, as requested by the client. A new category slug must also be added to `productCatalogueCategorySlugs` in `schemas/product.ts`.
 - The route uses native Vue/template markup for the catalogue surface instead of Nuxt UI page/dashboard primitives, so the visual rhythm follows the current homepage: white surfaces, thin lines, burgundy accents, square geometry, and strong industrial imagery. The narrow product index uses Nuxt UI `UCollapsible` only as its accessible animated disclosure primitive; category clicks reveal their child navigation without moving the catalogue page.
 - The page intentionally avoids product detail routes, product-card links, product-level purchase/contact CTAs, prices, ratings, carts, and promotional ecommerce badges.
 - Search is diacritic-insensitive and filters the complete hierarchy by main category, subcategory, exact type, series, and descriptive capability. Client brief notes such as `do dalszej rozbudowy` remain editable in `content/catalogue.yml` but are intentionally hidden from the public catalogue, navigation menus, and search index.
@@ -359,6 +357,7 @@ Current detailed product records and archive:
 Product media policy:
 
 - Use the `render` field in `content/catalogue.yml` for the category and uppercase-subcategory artwork requested by the client.
+- Category and group `description` (list of paragraphs) holds the client's product descriptions (`opis do strony internetowej PRODUKTY v4.docx`, 2026-12-18; obvious typos and double spaces corrected, wording unchanged). `ProductCatalogueCategory` shows it between the sheet header and the model tabs; a group shows its own text first and the parent category text below as `O kategorii: <label>` (used by `Agregaty chłodnicze` and `Parowniki`). Categories without models show only the inquiry button when a description exists. Descriptions are included in the `/produkty` search entries. `Wymienniki ciepła` and `Inne` have no description.
 - Use supplied local Termospec media first; temporary reference images must stay clearly marked in product YAML until clean final product and realization images are available.
 - Use `headerSketch` for the optional low-opacity technical sketch used as the background motif of the complete inline product document.
 - The existing `heroImage`, `headerSketch`, and `gallery` fields are used by placed detailed product records in the public `01–09` catalogue; missing media fields do not create public placeholders.
@@ -403,7 +402,7 @@ Global site search is powered by Nuxt UI `UContentSearch`. Its page sections are
 
 Sources, in index order:
 
-- `/` — hero slides (`home.yml`) and the three hero fallback figures (`about.yml` metrics), `HomeScope` cards (`home.yml` `scope.items`, `#zakres`), the first three realizations by `order` (`realizations`, `#realizacje`, matching what the homepage shows), and the contact block from `company.yml` (`#kontakt`).
+- `/` — hero slides (`home.yml`) and the three hero fallback figures (`about.yml` metrics), `HomeScope` cards (`home.yml` `scope.items`, `#zakres`) and the contact block from `company.yml` (`#kontakt`).
 - `/o-firmie` — the `about` record: profile and highlight cards, plus the first five milestones (`#historia`), matching the page.
 - `/uslugi` — page intro (`about.profile.servicesIntro`, the same text the page lead shows) and every `services` record: label + intro + untitled sections + closing/CTA as `#<slug>`, titled sections and machines as sub-entries with the service label in the breadcrumb.
 - `/produkty` — every `catalogue.yml` category, group and entry with its own anchor (`#<category>`, `#<group>`, `#<entry id>`); entries include the published product's title, category, lead, short description, applications and features.

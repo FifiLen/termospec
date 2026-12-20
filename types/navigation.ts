@@ -21,6 +21,7 @@ export interface ProductNavigationGroup {
   slug: string;
   entries: ProductNavigationEntry[];
   note?: string;
+  description?: string[];
   render?: NavigationMedia | null;
 }
 
@@ -31,6 +32,7 @@ export interface ProductNavigationCategory {
   entries: ProductNavigationEntry[];
   groups: ProductNavigationGroup[];
   note?: string;
+  description?: string[];
   render?: NavigationMedia | null;
 }
 

@@ -53,7 +53,6 @@ These facts are useful for context, but should be verified before final publicat
 - `/rozwiazania` — overview of solution groups
 - `/rozwiazania/[slug]` — solution detail pages
 - `/produkty` — product/service category overview
-- `/realizacje` — projects, references, case studies
 - `/baza-wiedzy` — optional articles / technical knowledge
 - `/#kontakt` — homepage contact form, address, map
 - `/do-pobrania` — optional downloads, documents, catalogues

@@ -47,12 +47,6 @@ export const searchQuickLinkGroups: SearchQuickLinkGroup[] = [
         icon: "i-lucide-file",
       },
       {
-        label: "Realizacje",
-        description: "Wybrane wdrożenia i obszary prac technicznych.",
-        to: "/#realizacje",
-        icon: "i-lucide-file",
-      },
-      {
         label: "Kariera",
         description: "Dołącz do zespołu Termospec i skontaktuj się z nami w sprawie rekrutacji.",
         to: "/#kontakt",

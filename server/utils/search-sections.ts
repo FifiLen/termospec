@@ -44,12 +44,6 @@ interface SearchAbout {
   timeline: Array<{ year: string; title: string; body?: string }>;
 }
 
-interface SearchRealization {
-  title: string;
-  industry: string;
-  description: string;
-}
-
 interface SearchHeroSlide {
   title: string;
   lead: string;
@@ -70,6 +64,7 @@ interface SearchCatalogueGroup {
   label: string;
   slug: string;
   note?: string;
+  description?: string[];
   entries?: SearchCatalogueEntry[];
 }
 
@@ -77,6 +72,7 @@ interface SearchCatalogueCategory {
   label: string;
   slug: string;
   note?: string;
+  description?: string[];
   entries?: SearchCatalogueEntry[];
   groups?: SearchCatalogueGroup[];
 }
@@ -123,16 +119,14 @@ export interface SearchSources {
   about: SearchAbout | null;
   company: SearchCompany | null;
   services: SearchService[];
-  realizations: SearchRealization[];
   heroSlides: SearchHeroSlide[];
   scopeItems: SearchScopeItem[];
   catalogue: SearchCatalogueCategory[];
   products: SearchProduct[];
 }
 
-// Match what the pages render: the homepage shows the first three realizations
-// and three company figures in the hero, /o-firmie the first five milestones.
-const VISIBLE_REALIZATIONS = 3;
+// Match what the pages render: the homepage shows three company figures in the
+// hero, /o-firmie the first five milestones.
 const VISIBLE_HERO_FIGURES = 3;
 const VISIBLE_MILESTONES = 5;
 
@@ -153,7 +147,6 @@ const section = (
 
 const homeSections = (sources: SearchSources): SearchSection[] => {
   const home = "Strona główna";
-  const realizations = sources.realizations.slice(0, VISIBLE_REALIZATIONS);
   const company = sources.company;
   const scopeItems = sources.scopeItems;
 
@@ -172,15 +165,6 @@ const homeSections = (sources: SearchSources): SearchSection[] => {
       item.title,
       [home, "Zakres działalności"],
       text(item.lead, item.points),
-    )),
-    ...(realizations.length
-      ? [section("/#realizacje", "Realizacje", [home], text(realizations.map((item) => item.title)))]
-      : []),
-    ...realizations.map((item) => section(
-      "/#realizacje",
-      item.title,
-      [home, "Realizacje"],
-      text(item.industry, item.description),
     )),
     ...(company
       ? [section("/#kontakt", "Kontakt", [home], text(
@@ -276,6 +260,7 @@ const productSections = (catalogue: SearchCatalogueCategory[], products: SearchP
       return [
         section(`/produkty#${category.slug}`, category.label, [page], text(
           category.note,
+          category.description ?? [],
           groups.map((group) => group.label),
           entries.map((entry) => entry.label),
         )),
@@ -283,6 +268,7 @@ const productSections = (catalogue: SearchCatalogueCategory[], products: SearchP
         ...groups.flatMap((group) => [
           section(`/produkty#${group.slug}`, group.label, [page, category.label], text(
             group.note,
+            group.description ?? [],
             (group.entries ?? []).map((entry) => entry.label),
           )),
           ...(group.entries ?? []).map((entry) => entrySection(entry, [page, category.label, group.label])),

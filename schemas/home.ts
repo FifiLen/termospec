@@ -39,6 +39,22 @@ const linkSchema = (label: string) => homeField(z.object({
   description: "Treść i miejsce docelowe przycisku.",
 });
 
+// Optional button: Studio saves an empty object when an editor clears it, so empty
+// strings are accepted and the button renders only when both fields are filled.
+const optionalLinkSchema = (label: string) => homeField(z.object({
+  label: homeField(z.string().trim().default(""), {
+    label: "Tekst przycisku",
+    description: "Krótki tekst widoczny na przycisku. Puste — przycisk nie jest wyświetlany.",
+  }),
+  href: homeField(z.string().trim().default(""), {
+    label: "Adres odnośnika",
+    description: "Wewnętrzna ścieżka lub kotwica, np. /produkty albo /#kontakt.",
+  }),
+}).default({ label: "", href: "" }), {
+  label,
+  description: "Opcjonalny przycisk. Zostaw puste pola, aby pokazać tylko pierwszy przycisk.",
+});
+
 const responsiveImageSchema = (label: string, description: string) => homeField(
   z.object({
     src: homeField(z.string().trim().min(1, "Wybierz obraz"), {
@@ -125,7 +141,7 @@ const heroSlideSchema = homeField(z.object({
     description: "Do trzech krótkich informacji pod przyciskami. Puste — zostaną użyte dane firmy.",
   }),
   primaryLink: linkSchema("Pierwszy przycisk"),
-  secondaryLink: linkSchema("Drugi przycisk"),
+  secondaryLink: optionalLinkSchema("Drugi przycisk"),
 }), {
   label: "Slajd",
   description: "Jeden ekran karuzeli strony głównej.",

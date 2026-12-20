@@ -225,10 +225,17 @@ watch(
 
     const categoryChanged = selection.categorySlug !== activeCategorySlug.value;
     const groupChanged = selection.groupSlug !== activeGroupSlug.value;
+    // The default selection on first load keeps the index collapsed (client request,
+    // 2026-12-18); search results and a category that left the filter still expand.
+    const shouldExpand = Boolean(activeCategorySlug.value || searchQuery.value.trim());
 
     activeCategorySlug.value = selection.categorySlug;
     activeGroupSlug.value = selection.groupSlug;
     activeEntryId.value = selection.entryId;
+
+    if (!shouldExpand) {
+      return;
+    }
 
     if (categoryChanged) {
       expandedCategorySlug.value = selection.categorySlug;

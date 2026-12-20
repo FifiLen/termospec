@@ -28,10 +28,20 @@ const activeEntry = computed(() => {
   return (activeGroup.value?.entries ?? activeCategory.value?.entries ?? [])
     .find((entry) => entry.id === selection.value.entryId);
 });
-const previewRender = computed(() => activeGroup.value?.render ?? activeCategory.value?.render);
-const previewLabel = computed(() => activeGroup.value?.label ?? activeCategory.value?.label);
+// The menu opens with every main category collapsed (client request, 2026-12-18).
+// Until the visitor picks a branch, the preview shows the first category.
+const previewCategory = computed(() => {
+  return activeCategory.value
+    ?? (selection.value.categorySlug ? undefined : filteredCategories.value[0]);
+});
+const previewRender = computed(() => {
+  return activeGroup.value?.render
+    ?? previewCategory.value?.render
+    ?? previewCategory.value?.groups.find((group) => group.render)?.render;
+});
+const previewLabel = computed(() => activeGroup.value?.label ?? previewCategory.value?.label);
 const previewTarget = computed(() => {
-  const id = activeEntry.value?.id || activeGroup.value?.slug || activeCategory.value?.slug;
+  const id = activeEntry.value?.id || activeGroup.value?.slug || previewCategory.value?.slug;
   return id ? `/produkty#${id}` : "/produkty";
 });
 
@@ -57,6 +67,9 @@ const setGroupExpanded = (categorySlug: string, groupSlug: string, open: boolean
 };
 
 watch(filteredCategories, (categories) => {
+  // Keep the list collapsed until the visitor opens a branch or searches.
+  if (!selection.value.categorySlug && !searchQuery.value.trim()) return;
+
   const next = resolveCatalogueSelection(categories, selection.value);
   if (!next) {
     selection.value = { categorySlug: "", groupSlug: "", entryId: "" };
@@ -94,14 +107,14 @@ watch(filteredCategories, (categories) => {
 
     <div class="min-h-0 min-w-0 overflow-y-auto overscroll-contain">
       <NuxtLink
-        v-if="activeCategory"
+        v-if="previewCategory"
         :to="previewTarget"
         class="group flex h-full min-h-64 flex-col rounded-[1.25rem] p-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand xl:p-7"
         @click.stop="emit('navigate')"
       >
         <div class="shrink-0">
           <p v-if="activeGroup" class="text-xs font-bold uppercase tracking-[0.12em] text-brand">
-            {{ activeCategory.label }}
+            {{ previewCategory.label }}
           </p>
           <h2 class="mt-3 max-w-[28ch] text-2xl font-bold leading-tight tracking-[-0.01em] text-ink 2xl:text-3xl">
             {{ previewLabel }}

@@ -8,7 +8,6 @@ import { rodoSchema } from "~~/schemas/rodo";
 import { seoSchema } from "~~/schemas/seo";
 import { serviceSchema, type ServiceContent } from "~~/schemas/service";
 import { orderServicesByLayout, serviceSlugFromPath } from "~~/data/services";
-import { realizationSchema, type RealizationContent } from "~~/schemas/realization";
 import type { AboutContent } from "~/composables/useAbout";
 import type { CompanyContent } from "~/composables/useCompany";
 import type { FundingContent } from "~/composables/useFunding";
@@ -24,11 +23,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     () => [],
   );
   const isStudioPreview = useState("studio-catalogue-preview", () => false);
-  const studioRealizations = useState<RealizationContent[]>(
-    "studio-realizations",
-    () => [],
-  );
-  const isRealizationPreview = useState("studio-realizations-preview", () => false);
   const studioCompany = useState<CompanyContent | null>("studio-company", () => null);
   const studioAbout = useState<AboutContent | null>("studio-about", () => null);
   const studioHome = useState<HomeContent | null>("studio-home", () => null);
@@ -52,8 +46,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     if (!host) {
       isStudioPreview.value = false;
       studioProducts.value = [];
-      isRealizationPreview.value = false;
-      studioRealizations.value = [];
       studioCompany.value = null;
       studioAbout.value = null;
       studioHome.value = null;
@@ -74,20 +66,6 @@ export default defineNuxtPlugin((nuxtApp) => {
       });
       studioProducts.value = products;
       isStudioPreview.value = true;
-      studioRealizations.value = documents
-        .flatMap((document) => {
-          if (!document.fsPath?.startsWith("realizations/")) {
-            return [];
-          }
-
-          const result = realizationSchema.safeParse(document);
-
-          return result.success
-            ? [{ ...result.data, id: typeof document.id === "string" ? document.id : undefined }]
-            : [];
-        })
-        .sort((left, right) => left.order - right.order);
-      isRealizationPreview.value = true;
 
       const companyDocument = documents.find((document) => document.fsPath === "company.yml");
       const company = companySchema.safeParse(companyDocument);
@@ -154,10 +132,6 @@ export default defineNuxtPlugin((nuxtApp) => {
         isStudioPreview.value = false;
       }
 
-      if (!studioRealizations.value.length) {
-        isRealizationPreview.value = false;
-      }
-
       if (!refreshErrorReported) {
         console.warn(
           "Nie udało się odświeżyć treści ze Studio. Zachowano ostatnie dostępne dane.",
@@ -174,7 +148,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     void refreshStudioDocuments();
     refreshTimer = window.setInterval(refreshStudioDocuments, 1000);
     window.addEventListener("termospec:product-updated", refreshStudioDocuments);
-    window.addEventListener("termospec:realization-updated", refreshStudioDocuments);
   };
 
   const stop = () => {
@@ -183,7 +156,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     }
 
     window.removeEventListener("termospec:product-updated", refreshStudioDocuments);
-    window.removeEventListener("termospec:realization-updated", refreshStudioDocuments);
     window.removeEventListener("beforeunload", stop);
   };
 

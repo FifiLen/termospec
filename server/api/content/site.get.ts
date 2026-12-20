@@ -3,12 +3,11 @@ import { seoPageRoutes } from "../../../data/seo";
 import { orderServicesByLayout, serviceSlugFromPath } from "../../../data/services";
 
 export default defineEventHandler(async (event) => {
-  const [catalogue, about, company, services, realizations, home, products, seo, funding, rodo, koncesja] = await Promise.all([
+  const [catalogue, about, company, services, home, products, seo, funding, rodo, koncesja] = await Promise.all([
     queryCollection(event, "catalogue").first(),
     queryCollection(event, "about").first(),
     queryCollection(event, "company").first(),
     queryCollection(event, "services").all(),
-    queryCollection(event, "realizations").order("order", "ASC").all(),
     queryCollection(event, "home").first(),
     queryCollection(event, "products").where("status", "=", "published").all(),
     queryCollection(event, "seo").first(),
@@ -30,7 +29,6 @@ export default defineEventHandler(async (event) => {
       ...service,
       slug: serviceSlugFromPath(service.stem),
     }))),
-    realizations,
     heroSlides: home?.hero.slides ?? [],
     scopeItems: home?.scope.items ?? [],
     catalogue: catalogue?.categories ?? [],

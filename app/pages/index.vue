@@ -1,10 +1,6 @@
 <script setup lang="ts">
 const home = await useHome();
 
-const { data: publishedRealizations } = await useFetch("/api/content/realizations", {
-  key: "home-realizations",
-});
-
 const company = await useCompany();
 const about = await useAbout();
 const studioEditable = useStudioEditable();
@@ -13,7 +9,6 @@ const heroSlides = computed(() => home.value?.hero.slides ?? []);
 const heroDefaultFacts = computed(() => {
   return (about.value?.metrics ?? []).slice(0, 3).map(({ value, label }) => ({ value, label }));
 });
-const realizations = useRealizations(publishedRealizations);
 
 await usePageSeo("stronaGlowna");
 </script>
@@ -28,7 +23,6 @@ await usePageSeo("stronaGlowna");
       :default-facts="heroDefaultFacts"
     />
     <HomeScope v-if="home" v-bind="studioEditable(home.id)" :scope="home.scope" />
-    <HomeRealizations :realizations="realizations" />
     <HomeContactForm
       v-if="company"
       :company="company"

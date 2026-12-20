@@ -163,7 +163,6 @@ The owner-confirmed `koncesja` link ends the list of page links after `kontakt` 
   - Chłodzenie / wentylacja / klimatyzacja przemysłowa
   - Serwis i modernizacja
   - Pompy ciepła / HVAC, only if confirmed as current offer
-  - Realizacje / referencje
 - Mega menu should have:
   - category title
   - short description

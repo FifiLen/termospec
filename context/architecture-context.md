@@ -74,7 +74,6 @@ Recommended routes:
 - `/rozwiazania/[slug]`
 - `/produkty`
 - `/uslugi`
-- `/realizacje`
 - `/baza-wiedzy`
 - `/do-pobrania`
 

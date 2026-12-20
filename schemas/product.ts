@@ -49,6 +49,7 @@ export const productCatalogueCategorySlugs = [
   "",
   "agregaty-chlodnicze",
   "chlodnice-powietrza",
+  "komory-zraszania",
   "wymienniki-ciepla",
   "parowniki",
   "chlodnice-wyparne-wody",

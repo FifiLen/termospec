@@ -10,7 +10,6 @@ import { fundingSchema } from "../../schemas/funding.ts";
 import { homeSchema } from "../../schemas/home.ts";
 import { koncesjaSchema } from "../../schemas/koncesja.ts";
 import { productSchema } from "../../schemas/product.ts";
-import { realizationSchema } from "../../schemas/realization.ts";
 import { rodoSchema } from "../../schemas/rodo.ts";
 import { seoSchema } from "../../schemas/seo.ts";
 import { serviceSchema } from "../../schemas/service.ts";
@@ -40,7 +39,6 @@ export const loadSearchSources = async (): Promise<SearchSources> => {
     categories: SearchSources["catalogue"];
   };
   const services = await readCollection("services");
-  const realizations = await readCollection("realizations");
   const products = await readCollection("products");
   const home = homeSchema.parse(await readYaml(path.join(contentRoot, "home.yml")));
   const seo = seoSchema.parse(await readYaml(path.join(contentRoot, "seo.yml")));
@@ -58,9 +56,6 @@ export const loadSearchSources = async (): Promise<SearchSources> => {
       ...serviceSchema.parse(data),
       slug: serviceSlugFromPath(file),
     }))),
-    realizations: realizations
-      .map(({ data }) => realizationSchema.parse(data))
-      .sort((left, right) => left.order - right.order),
     heroSlides: home.hero.slides,
     scopeItems: home.scope.items,
     catalogue: catalogue.categories,

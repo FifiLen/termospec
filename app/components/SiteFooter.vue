@@ -16,7 +16,6 @@ const companyLinks: FooterLink[] = [
   { label: "o firmie", to: "/o-firmie" },
   { label: "produkty", to: "/produkty" },
   { label: "usługi", to: "/uslugi" },
-  { label: "realizacje", to: "/#realizacje" },
   { label: "kontakt", to: "/#kontakt" },
 ];
 

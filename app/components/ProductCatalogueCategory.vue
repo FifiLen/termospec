@@ -49,6 +49,16 @@ const detailedCategoryEntries = computed(() => {
   } => Boolean(entry.details));
 });
 
+// A group shows its own description first; the parent category text follows as
+// "O kategorii". Categories without groups show their description directly.
+const focusDescription = computed(() => {
+  return activeGroup.value?.description ?? props.category.description ?? [];
+});
+
+const parentDescription = computed(() => {
+  return activeGroup.value ? (props.category.description ?? []) : [];
+});
+
 const focusLabel = computed(() => {
   return activeGroup.value?.label ?? props.category.label;
 });
@@ -123,6 +133,33 @@ const modelSummary = computed(() => {
       </figure>
     </header>
 
+    <section
+      v-if="focusDescription.length || parentDescription.length"
+      class="border-b border-line px-6 py-8 md:px-8 lg:px-10 lg:py-10"
+      :aria-label="`Opis: ${focusLabel}`"
+    >
+      <div v-if="focusDescription.length" class="max-w-[72ch] space-y-4">
+        <p v-for="(paragraph, index) in focusDescription" :key="index" class="design-body">
+          {{ paragraph }}
+        </p>
+      </div>
+
+      <div
+        v-if="parentDescription.length"
+        class="max-w-[72ch]"
+        :class="focusDescription.length ? 'mt-8 border-t border-line pt-8' : ''"
+      >
+        <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-brand">
+          O kategorii: {{ props.category.label }}
+        </h3>
+        <div class="mt-4 space-y-4">
+          <p v-for="(paragraph, index) in parentDescription" :key="index" class="text-base leading-relaxed text-muted">
+            {{ paragraph }}
+          </p>
+        </div>
+      </div>
+    </section>
+
     <ProductCatalogueTabs
       v-if="focusEntries.length"
       :key="focusIdBase"
@@ -135,13 +172,13 @@ const modelSummary = computed(() => {
 
     <section
       v-else
-      class="px-6 py-10 md:px-8 lg:px-10"
+      class="px-6 py-8 md:px-8 lg:px-10 lg:py-10"
       :aria-label="`Oferta: ${focusLabel}`"
     >
-      <p class="design-body max-w-2xl">
+      <p v-if="!focusDescription.length" class="mb-6 design-body max-w-2xl">
         Szczegółową ofertę w tej grupie przygotowujemy. Zapytaj o dostępne rozwiązania — opisz obiekt i warunki pracy w formularzu kontaktowym.
       </p>
-      <NuxtLink to="/#kontakt" class="design-button mt-6 bg-brand text-white hover:bg-ink">
+      <NuxtLink to="/#kontakt" class="design-button bg-brand text-white hover:bg-ink">
         Zapytaj o {{ focusLabel.toLocaleLowerCase("pl") }} <span aria-hidden="true">→</span>
       </NuxtLink>
     </section>
