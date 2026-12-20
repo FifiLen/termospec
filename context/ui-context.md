@@ -65,6 +65,8 @@ Nuxt UI's `primary` colour is the brand red: `app/app.config.ts` sets `ui.colors
 
 Host Grotesk (variable weights 300–800, self-hosted through `@nuxt/fonts`) is the single family for UI, body and headings, replacing DM Sans per the PSD. Homepage type is specified against the 1920 px artboard and scales with viewport through `clamp(…, vw, …)`; shared helpers `.design-shell` (111 rem max, `--design-gutter` ≈ 73 px at 1920), `.design-heading` (bold ~73 px, 1.19 line height), `.design-lead` (~25 px), `.design-subheading` (~29 px bold), `.design-body` (~22 px) and `.design-button` (pill CTA) live in `main.css`. Section eyebrows use `SectionEyebrow` (96 px red rule + uppercase 0.24em tracked label).
 
+Cross-browser rules (client report of text shifting between Edge and Chrome): the page scrollbar has a fixed styled width (12 px `::-webkit-scrollbar` in Chromium/Safari, `scrollbar-width: thin` in Firefox) so every browser gets the same content width; do not add `scrollbar-width`/`scrollbar-color` for Chromium, as that switches the styled bar off. Do not set `text-rendering: geometricPrecision` (it changes glyph widths per engine). Text whose font size depends on the window height (`svh`) must get its width in `em`, as the hero title does (`lg:max-w-[9.5em]`), so line breaks do not depend on the browser's toolbar height.
+
 Typography direction:
 
 - Big, confident headings.

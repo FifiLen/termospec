@@ -567,10 +567,13 @@ onUnmounted(() => {
                 <span>{{ slideCaption(slide) }}</span>
               </p>
 
+              <!-- From lg up the title size also follows the window height (browser
+                   toolbars differ between Edge, Chrome and Safari), so its width is in em:
+                   the line breaks stay the same in every browser, screen and zoom level. -->
               <h2
                 data-hero-reveal
                 :aria-label="slide.title.replace('\n', ' ')"
-                class="mt-[clamp(1.25rem,2.2vw,2.65rem)] max-w-[clamp(17rem,46vw,55rem)] text-[clamp(2.4rem,min(4.84vw,8.6svh),5.8rem)] font-bold leading-[0.99] tracking-[-0.018em] text-white"
+                class="mt-[clamp(1.25rem,2.2vw,2.65rem)] max-w-[clamp(17rem,46vw,55rem)] lg:max-w-[9.5em] text-[clamp(2.4rem,min(4.84vw,8.6svh),5.8rem)] font-bold leading-[0.99] tracking-[-0.018em] text-white"
               >
                 <span
                   v-for="(line, lineIndex) in slide.title.split('\n')"

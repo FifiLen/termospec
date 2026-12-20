@@ -102,9 +102,51 @@
     font-size: calc(var(--text-scale) * max(100%, 100vw / 120));
     background: var(--surface);
     font-family: var(--font-sans);
-    text-rendering: geometricprecision;
+    /*
+     * No text-rendering override: geometricPrecision turns off hinting in some
+     * engines only (Firefox, Chromium on Linux), so the same text got different
+     * glyph widths and line breaks per browser. Kerning is set explicitly instead.
+     */
+    font-kerning: normal;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /*
+   * One page scrollbar width in every browser. Without this, Chrome/Edge on
+   * Windows reserve 17 px or overlay the bar (depending on version and the
+   * "always show scrollbars" setting) and macOS overlays it, so the same window
+   * gets a different content width and grids and text wrap differently.
+   * A styled ::-webkit-scrollbar always takes the same layout space in Chromium
+   * browsers and Safari. Firefox does not know that selector and gets the
+   * standard thin scrollbar instead (closest width it allows). The standard
+   * properties stay out of Chromium on purpose: they would switch off the
+   * styled bar above.
+   */
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  html::-webkit-scrollbar-track {
+    background: var(--surface);
+  }
+
+  html::-webkit-scrollbar-thumb {
+    border: 3px solid var(--surface);
+    border-radius: 999px;
+    background: rgb(10 24 71 / 0.32);
+  }
+
+  html::-webkit-scrollbar-thumb:hover {
+    background: rgb(10 24 71 / 0.5);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: rgb(10 24 71 / 0.32) var(--surface);
+      scrollbar-width: thin;
+    }
   }
 
   html[data-accessibility-text-size="large"] {
