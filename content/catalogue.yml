@@ -12,6 +12,13 @@ categories:
         slug: agregaty-sprezarka-tlokowa
         description:
           - "Agregaty chłodnicze ze sprężarkami tłokowymi wykonujemy w zakresie mocy chłodniczych od 100 kW do 800 kW. Z reguły posiadają cztero- lub dwustopniową regulację wydajności, co pozwala na elastyczne dostosowanie pracy agregatu do zmiennych warunków obciążenia instalacji, oraz posiadają odciążony system rozruchu. Sprężarki występują w wersjach półhermetycznych, tj. ze zintegrowanym silnikiem, oraz otwartych, gdzie silnik zewnętrzny jest zesprzęglony z wałem sprężarki. Sterowanie opiera się na iskrobezpiecznych lub przemysłowych sterownikach programowalnych typu Siemens, Wago lub Schneider z możliwością podglądu i rejestracji parametrów pracy oraz ich transmisją do systemów użytkownika – np. SCADA. Agregaty te występują w wykonaniu zarówno standardowym, jak i przeciwwybuchowym (ATEX)."
+        specs:
+          - { label: "Moc chłodnicza", value: "100–800 kW" }
+          - { label: "Regulacja wydajności", value: "z reguły cztero- lub dwustopniowa" }
+          - { label: "Sprężarki", value: "półhermetyczne lub otwarte" }
+          - { label: "Sterowanie", value: "sterowniki Siemens, Wago lub Schneider, iskrobezpieczne lub przemysłowe" }
+          - { label: "Transmisja danych", value: "do systemów użytkownika, np. SCADA" }
+          - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
         render:
           src: /images/products/catalogue-renders/agregaty-sprezarka-tlokowa.jpg
           alt: Agregat chłodniczy Termospec ze sprężarką tłokową
@@ -26,6 +33,13 @@ categories:
         slug: agregaty-sprezarka-srubowa
         description:
           - "Agregaty chłodnicze ze sprężarkami śrubowymi wykonujemy w zakresie mocy chłodniczych od 100 kW do 3000 kW. Posiadają stopniowaną lub płynną regulację wydajności, co pozwala na elastyczne dostosowanie pracy agregatu do zmiennych warunków obciążenia instalacji, oraz posiadają odciążony system rozruchu. Sprężarki występują w wersjach półhermetycznych, tj. ze zintegrowanym silnikiem, oraz otwartych, gdzie silnik zewnętrzny jest zesprzęglony z wałem sprężarki. Sterowanie opiera się na iskrobezpiecznych lub przemysłowych sterownikach programowalnych typu Siemens, Wago lub Schneider z możliwością podglądu i rejestracji parametrów pracy oraz ich transmisją do systemów użytkownika – np. SCADA. Agregaty te występują w wykonaniu zarówno standardowym, jak i przeciwwybuchowym (ATEX)."
+        specs:
+          - { label: "Moc chłodnicza", value: "100–3000 kW" }
+          - { label: "Regulacja wydajności", value: "stopniowana lub płynna" }
+          - { label: "Sprężarki", value: "półhermetyczne lub otwarte" }
+          - { label: "Sterowanie", value: "sterowniki Siemens, Wago lub Schneider, iskrobezpieczne lub przemysłowe" }
+          - { label: "Transmisja danych", value: "do systemów użytkownika, np. SCADA" }
+          - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
         render:
           src: /images/products/catalogue-renders/agregaty-sprezarka-srubowa.jpg
           alt: Agregat chłodniczy Termospec ze sprężarką śrubową
@@ -45,6 +59,10 @@ categories:
         slug: agregaty-dwu-sprezarkowe
         description:
           - "Agregaty chłodnicze dwusprężarkowe przeznaczone są do instalacji wymagających dużej mocy i elastyczności w regulacji wydajności chłodniczej oraz wysokiej dyspozycyjności i możliwości dostosowania pracy urządzenia do zmiennych warunków eksploatacyjnych. Agregaty te występują ze sprężarkami tłokowymi lub śrubowymi, w wersjach półhermetycznych oraz otwartych. Ich zastosowanie jest zasadne zarówno dla dwóch niezależnych (odseparowanych) jednostek chłodzących, jak i połączonych w jednym obiegu. Agregaty chłodnicze dwusprężarkowe cechuje przede wszystkim możliwość uzyskiwania oszczędności w zakresie zużycia energii elektrycznej i wody względem dwóch indywidualnych jednostek o tej samej sumarycznej mocy chłodniczej. Agregaty te występują w wykonaniu zarówno standardowym, jak i przeciwwybuchowym (ATEX)."
+        specs:
+          - { label: "Sprężarki", value: "tłokowe lub śrubowe, półhermetyczne lub otwarte" }
+          - { label: "Układ", value: "dwie niezależne jednostki lub jeden wspólny obieg" }
+          - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
         render:
           src: /images/products/catalogue-renders/agregaty-dwu-sprezarkowe.jpg
           alt: Dwusprężarkowy agregat chłodniczy Termospec
@@ -56,6 +74,12 @@ categories:
         slug: agregaty-duzych-mocy
         description:
           - "Projektujemy, produkujemy i serwisujemy agregaty chłodnicze dużej mocy, które są dedykowane do pracy w rozbudowanych systemach klimatyzacji i chłodzenia powietrza w tunelach oraz w podziemnych zakładach górniczych. Oferowane urządzenia charakteryzują się zakresem mocy chłodniczej: 990 kW, 1200 kW, 2000 kW i 3000 kW i są przystosowane do tak zwanej pracy pośredniej, tj. z wodnymi chłodnicami powietrza. Urządzenia te są wyposażone w wydajne sprężarki śrubowe, zapewniające wysoką moc chłodniczą, stabilną pracę oraz możliwość dostosowania wydajności instalacji do aktualnego zapotrzebowania mocy chłodniczej. Sterowanie opiera się na iskrobezpiecznych lub przemysłowych sterownikach programowalnych typu Siemens, Wago lub Schneider z możliwością podglądu i rejestracji parametrów pracy oraz ich transmisją do systemów użytkownika – np. SCADA. Agregaty te występują w wykonaniu zarówno standardowym, jak i przeciwwybuchowym (ATEX)."
+        specs:
+          - { label: "Sprężarki", value: "śrubowe" }
+          - { label: "Praca", value: "pośrednia, z wodnymi chłodnicami powietrza" }
+          - { label: "Sterowanie", value: "sterowniki Siemens, Wago lub Schneider, iskrobezpieczne lub przemysłowe" }
+          - { label: "Transmisja danych", value: "do systemów użytkownika, np. SCADA" }
+          - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
         render:
           src: /images/products/catalogue-renders/agregaty-duzych-mocy.jpg
           alt: Agregat chłodniczy Termospec dużej mocy
@@ -69,6 +93,10 @@ categories:
         slug: agregaty-malych-mocy
         description:
           - "Projektujemy, produkujemy i serwisujemy agregaty klimatyzacyjne małych mocy o wydajności chłodniczej od 1 do 60 kW, które są przeznaczone do lokalnego, miejscowego chłodzenia powietrza, na przykład w komorach podziemnych zakładów górniczych, kabinach operatorów maszyn górniczych, kabinach operatorów zakładów przemysłowych, ale również w przemyśle spożywczym (komory przechowalni). W zależności od potrzeb i przeznaczenia agregaty te są produkowane jako jednostki stacjonarne lub mobilne. Agregaty te występują w wykonaniu zarówno standardowym, jak i przeciwwybuchowym (ATEX)."
+        specs:
+          - { label: "Moc chłodnicza", value: "1–60 kW" }
+          - { label: "Rodzaj jednostki", value: "stacjonarna lub mobilna" }
+          - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
         render:
           src: /images/products/catalogue-renders/agregaty-malych-mocy.jpg
           alt: Agregat klimatyzacyjny Termospec małej mocy
@@ -78,6 +106,11 @@ categories:
         slug: mobilne-urzadzenia-chlodnicze
         description:
           - "Mobilne urządzenia chłodnicze marki TERMOSPEC są dostępne w zakresie wydajności od 4 do 120 kW. Ich cechą charakterystyczną jest montaż na podwoziu kołowym oraz możliwość zasilania zarówno z sieci elektrycznej, jak i w sposób niezależny, oparty na bateriach lub magazynach energii. Agregaty te mogą występować w wykonaniu zarówno standardowym, jak i przeciwwybuchowym (ATEX)."
+        specs:
+          - { label: "Moc chłodnicza", value: "4–120 kW" }
+          - { label: "Montaż", value: "na podwoziu kołowym" }
+          - { label: "Zasilanie", value: "sieć elektryczna, baterie lub magazyny energii" }
+          - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
         note: do dalszej rozbudowy
         render:
           src: /images/products/catalogue-renders/mobilne-urzadzenia-chlodnicze.jpg
@@ -89,6 +122,11 @@ categories:
     description:
       - "Chłodnice powietrza Firmy TERMOSPEC o mocach chłodniczych od 10 do 500 kW są przeznaczone do chłodzenia stosunkowo dużych objętości powietrza (dużej kubatury) w bardzo wymagających warunkach, takich jak wysoka temperatura i wilgotność oraz duże zapylenie. Są to najczęściej podziemne wyrobiska górnicze oraz tunele drogowe i wentylacyjne, a także inne pomieszczenia zlokalizowane pod ziemią lub na powierzchni zakładów górniczych i przemysłowych."
       - "Chłodnice powietrza typoszeregu CP (obudowa w kształcie prostopadłościennym) oraz CPO (obudowa w kształcie owalnym) mogą pracować z wentylatorami każdej marki i są dedykowane do pracy z instalacjami wody lodowej, glikolu i tak zwanego lodu binarnego. Czynnikiem chłodzącym jest schłodzone medium dostarczane z centralnych lub grupowych systemów klimatyzacji lub z agregatów chłodniczych pośredniego działania. Przepływające przez wymiennik ciepła powietrze oddaje energię cieplną wodzie, dzięki czemu następuje obniżenie jego temperatury i poprawa warunków klimatycznych w miejscu pracy. Oferta Firmy TERMOSPEC w zakresie chłodnic powietrza jest bardzo rozbudowana, począwszy od najmniejszych, przenośnych jednostek dedykowanych do miejsc o małej kubaturze, po bardzo duże jednostki produkowane jako urządzenia o charakterze stacjonarnym (powyżej 100 kW). Wszystkie chłodnice powietrza marki TERMOSPEC występują w wykonaniu standardowym oraz przeciwwybuchowym (ATEX)."
+    specs:
+      - { label: "Obudowa", value: "prostopadłościenna (CP) lub owalna (CPO)" }
+      - { label: "Czynnik chłodzący", value: "woda lodowa, glikol lub lód binarny" }
+      - { label: "Wentylatory", value: "każdej marki" }
+      - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
     render:
       src: /images/products/catalogue-renders/chlodnice-powietrza.jpg
       alt: Chłodnica powietrza Termospec
@@ -109,6 +147,12 @@ categories:
     description:
       - "W warunkach podziemnych, wszędzie tam, gdzie występuje możliwość zagospodarowania większej przestrzeni dla systemów chłodzenia, rekomendujemy i polecamy specjalnie zaprojektowane komory zraszania Firmy TERMOSPEC. Komory zraszania działają na tej samej zasadzie co chłodnice powietrza, tzn. schładzają przepływające przez komory ciepłe powietrze za pomocą komorowego systemu zraszania zimną wodą, a schłodzone w ten sposób powietrze jest następnie przekierowywane do chłodzonej przestrzeni, np. do podziemnych wyrobisk górniczych lub innych pomieszczeń wymagających obniżenia temperatury."
       - "Komory zraszania stanowią istotną alternatywę dla klasycznych chłodnic powietrza, gdzie w zamian za akceptację o wiele większych gabarytów komory (w stosunku do największych dostępnych chłodnic powietrza) otrzymujemy znacznie efektywniejszy system chłodzenia oraz uproszczony schemat dostępu i serwisowania instalacji. Komory zraszania są projektowane i produkowane na specjalne zamówienia klientów zarówno przy wykorzystaniu istniejącego ukształtowania wyrobiska, jak i jako komory kontenerowe. Nasze dotychczasowe realizacje to komory zraszania o mocy chłodniczej 1 MW, 1,6 MW oraz 3 MW, a stosowane przez nas rozwiązania są objęte ochroną patentową."
+    specs:
+      - { label: "Moc dotychczasowych realizacji", value: "1 MW, 1,6 MW i 3 MW" }
+      - { label: "Sposób chłodzenia", value: "zraszanie zimną wodą" }
+      - { label: "Zabudowa", value: "w istniejącym wyrobisku lub kontenerowa" }
+      - { label: "Produkcja", value: "na specjalne zamówienie" }
+      - { label: "Ochrona", value: "rozwiązania objęte ochroną patentową" }
     render:
       src: /images/products/catalogue-renders/komory-zraszania.jpg
       alt: Komory zraszania Termospec w wyrobisku podziemnym z instalacją zimnej wody i agregatami chłodniczymi
@@ -134,6 +178,10 @@ categories:
         slug: parowniki-powietrza
         description:
           - "Parowniki bezpośredniego działania przeznaczone są do bezpośredniego chłodzenia powietrza. Następuje w nich wymiana cieplna pomiędzy przepływającym powietrzem i czynnikiem chłodniczym, w wyniku czego otrzymujemy obniżenie temperatury przepływającego powietrza. Schłodzone powietrze kierowane jest następnie bezpośrednio do chłodzonej przestrzeni, na przykład do podziemnych wyrobisk górniczych lub innych pomieszczeń wymagających obniżenia temperatury."
+        specs:
+          - { label: "Działanie", value: "bezpośrednie" }
+          - { label: "Chłodzone medium", value: "powietrze" }
+          - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
         render:
           src: /images/products/catalogue-renders/parowniki-powietrza.jpg
           alt: Parownik powietrza bezpośredniego działania Termospec
@@ -145,6 +193,11 @@ categories:
         description:
           - "Parowniki pośredniego działania przeznaczone są do chłodzenia przepływającej wody lub glikolu. W parownikach pośredniego działania występuje wymiana cieplna pomiędzy przepływającym medium, np. wodą, i czynnikiem chłodniczym, w wyniku czego otrzymujemy obniżenie temperatury medium. Schłodzona woda jest następnie przetłaczana za pomocą pomp do chłodnic, gdzie następuje oddanie zimna do przepływającego przez chłodnice powietrza, a schłodzone w ten sposób powietrze jest przekierowywane do chłodzonej przestrzeni, np. do podziemnych wyrobisk górniczych lub innych pomieszczeń wymagających obniżenia temperatury."
           - "Woda schłodzona w parowniku pozwala na „przetransportowanie chłodu” na znacznie większą odległość niż w układach z parownikami bezpośredniego działania, co zaś umożliwia zasilanie wielu miejsc odbioru chłodu z jednego punktu."
+        specs:
+          - { label: "Działanie", value: "pośrednie" }
+          - { label: "Chłodzone medium", value: "woda lub glikol" }
+          - { label: "Odbiór chłodu", value: "wiele miejsc zasilanych z jednego punktu" }
+          - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
         render:
           src: /images/products/catalogue-renders/parowniki-wodne.jpg
           alt: Parownik wodny Termospec
@@ -156,6 +209,10 @@ categories:
     description:
       - "Firma TERMOSPEC zajmuje się także projektowaniem i produkcją chłodnic wyparnych wody, które są przeznaczone do odprowadzania ciepła generowanego w trakcie produkcji chłodu. Ciepło to jest odbierane ze skraplaczy agregatów chłodniczych pracujących w układach zamkniętych. Chłodnice wyparne wody znajdują szczególne zastosowanie w instalacjach klimatyzacji kopalnianej, w miejscach, w których nie ma możliwości doprowadzenia i wykorzystania odpowiedniej ilości wody technologicznej do bezpośredniego chłodzenia skraplaczy."
       - "Chłodnice wyparne umożliwiają odprowadzanie ciepła z obiegu wodnego do powietrza, wykorzystując zjawisko parowania wody. Ciepła woda przepływająca przez wymiennik ciepła jest zraszana wodą obiegową, a przepływ powietrza wymuszany przez wentylator intensyfikuje proces wymiany ciepła. Część wody odparowuje, odbierając energię cieplną z chłodzonego medium. Pozostałe ciepło odprowadzane jest wraz ze strumieniem powietrza do atmosfery. W rozwiązaniach stosowanych w kopalniach ciepło odprowadzane jest do strumienia powietrza zużytego, usuwanego z podziemnych wyrobisk przez system wentylacji kopalnianej. Dzięki temu chłodnice wyparne wody stanowią alternatywę dla układów wykorzystujących wodę technologiczną jako medium chłodzące skraplacze. Wszystkie chłodnice wyparne wody marki TERMOSPEC występują w wykonaniu zarówno standardowym, jak i przeciwwybuchowym (ATEX)."
+    specs:
+      - { label: "Przeznaczenie", value: "odprowadzanie ciepła ze skraplaczy agregatów" }
+      - { label: "Zasada działania", value: "odparowanie wody przy wymuszonym przepływie powietrza" }
+      - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
     render:
       src: /images/products/catalogue-renders/chlodnice-wyparne-wody.jpg
       alt: Chłodnica wyparna wody Termospec
@@ -172,6 +229,11 @@ categories:
     slug: systemy-redukcji-cisnienia
     description:
       - "Firma TERMOSPEC, bazując na 30-letnim doświadczeniu w projektowaniu i pracy z systemami wysokiego ciśnienia do 160 bar, oferuje kompleksowe rozwiązania w zakresie redukcji ciśnienia wody w instalacjach i sieciach rurociągowych. Produkowane przez nas systemy przeznaczone są do rurociągów o średnicach od DN50 do DN250 (350), wykorzystując zawory redukcyjne o stałym i zmiennym stopniu redukcji ciśnienia, sięgającym nawet 4:1. Uzupełnieniem oferty jest pełen zakres wyposażenia punktów i stacji redukcyjnych, obejmujący m.in. zawory bezpieczeństwa, przepustnice oraz płynne regulatory ciśnienia w zakresie od 4 do 25 bar. Dzięki wieloletniemu doświadczeniu zapewniamy sprawdzone, niezawodne i dopasowane do wymagań instalacji rozwiązania, gwarantujące bezpieczną i stabilną pracę systemów wodociągowych."
+    specs:
+      - { label: "Ciśnienie", value: "do 160 bar" }
+      - { label: "Średnice rurociągów", value: "DN50–DN250 (350)" }
+      - { label: "Stopień redukcji", value: "stały lub zmienny, nawet 4:1" }
+      - { label: "Płynna regulacja ciśnienia", value: "4–25 bar" }
     render:
       src: /images/products/catalogue-renders/systemy-redukcji-cisnienia.jpg
       alt: Stacja redukcji ciśnienia wody Termospec w wyrobisku podziemnym
@@ -187,6 +249,11 @@ categories:
       - "Firma TERMOSPEC konstruuje i produkuje urządzenia ciśnieniowe przeznaczone do przemysłowych instalacji chłodniczych, klimatyzacyjnych i technologicznych. Oferta obejmuje przede wszystkim skraplacze płaszczowo-rurowe oraz wymienniki ciepła płaszczowo-rurowe, wykonywane z uwzględnieniem indywidualnych wymagań technicznych i parametrów pracy instalacji."
       - "Produkowane urządzenia znajdują zastosowanie w agregatach chłodniczych oraz różnego rodzaju układach wymiany ciepła, w których wymagane jest przekazywanie energii cieplnej pomiędzy dwoma mediami. Konstrukcja płaszczowo-rurowa zapewnia odpowiednie warunki wymiany ciepła i umożliwia dostosowanie urządzenia do wymaganej wydajności oraz ciśnienia roboczego."
       - "W zależności od przeznaczenia urządzenia te są projektowane do pracy z różnymi czynnikami chłodniczymi, wodą oraz innymi mediami (czystymi i zanieczyszczonymi) stosowanymi w instalacjach przemysłowych. Wszystkie zbiorniki ciśnieniowe marki TERMOSPEC występują w wykonaniu zarówno standardowym, jak i przeciwwybuchowym (ATEX)."
+    specs:
+      - { label: "Konstrukcja", value: "płaszczowo-rurowa" }
+      - { label: "Media", value: "czynniki chłodnicze, woda i inne media" }
+      - { label: "Zastosowanie", value: "agregaty chłodnicze i układy wymiany ciepła" }
+      - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
     render:
       src: /images/products/catalogue-renders/wymienniki-ciepla.jpg
       alt: Wymienniki ciepła Termospec w kategorii zbiorników ciśnieniowych
@@ -208,6 +275,12 @@ categories:
       - "Firma TERMOSPEC zajmuje się projektowaniem i wdrażaniem systemów sterowania oraz szaf automatyki przeznaczonych do obsługi urządzeń chłodniczych i klimatyzacyjnych oraz całych systemów chłodniczych stosowanych w podziemnych zakładach górniczych i dużych instalacjach przemysłowych. Oferowane rozwiązania obejmują zarówno sterowanie pojedynczymi urządzeniami, jak i kompleksowe układy automatyki nadzorujące pracę rozbudowanych instalacji chłodniczych: agregatów, pomp, falowników, wentylatorów, elektrozaworów itd."
       - "Systemy sterowania wykonujemy jako standardowe oraz przeznaczone do przestrzeni zagrożonych wybuchem (ATEX). Standardowe systemy oparte są na przemysłowych sterownikach programowalnych (np. Siemens, Wago, Schneider), natomiast systemy przeciwwybuchowe to z reguły nasze autorskie rozwiązania dostosowywane do danego rejonu i rodzaju występujących zagrożeń."
       - "W zależności od wymagań użytkownika parametry pracy mogą być monitorowane zarówno pod ziemią, jak i na powierzchni. Oprogramowanie umożliwia kontrolę dostępu do systemu, rejestrację i przegląd parametrów eksploatacyjnych, a także generowanie wydruków danych oraz wykresów obrazujących przebieg pracy urządzenia."
+    specs:
+      - { label: "Zakres", value: "pojedyncze urządzenia lub całe instalacje" }
+      - { label: "Sterowniki", value: "przemysłowe, np. Siemens, Wago, Schneider" }
+      - { label: "Monitoring", value: "pod ziemią i na powierzchni" }
+      - { label: "Oprogramowanie", value: "kontrola dostępu, rejestracja parametrów, wydruki i wykresy" }
+      - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
     note: do dalszej rozbudowy
     render:
       src: /images/products/catalogue-renders/systemy-sterownicze.jpg
@@ -220,6 +293,14 @@ categories:
     description:
       - "Firma TERMOSPEC posiada w swojej ofercie wentylatory osiowe, które są przeznaczone do wymuszania przepływu powietrza w instalacjach chłodniczych i wentylacyjnych. Wentylatory naszej produkcji znajdują zastosowanie w zakładach przemysłowych oraz w powierzchniowych i podziemnych zakładach górniczych. Oferta obejmuje urządzenia o średnicach od 250 do 800 mm, które charakteryzują się zróżnicowanymi parametrami przepływu powietrza i ciśnienia całkowitego. W zależności od modelu wentylatory osiągają wydajność od 0,7 do 9 m³/s oraz ciśnienie całkowite od 140 do 900 Pa. Wentylatory naszej marki są wyposażone w silniki elektryczne o mocy od 0,75 do 11 kW. Dostępne warianty napięcia zasilania obejmują 400, 500, 660, 1000 lub 1140 V, a urządzenia mogą być przystosowane do pracy przy częstotliwości 50 lub 60 Hz."
       - "Szeroki zakres wielkości i parametrów technicznych umożliwia dobór wentylatora do wymaganej wydajności przepływu powietrza oraz oporów instalacji. Konstrukcja urządzeń i parametry wykonania mogą być również dostosowane do indywidualnych wymagań klienta. Wszystkie dostępne wentylatory marki TERMOSPEC występują w wykonaniu zarówno standardowym, jak i przeciwwybuchowym (ATEX)."
+    specs:
+      - { label: "Rodzaj", value: "osiowe" }
+      - { label: "Średnice", value: "250–800 mm" }
+      - { label: "Wydajność", value: "0,7–9 m³/s" }
+      - { label: "Ciśnienie całkowite", value: "140–900 Pa" }
+      - { label: "Moc silnika", value: "0,75–11 kW" }
+      - { label: "Zasilanie", value: "400, 500, 660, 1000 lub 1140 V, 50 lub 60 Hz" }
+      - { label: "Wykonanie", value: "standardowe lub przeciwwybuchowe (ATEX)" }
     note: do dalszej rozbudowy
     render:
       src: /images/products/catalogue-renders/wentylatory.jpg

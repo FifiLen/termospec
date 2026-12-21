@@ -6,6 +6,7 @@ import { parse } from "yaml";
 
 import {
   hasProductContent,
+  polishModelCount,
   mergeProductsIntoCatalogue,
   normalizeCatalogueText,
   resolveCatalogueSelection,
@@ -198,4 +199,35 @@ test("only placed records with authored copy count as product content", async ()
   assert.equal(hasProductContent(undefined), false);
   assert.equal(hasProductContent(toProductFamily(emptyRecord, "TS-200")), false);
   assert.equal(hasProductContent(toProductFamily(authoredRecord, "TS-150")), true);
+});
+
+test("key parameters only repeat figures from the client descriptions", async () => {
+  const catalogue = await readYaml<CatalogueFile>(
+    path.join(repositoryRoot, "content/catalogue.yml"),
+  );
+  const figures = (value: string) => value.match(/\d+(?:,\d+)?/g) ?? [];
+  let checked = 0;
+
+  for (const category of catalogue.categories) {
+    for (const branch of [category, ...category.groups]) {
+      const source = new Set(figures((branch.description ?? []).join(" ")));
+
+      for (const spec of branch.specs ?? []) {
+        assert.ok(spec.label.trim() && spec.value.trim(), `${branch.slug}: empty parameter`);
+        for (const figure of figures(spec.value)) {
+          assert.ok(source.has(figure), `${branch.slug}: ${figure} is not in the description`);
+          checked += 1;
+        }
+      }
+    }
+  }
+
+  assert.ok(checked > 20);
+});
+
+test("model counts use Polish plural forms", () => {
+  assert.deepEqual(
+    [1, 3, 5, 11, 12, 22].map(polishModelCount),
+    ["1 model", "3 modele", "5 modeli", "11 modeli", "12 modeli", "22 modele"],
+  );
 });

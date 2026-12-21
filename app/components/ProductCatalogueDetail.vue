@@ -18,6 +18,7 @@ const labels = computed(() => {
       relatedProducts: "Related products",
       serviceScope: "Support scope",
       draft: "Draft",
+      specs: "Parameters",
       technicalData: "Technical data",
       parameter: "Parameter",
       value: "Value",
@@ -43,6 +44,7 @@ const labels = computed(() => {
     relatedProducts: "Urządzenia powiązane",
     serviceScope: "Zakres wsparcia",
     draft: "Szkic",
+    specs: "Parametry",
     technicalData: "Dane techniczne",
     parameter: "Parametr",
     value: "Wartość",
@@ -148,7 +150,7 @@ const hasProductScope = computed(() => {
               Wybrany model
             </p>
             <span
-              v-if="props.product.powerRange"
+              v-if="props.product.powerRange && !props.product.specs.length"
               class="text-xs font-semibold text-muted"
             >
               {{ props.product.powerRange }}
@@ -162,7 +164,7 @@ const hasProductScope = computed(() => {
           </div>
 
           <div class="mt-4 flex flex-wrap items-end gap-x-5 gap-y-2">
-            <h3 class="text-[clamp(2rem,3.6cqw,3rem)] font-bold leading-[1.08] tracking-[-0.015em] text-heading">
+            <h3 class="text-[clamp(1.5rem,2.7cqw,2.25rem)] font-bold leading-[1.08] tracking-[-0.015em] text-heading">
               {{ props.product.title }}
             </h3>
             <span
@@ -195,21 +197,21 @@ const hasProductScope = computed(() => {
         </div>
       </div>
 
-      <dl
-        v-if="props.product.specs.length"
-        class="mt-10 grid border-y border-line sm:grid-cols-2 xl:grid-cols-3"
-      >
-        <div
-          v-for="spec in props.product.specs"
-          :key="`${spec.label}-${spec.value}`"
-          class="py-5 sm:pe-6 xl:border-e xl:border-line xl:px-6 xl:first:ps-0 xl:last:border-e-0"
-        >
-          <dt class="text-xs font-bold uppercase tracking-[0.14em] text-muted">
-            {{ spec.label }}
-          </dt>
-          <dd class="mt-2 text-base font-semibold leading-6 text-heading">{{ spec.value }}</dd>
-        </div>
-      </dl>
+      <div v-if="props.product.specs.length" class="mt-10 grid gap-x-10 gap-y-5 @3xl:grid-cols-[13rem_minmax(0,1fr)]">
+        <h4 class="design-subheading text-balance">
+          {{ labels.specs }}
+        </h4>
+        <dl class="grid gap-y-4 @3xl:gap-y-3 @3xl:pt-1">
+          <div
+            v-for="spec in props.product.specs"
+            :key="`${spec.label}-${spec.value}`"
+            class="grid gap-x-8 gap-y-0.5 @lg:grid-cols-[12rem_minmax(0,1fr)]"
+          >
+            <dt class="text-base leading-7 text-muted">{{ spec.label }}</dt>
+            <dd class="text-base font-semibold leading-7 text-heading">{{ spec.value }}</dd>
+          </div>
+        </dl>
+      </div>
 
       <section
         v-if="hasPurpose"
@@ -235,7 +237,7 @@ const hasProductScope = computed(() => {
             <li
               v-for="item in purposeItems"
               :key="item"
-              class="flex gap-4 border-t border-line pt-4 text-base font-semibold leading-6 text-heading"
+              class="flex gap-4 text-base font-semibold leading-6 text-heading"
             >
               <span class="mt-2 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
               <span>{{ item }}</span>
@@ -245,7 +247,7 @@ const hasProductScope = computed(() => {
       </section>
 
       <section v-if="props.product.gallery.length" class="mt-12 lg:mt-16">
-        <div class="mb-6 border-b border-line pb-5">
+        <div class="mb-6">
           <h4 class="design-subheading">
             {{ labels.gallery }}
           </h4>
@@ -273,21 +275,18 @@ const hasProductScope = computed(() => {
         </div>
       </section>
 
-      <section v-if="narrativeSections.length" class="mt-12 lg:mt-16">
-        <div class="grid gap-8 border-b border-line pb-7 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] md:items-end">
-          <h4 class="design-subheading">
-            {{ labels.technicalDescription }}
-          </h4>
-          <p v-if="props.product.lead" class="max-w-2xl text-base leading-7 text-muted md:justify-self-end">
+      <section v-if="narrativeSections.length" class="mt-12 lg:mt-16 grid gap-x-10 gap-y-5 @3xl:grid-cols-[13rem_minmax(0,1fr)]">
+        <h4 class="design-subheading text-balance">
+          {{ labels.technicalDescription }}
+        </h4>
+
+        <div class="grid gap-10 md:grid-cols-2 @3xl:pt-1">
+          <p v-if="props.product.lead" class="max-w-2xl text-base leading-7 text-muted md:col-span-2">
             {{ props.product.lead }}
           </p>
-        </div>
-
-        <div class="grid gap-px overflow-hidden rounded-b-2xl bg-line md:grid-cols-2">
           <article
             v-for="section in narrativeSections"
             :key="section.title"
-            class="bg-white px-1 py-8 md:px-8 md:py-10"
           >
             <h5 class="text-xl font-bold leading-tight text-heading">
               {{ section.title }}
@@ -314,24 +313,24 @@ const hasProductScope = computed(() => {
           {{ labels.technicalData }}
         </h4>
 
-        <div class="mt-7 overflow-x-auto border-t border-line">
+        <div class="mt-7 overflow-x-auto">
           <table class="w-full min-w-lg border-collapse text-start">
             <thead>
-              <tr class="border-b border-line text-xs font-bold uppercase tracking-wide text-muted">
-                <th scope="col" class="py-4 pe-5 text-start">{{ labels.parameter }}</th>
-                <th scope="col" class="py-4 pe-5 text-start">{{ labels.value }}</th>
-                <th scope="col" class="py-4 text-start">{{ labels.unit }}</th>
+              <tr class="text-sm text-muted">
+                <th scope="col" class="px-4 py-3 text-start font-normal">{{ labels.parameter }}</th>
+                <th scope="col" class="px-4 py-3 text-start font-normal">{{ labels.value }}</th>
+                <th scope="col" class="px-4 py-3 text-start font-normal">{{ labels.unit }}</th>
               </tr>
             </thead>
             <tbody>
               <tr
                 v-for="row in props.product.technicalData"
                 :key="`${row.label}-${row.value}-${row.unit}`"
-                class="border-b border-line/70 text-sm leading-6 text-ink"
+                class="text-base leading-6 text-ink odd:bg-surface"
               >
-                <th scope="row" class="py-4 pe-5 text-start font-bold">{{ row.label }}</th>
-                <td class="py-4 pe-5 font-bold tabular-nums">{{ row.value }}</td>
-                <td class="py-4 text-muted">{{ row.unit || "–" }}</td>
+                <th scope="row" class="rounded-s-xl px-4 py-3 text-start font-semibold">{{ row.label }}</th>
+                <td class="px-4 py-3 font-semibold tabular-nums">{{ row.value }}</td>
+                <td class="rounded-e-xl px-4 py-3 text-muted">{{ row.unit || "–" }}</td>
               </tr>
             </tbody>
           </table>
@@ -346,16 +345,15 @@ const hasProductScope = computed(() => {
         </ul>
       </section>
 
-      <section v-if="hasProductScope" class="mt-12 lg:mt-16">
+      <section v-if="hasProductScope" class="mt-12 lg:mt-16 grid gap-x-10 gap-y-5 @3xl:grid-cols-[13rem_minmax(0,1fr)]">
         <h4 class="design-subheading">
           {{ labels.productScope }}
         </h4>
 
-        <div class="mt-7 grid gap-px overflow-hidden rounded-2xl bg-line sm:grid-cols-2 xl:grid-cols-3">
+        <div class="grid gap-10 sm:grid-cols-2 @3xl:pt-1">
           <section
             v-for="list in supportingLists"
             :key="list.title"
-            class="bg-surface p-6 md:p-7"
           >
             <h5 class="text-lg font-bold leading-tight text-heading">
               {{ list.title }}
@@ -372,7 +370,7 @@ const hasProductScope = computed(() => {
             </ul>
           </section>
 
-          <section v-if="props.product.documents.length" class="bg-surface p-6 md:p-7">
+          <section v-if="props.product.documents.length">
             <h5 class="text-lg font-bold leading-tight text-heading">
               {{ labels.documents }}
             </h5>
@@ -394,7 +392,7 @@ const hasProductScope = computed(() => {
       </section>
 
       <section v-if="props.product.relatedProjects.length" class="mt-12 lg:mt-16">
-        <div class="mb-7 border-b border-line pb-5">
+        <div class="mb-6">
           <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">
             {{ labels.projects }}
           </p>

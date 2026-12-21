@@ -14,7 +14,7 @@ const intro = computed(() => {
 <template>
   <details
     :id="`produkt-${props.product.slug}`"
-    class="group scroll-mt-16 border-t border-line bg-white"
+    class="group scroll-mt-16 bg-white"
   >
     <summary
       class="grid cursor-pointer list-none gap-5 px-6 py-6 marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:px-8 lg:px-10 [&::-webkit-details-marker]:hidden"

@@ -5,6 +5,11 @@ export interface NavigationMedia {
   alt: string;
 }
 
+export interface NavigationSpec {
+  label: string;
+  value: string;
+}
+
 export interface ProductNavigationEntry {
   id: string;
   label: string;
@@ -22,6 +27,7 @@ export interface ProductNavigationGroup {
   entries: ProductNavigationEntry[];
   note?: string;
   description?: string[];
+  specs?: NavigationSpec[];
   render?: NavigationMedia | null;
 }
 
@@ -33,6 +39,7 @@ export interface ProductNavigationCategory {
   groups: ProductNavigationGroup[];
   note?: string;
   description?: string[];
+  specs?: NavigationSpec[];
   render?: NavigationMedia | null;
 }
 

@@ -102,12 +102,13 @@ Use this direction when changing company/about pages:
 
 The product catalogue should be a functional B2B technical catalogue, not a landing-page hero, app dashboard, documentation template, or e-commerce listing.
 
-Current navigation and sheet layout (owner-approved variant A, 2026-11-16; supersedes conflicting older bullets in this file):
+Current navigation and sheet layout (index: owner-approved variant A, 2026-11-16; content: owner-approved layout of 2026-12-21, made for the first real product descriptions; supersedes conflicting older bullets in this file):
 
 - The `/produkty` index (`ProductCatalogueIndex` with `depth="families"`) stops at device families. Categories with families expand to a plain family list; categories without families are single buttons. Models are chosen only in the content. The desktop product mega-menu keeps the full category → family → model index (default `depth="models"`).
-- The content opens with one header: orientation breadcrumbs (`Produkty › category`), the family (or category) name as the only `h2`, a model summary derived from the taxonomy (`6 modeli: TS-150 – TS-400`, Polish plural forms) and the family/category render on the right. There is no separate "Kategoria produktów" band and no repeated name.
-- The model selector is a sticky bar under the floating header (`Modele` + horizontal pills + a navy `zapytaj o <model>` link to `/#kontakt`). Choosing a model while scrolled down returns to the bar's position so the new sheet starts under it.
-- A model whose record has no authored content (`hasProductContent` in `app/utils/product-catalogue.ts`) shows an empty state instead of a bare title: model name, "karta w przygotowaniu" copy, `zapytaj o <model>` and, when a sibling in the same family has an authored sheet, `zobacz kartę <sibling>`. Categories with only descriptive entries show them as a red-dash divider list with `wyślij zapytanie`; categories with no entries show a short inquiry prompt. Do not invent parameters to fill these states.
+- The content opens with one header: orientation breadcrumbs for families (`Produkty › category`), the family (or category) name as the only `h2`, one red `wyślij zapytanie` button and the family/category render on the right. This is the only inquiry button above the product sheet.
+- No divider lines anywhere in the catalogue content (owner feedback, 2026-12-21): sections, parameters and lists are organised by white space and one shared axis. `ProductCatalogueSection` puts the section title in a `13rem` left column and the content on the right (stacked in narrow containers); the authored sheet follows the same axis. Technical-data tables use alternate `surface` rows.
+- Order below the header: `Najważniejsze parametry` (label/value list from `specs`), models, `Opis` (client copy, max `72ch`) with the parent category text collapsed under it (`O kategorii: …`), then the authored model sheet. Sections without data are omitted.
+- `ProductCatalogueModels` lists every model as a pill under a counted title (`11 modeli w tej rodzinie`). Only models with an authored sheet (`hasProductContent` in `app/utils/product-catalogue.ts`) are buttons (navy, `– zobacz kartę ↓`) that scroll to the sheet; the others are plain text with one shared note about getting the parameters by inquiry, and become buttons once their record is filled in. A menu or search link to a model without a sheet outlines its pill in red. Descriptive entries are a red-dash list titled `Zakres oferty` when there are no models. Do not invent parameters to fill gaps.
 - Authored sheets use `.design-subheading` section titles, `text-heading`/`text-muted` copy, a smaller model title than the family name, and end with a navy `Zapytaj o <model>` inquiry block.
 - Below `lg` the index is hidden behind a full-width red `Wybierz produkt` button showing the current family; it opens the index in place and closes after a family or category is chosen, scrolling to the content.
 
@@ -120,7 +121,7 @@ Current navigation and sheet layout (owner-approved variant A, 2026-11-16; super
 - Nested index items (families on `/produkty`, families and models in the mega-menu) navigate directly to the matching family or model in the catalogue content; avoid counts, badges, decorative marks, and extra explanatory copy in this navigation.
 - The left catalogue index starts directly with local search; do not add a separate dark title strip above it.
 - Product entries must not show e-commerce language or purchase-style CTAs such as "kup teraz". Inquiry links (`zapytaj o <model>`, `wyślij zapytanie`) read as technical inquiry support and lead to `/#kontakt`.
-- Keep the catalogue aligned with the current homepage direction: white industrial surfaces, burgundy technical accents, strong product and realization imagery where available, sharp line-based separators, restrained typography, square geometry, and no box shadows.
+- Keep the catalogue aligned with the current homepage direction: white industrial surfaces, burgundy technical accents, strong product and realization imagery where available, no divider lines in the content (white space and alignment instead), restrained typography, square geometry, and no box shadows.
 - If final product photography or product-specific realization data is missing, do not invent named case studies. Use existing product media and visible realization materials, and keep final verification as an open question in `progress-tracker.md`.
 
 ## Border Radius
@@ -281,7 +282,7 @@ Catalogue content treatment:
 - the active family/category render sits in one balanced soft-surface stage with a large DM Sans family name and a separate white media field,
 - exact models form a clearly labelled horizontal selector; active models use the brand-red fill, inactive models use the shared soft surface, and overflowing sets scroll horizontally,
 - the selected model is introduced once with its model name, optional range and authored lead; the family render is not duplicated inside that model introduction,
-- primary specifications form one divider-led row, while longer technical sections use plain headings and horizontal separators rather than repeated numeric prefixes,
+- primary specifications form one label/value list, while longer technical sections use plain headings and white space rather than divider lines or repeated numeric prefixes,
 - the detailed product description starts with one paired purpose chapter: verified narrative copy uses a deep-ink field and authored application areas form the adjacent technical list, eliminating the repeated `Zastosowanie` heading,
 - authored gallery media forms a wide image-led chapter before the longer operating description; no placeholder media is generated when the gallery is empty,
 - operating and circulation sections use a calm two-column editorial register, while complete technical data retains a full-width table,

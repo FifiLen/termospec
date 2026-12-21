@@ -24,6 +24,12 @@ export default defineContentConfig({
           // Category description paragraphs; for categories with groups it is shown
           // under each group's own description as "O kategorii".
           description: z.array(z.string()).default([]),
+          // Key parameters shown as a table under the header; taken from the client's
+          // descriptions only.
+          specs: z.array(z.object({
+            label: z.string(),
+            value: z.string(),
+          })).default([]),
           render: z.object({
             src: z.string(),
             alt: z.string(),
@@ -40,6 +46,10 @@ export default defineContentConfig({
             slug: z.string(),
             note: z.string().optional(),
             description: z.array(z.string()).default([]),
+            specs: z.array(z.object({
+              label: z.string(),
+              value: z.string(),
+            })).default([]),
             render: z.object({
               src: z.string(),
               alt: z.string(),

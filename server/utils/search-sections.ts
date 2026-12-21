@@ -65,6 +65,7 @@ interface SearchCatalogueGroup {
   slug: string;
   note?: string;
   description?: string[];
+  specs?: Array<{ label: string; value: string }>;
   entries?: SearchCatalogueEntry[];
 }
 
@@ -73,6 +74,7 @@ interface SearchCatalogueCategory {
   slug: string;
   note?: string;
   description?: string[];
+  specs?: Array<{ label: string; value: string }>;
   entries?: SearchCatalogueEntry[];
   groups?: SearchCatalogueGroup[];
 }
@@ -261,6 +263,7 @@ const productSections = (catalogue: SearchCatalogueCategory[], products: SearchP
         section(`/produkty#${category.slug}`, category.label, [page], text(
           category.note,
           category.description ?? [],
+          (category.specs ?? []).map((spec) => `${spec.label}: ${spec.value}`),
           groups.map((group) => group.label),
           entries.map((entry) => entry.label),
         )),
@@ -269,6 +272,7 @@ const productSections = (catalogue: SearchCatalogueCategory[], products: SearchP
           section(`/produkty#${group.slug}`, group.label, [page, category.label], text(
             group.note,
             group.description ?? [],
+            (group.specs ?? []).map((spec) => `${spec.label}: ${spec.value}`),
             (group.entries ?? []).map((entry) => entry.label),
           )),
           ...(group.entries ?? []).map((entry) => entrySection(entry, [page, category.label, group.label])),
