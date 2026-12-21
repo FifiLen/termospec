@@ -47,6 +47,8 @@ const toArray = <T>(value: T[] | null | undefined): T[] => {
 export const normalizeCatalogueText = (value: string) => {
   return value
     .toLocaleLowerCase("pl-PL")
+    // Displayed labels carry non-breaking spaces; typed queries do not.
+    .replace(/\u00a0/g, " ")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/ł/g, "l");

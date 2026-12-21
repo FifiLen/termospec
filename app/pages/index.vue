@@ -15,7 +15,7 @@ await usePageSeo("stronaGlowna");
 
 <template>
   <main aria-label="Strona główna" class="bg-surface text-ink">
-    <h1 class="sr-only">Termospec — systemy chłodzenia i wentylacji dla przemysłu</h1>
+    <h1 class="sr-only">Termospec – systemy chłodzenia i wentylacji dla przemysłu</h1>
     <HomeHero
       v-if="heroSlides.length"
       v-bind="studioEditable(home?.id)"

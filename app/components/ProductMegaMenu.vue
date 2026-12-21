@@ -88,7 +88,7 @@ watch(filteredCategories, (categories) => {
 <template>
   <section
     class="grid h-[min(42rem,calc(100dvh-7.25rem))] min-h-0 w-full grid-cols-[20rem_minmax(0,1fr)] gap-5 overflow-hidden rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-white p-4 shadow-[0_20px_60px_rgb(10_24_71_/_0.12)]"
-    aria-label="Katalog produktów — podgląd"
+    aria-label="Katalog produktów – podgląd"
     data-lenis-prevent
   >
     <ProductCatalogueIndex
@@ -140,7 +140,7 @@ watch(filteredCategories, (categories) => {
         </div>
 
         <div class="flex shrink-0 items-center justify-between gap-4 border-t border-line pt-5 text-sm font-medium text-ink transition-colors group-hover:text-brand">
-          <span>Zobacz w katalogu</span>
+          <span>zobacz w&nbsp;katalogu</span>
           <span aria-hidden="true">→</span>
         </div>
       </NuxtLink>
@@ -149,7 +149,7 @@ watch(filteredCategories, (categories) => {
           {{ props.categories.length ? 'Brak kategorii lub typów pasujących do wyszukiwania.' : 'Katalog jest ładowany…' }}
         </p>
         <NuxtLink to="/produkty" class="text-sm font-medium text-brand underline underline-offset-4" @click="emit('navigate')">
-          Pełny katalog
+          pełny katalog
         </NuxtLink>
       </div>
     </div>

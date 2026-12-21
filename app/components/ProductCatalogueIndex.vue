@@ -63,7 +63,7 @@ const emit = defineEmits<{
           :aria-current="props.activeCategorySlug === category.slug ? 'location' : undefined"
           @click="emit('categoryExpanded', category.slug, true)"
         >
-          <span class="whitespace-nowrap text-[0.8rem] font-black uppercase leading-5">
+          <span class="block text-[0.95rem] font-semibold leading-5">
             {{ category.label }}
           </span>
         </button>
@@ -89,7 +89,7 @@ const emit = defineEmits<{
               "
               :aria-current="props.activeCategorySlug === category.slug ? 'location' : undefined"
             >
-              <span class="whitespace-nowrap text-[0.8rem] font-black uppercase leading-5">
+              <span class="block text-[0.95rem] font-semibold leading-5">
                 {{ category.label }}
               </span>
               <UIcon
@@ -107,7 +107,7 @@ const emit = defineEmits<{
                 <li v-for="group in category.groups" :key="group.slug">
                   <button
                     type="button"
-                    class="w-full py-3 pe-4 ps-7 text-left text-[0.78rem] font-extrabold leading-5 transition-colors duration-200 max-lg:min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                    class="w-full py-3 pe-4 ps-7 text-left text-sm font-medium leading-5 transition-colors duration-200 max-lg:min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                     :class="props.activeGroupSlug === group.slug ? 'bg-white/14 text-white' : 'text-white hover:bg-white/8'"
                     :aria-current="props.activeGroupSlug === group.slug ? 'location' : undefined"
                     @click="emit('groupExpanded', category.slug, group.slug, true)"
@@ -132,7 +132,7 @@ const emit = defineEmits<{
                   <template #default="{ open }">
                     <button
                       type="button"
-                      class="grid w-full grid-cols-[minmax(0,1fr)_1rem] items-center gap-2 py-3 pe-4 ps-7 text-left text-[0.78rem] font-extrabold leading-5 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                      class="grid w-full grid-cols-[minmax(0,1fr)_1rem] items-center gap-2 py-3 pe-4 ps-7 text-left text-sm font-medium leading-5 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                       :class="props.activeGroupSlug === group.slug ? 'bg-white/12 text-white' : 'text-white hover:bg-white/8'"
                     >
                       <span>{{ group.label }}</span>
@@ -156,7 +156,7 @@ const emit = defineEmits<{
                       >
                         <button
                           type="button"
-                          class="w-full py-2 pe-4 ps-10 text-left text-xs font-bold leading-4 max-lg:min-h-11 transition-colors duration-200 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                          class="w-full py-2 pe-4 ps-10 text-left text-sm font-medium leading-5 max-lg:min-h-11 transition-colors duration-200 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                           :class="props.activeEntryId === entry.id ? 'bg-white/14 text-white' : 'text-white'"
                           @click="emit('selectEntry', category.slug, group.slug, entry.id)"
                         >
@@ -178,7 +178,7 @@ const emit = defineEmits<{
                 >
                   <button
                     type="button"
-                    class="w-full py-2.5 pe-4 ps-7 text-left text-xs font-bold leading-4 max-lg:min-h-11 transition-colors duration-200 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                    class="w-full py-2.5 pe-4 ps-7 text-left text-sm font-medium leading-5 max-lg:min-h-11 transition-colors duration-200 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                     :class="props.activeEntryId === entry.id ? 'bg-white/14 text-white' : 'text-white'"
                     @click="emit('selectEntry', category.slug, '', entry.id)"
                   >

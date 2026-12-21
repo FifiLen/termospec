@@ -24,7 +24,7 @@ machines:
       - label: szerokość stołu
         value: 820 mm
       - label: maks. obroty wrzeciona
-        value: 12 000 rpm
+        value: 12 000 obr./min
       - label: moc silnika wrzeciona
         value: 22 kW
   - title: Tokarka CNC SMEC SL 2000M
@@ -39,7 +39,7 @@ machines:
       - label: maks. średnica obróbki z pręta
         value: 68 mm
       - label: prędkość obrotowa
-        value: 4500 rpm
+        value: 4500 obr./min
       - label: chwyt wrzeciona
         value: A 2-6"
       - label: prześwit wrzeciona
@@ -60,7 +60,7 @@ machines:
       - label: maks. średnica frezowania
         value: 624 mm
       - label: prędkość obrotowa
-        value: 1500 rpm
+        value: 1500 obr./min
       - label: chwyt wrzeciona
         value: A 2-11"
       - label: średnica uchwytu 3-szczękowego

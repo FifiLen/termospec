@@ -89,10 +89,10 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
           id="contact-title"
           class="max-w-none text-[clamp(2rem,2.3vw,2.75rem)] font-bold leading-tight tracking-[-0.015em] text-white"
         >
-          Skontaktuj się z nami
+          Skontaktuj się z&nbsp;nami
         </h2>
         <p class="mt-4 max-w-[42.5rem] text-[clamp(1.05rem,1.31vw,1.57rem)] leading-[1.6] text-white/85">
-          Prześlij podstawowe informacje o instalacji, obiekcie lub zakresie prac.
+          Prześlij podstawowe informacje o&nbsp;instalacji, obiekcie lub zakresie prac.
           Wiadomość trafi bezpośrednio do inżyniera odpowiedzialnego za kontakt
           techniczny.
         </p>
@@ -103,7 +103,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
           <div>
             <h3 class="text-[clamp(1.3rem,1.44vw,1.73rem)] font-bold text-white">Adres</h3>
             <p class="mt-4 text-white/90">
-              {{ props.company.legalName }}<br>
+              {{ bindOneLetterWords(props.company.legalName) }}<br>
               {{ props.company.address.street }}<br>
               {{ props.company.address.postalCode }} {{ props.company.address.city }}
             </p>
@@ -137,8 +137,8 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
           Napisz do nas
         </h3>
         <p class="mt-4 max-w-[38rem] text-[clamp(1rem,1.1vw,1.32rem)] leading-[1.6] text-muted">
-          W wiadomości podaj lokalizację obiektu lub instalacji i krótki opis zakresu prac.
-          Wybierz temat, a program pocztowy otworzy gotową wiadomość.
+          W&nbsp;wiadomości podaj lokalizację obiektu lub instalacji i&nbsp;krótki opis zakresu prac.
+          Wybierz temat, a&nbsp;program pocztowy otworzy gotową wiadomość.
         </p>
 
         <div v-bind="studioEditable(props.topicsContentId)" class="mt-[clamp(1.75rem,2.3vw,2.75rem)]">
@@ -185,7 +185,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
             <span class="sr-only" aria-live="polite">{{ copied ? "Adres e-mail skopiowano do schowka." : "" }}</span>
           </p>
           <p class="mt-1 ps-1.5 text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
-            Odpowiadamy zwykle w ciągu jednego dnia roboczego.
+            Odpowiadamy zwykle w&nbsp;ciągu jednego dnia roboczego.
           </p>
         </div>
 
@@ -231,11 +231,11 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
                 rel="noopener noreferrer"
                 class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-brand hover:bg-brand"
               >
-                Otwórz w Mapach Google
+                otwórz w&nbsp;Mapach Google
               </a>
             </div>
             <p class="text-xs leading-relaxed text-white/60">
-              Mapa wczytuje się z serwisu Google dopiero po kliknięciu.
+              Mapa wczytuje się z&nbsp;serwisu Google dopiero po kliknięciu.
             </p>
           </div>
           <a
@@ -245,7 +245,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
             rel="noopener noreferrer"
             class="absolute bottom-5 right-5 inline-flex min-h-11 items-center rounded-full bg-ink/90 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-brand"
           >
-            Otwórz w Mapach
+            otwórz w&nbsp;Mapach
           </a>
         </div>
       </div>

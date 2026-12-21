@@ -28,7 +28,7 @@ const cardNumber = (index: number) => String(index + 1).padStart(2, "0");
 
         <p class="design-lead max-w-[44rem] lg:pb-[clamp(0.5rem,1vw,1.2rem)]">
           <strong class="font-semibold">Termospec</strong> łączy projektowanie,
-          produkcję, serwis i utrzymanie systemów wykorzystywanych w przemyśle,
+          produkcję, serwis i&nbsp;utrzymanie systemów wykorzystywanych w&nbsp;przemyśle,
           górnictwie oraz infrastrukturze technicznej.
         </p>
       </div>

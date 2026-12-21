@@ -21,7 +21,7 @@ const intro = computed(() => {
     >
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <p class="text-xs font-black uppercase tracking-wide text-brand">
+          <p class="text-xs font-bold uppercase tracking-wide text-brand">
             Karta produktu
           </p>
           <span
@@ -32,7 +32,7 @@ const intro = computed(() => {
           </span>
           <span
             v-if="props.isDraft"
-            class="text-xs font-black uppercase text-brand"
+            class="text-xs font-bold uppercase text-brand"
           >
             Szkic
           </span>
@@ -46,7 +46,7 @@ const intro = computed(() => {
         </p>
       </div>
 
-      <span class="inline-flex items-center gap-2 text-xs font-black uppercase text-ink transition group-open:text-brand">
+      <span class="inline-flex items-center gap-2 text-xs font-bold uppercase text-ink transition group-open:text-brand">
         <span class="group-open:hidden">Pokaż szczegóły</span>
         <span class="hidden group-open:inline">Ukryj szczegóły</span>
         <UIcon

@@ -293,12 +293,18 @@ await usePageSeo("produkty");
 </script>
 
 <template>
-  <main class="min-h-[100svh] bg-surface pb-[clamp(3.5rem,4.1vw,5rem)] pt-[calc(var(--site-header-height)+clamp(1.5rem,2.5vw,3rem))] text-ink">
-    <h1 class="sr-only">Katalog produktów</h1>
+  <main class="min-h-[100svh] bg-surface pb-[clamp(3.5rem,4.1vw,5rem)] pt-[calc(var(--site-header-height)+clamp(2rem,3vw,3.6rem))] text-ink">
+    <!-- Lower than PageIntro, so the catalogue stays in the first screen. -->
+    <header class="design-shell pb-[clamp(1.5rem,2.1vw,2.5rem)]">
+      <SectionEyebrow label="Produkty" />
+      <h1 id="catalogue-title" class="design-heading mt-[clamp(1rem,1.5vw,1.8rem)]">
+        Katalog produktów
+      </h1>
+    </header>
 
     <section
       class="design-shell grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[clamp(18rem,19vw,23rem)_minmax(0,1fr)] lg:gap-[clamp(1.25rem,1.6vw,1.9rem)]"
-      aria-label="Katalog produktów"
+      aria-labelledby="catalogue-title"
     >
       <button
         type="button"

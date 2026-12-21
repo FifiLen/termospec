@@ -57,7 +57,7 @@ watch(() => route.fullPath, () => {
           to="/o-firmie"
           :class="[navLinkClass, route.path === '/o-firmie' ? 'text-brand' : 'text-heading hover:text-brand']"
         >
-          O firmie
+          O&nbsp;firmie
         </NuxtLink>
 
         <NuxtLink

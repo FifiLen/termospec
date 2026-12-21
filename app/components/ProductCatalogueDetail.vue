@@ -36,7 +36,7 @@ const labels = computed(() => {
     };
   }
 
-  return {
+  return withPolishTypography({
     applications: "Zastosowanie",
     features: "Cechy urządzenia",
     components: "Elementy urządzenia",
@@ -57,8 +57,8 @@ const labels = computed(() => {
     projects: "Powiązane zastosowania",
     inquiryTitle: "Zapytaj o",
     inquiryBody: "Opisz obiekt i warunki pracy urządzenia w wiadomości e-mail lub zadzwoń do nas.",
-    inquiry: "Wyślij zapytanie",
-  };
+    inquiry: "wyślij zapytanie",
+  });
 });
 
 const intro = computed(() => {
@@ -317,7 +317,7 @@ const hasProductScope = computed(() => {
         <div class="mt-7 overflow-x-auto border-t border-line">
           <table class="w-full min-w-lg border-collapse text-start">
             <thead>
-              <tr class="border-b border-line text-xs font-black uppercase tracking-wide text-muted">
+              <tr class="border-b border-line text-xs font-bold uppercase tracking-wide text-muted">
                 <th scope="col" class="py-4 pe-5 text-start">{{ labels.parameter }}</th>
                 <th scope="col" class="py-4 pe-5 text-start">{{ labels.value }}</th>
                 <th scope="col" class="py-4 text-start">{{ labels.unit }}</th>
@@ -331,7 +331,7 @@ const hasProductScope = computed(() => {
               >
                 <th scope="row" class="py-4 pe-5 text-start font-bold">{{ row.label }}</th>
                 <td class="py-4 pe-5 font-bold tabular-nums">{{ row.value }}</td>
-                <td class="py-4 text-muted">{{ row.unit || "—" }}</td>
+                <td class="py-4 text-muted">{{ row.unit || "–" }}</td>
               </tr>
             </tbody>
           </table>
@@ -449,7 +449,7 @@ const hasProductScope = computed(() => {
       >
         <div>
           <h4 class="design-subheading text-white">
-            {{ labels.inquiryTitle }} {{ props.product.title }}
+            {{ labels.inquiryTitle }}&nbsp;{{ props.product.title }}
           </h4>
           <p class="mt-2 text-base leading-7 text-white/80">
             {{ labels.inquiryBody }}

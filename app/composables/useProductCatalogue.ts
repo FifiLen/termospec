@@ -18,6 +18,6 @@ export const useProductCatalogue = (
       ? studioProducts.value
       : (publishedProducts?.value ?? []);
 
-    return mergeProductsIntoCatalogue(baseCategories.value, products);
+    return withPolishTypography(mergeProductsIntoCatalogue(baseCategories.value, products));
   });
 };

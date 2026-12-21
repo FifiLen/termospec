@@ -13,8 +13,8 @@ export const useRodo = async () => {
   });
 
   return computed(() => {
-    return config.public.studioEnabled && studioDraft.value
+    return withPolishTypography(config.public.studioEnabled && studioDraft.value
       ? studioDraft.value
-      : (data.value ?? null);
+      : (data.value ?? null));
   });
 };

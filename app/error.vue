@@ -10,7 +10,7 @@ const props = defineProps<{ error: NuxtError }>();
 
 const isNotFound = computed(() => props.error.statusCode === 404);
 
-const copy = computed(() =>
+const copy = computed(() => withPolishTypography(
   isNotFound.value
     ? {
         eyebrow: "Błąd 404",
@@ -22,7 +22,7 @@ const copy = computed(() =>
         title: "Coś poszło nie tak",
         lead: "Strona nie wczytała się poprawnie. Spróbuj ponownie za chwilę, a jeśli sprawa jest pilna, zadzwoń do nas.",
       },
-);
+));
 
 useHead({
   title: () => (isNotFound.value ? "Nie znaleziono strony" : "Błąd strony"),

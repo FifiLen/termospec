@@ -26,13 +26,13 @@ function scrollPartners(direction: 1 | -1) {
 
           <h2 id="partners-title" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)]">
             Zaufali nam producenci,<br class="hidden lg:inline">
-            kopalnie i operatorzy<br class="hidden lg:inline">
+            kopalnie i&nbsp;operatorzy<br class="hidden lg:inline">
             infrastruktury.
           </h2>
         </div>
 
         <p class="design-lead max-w-[44rem] lg:pb-[clamp(0.5rem,1.3vw,1.6rem)]">
-          Część relacji trwa od pierwszych lat działalności firmy — od dostawy
+          Część relacji trwa od pierwszych lat działalności firmy – od dostawy
           urządzeń po stały nadzór serwisowy.
         </p>
       </div>

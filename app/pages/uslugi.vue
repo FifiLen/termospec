@@ -48,7 +48,7 @@ await usePageSeo("uslugi");
           </div>
 
           <p class="design-lead max-w-[44rem] lg:pb-[clamp(0.25rem,0.6vw,0.75rem)]">
-            Poza działalnością stricte produkcyjną, oferujemy szeroki zakres usług – od projektowania i modernizacji instalacji, poprzez montaż i uruchomienie urządzeń, aż po ich regularny serwis, konserwację oraz remonty.
+            Poza działalnością stricte produkcyjną oferujemy szeroki zakres usług – od projektowania i&nbsp;modernizacji instalacji, poprzez montaż i&nbsp;uruchomienie urządzeń, aż po ich regularny serwis, konserwację oraz remonty.
           </p>
         </div>
 
@@ -228,7 +228,7 @@ await usePageSeo("uslugi");
 
             <article class="mt-[clamp(2rem,3vw,3.6rem)] rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-surface p-[clamp(1.75rem,3vw,3.6rem)]">
               <h3 class="design-subheading">{{ repairPrimary?.title }}</h3>
-              <p class="design-body mt-2">W ramach usług wykonujemy m.in.:</p>
+              <p class="design-body mt-2">W&nbsp;ramach usług wykonujemy m.in.:</p>
               <div class="my-[clamp(1.25rem,1.6vw,1.9rem)] h-0.5 bg-line" />
               <ul class="grid gap-x-10 gap-y-[clamp(0.5rem,0.75vw,0.9rem)] md:grid-cols-2">
                 <li v-for="point in repairPrimary?.points" :key="point" class="design-body flex gap-2">
@@ -373,7 +373,7 @@ await usePageSeo("uslugi");
         <div class="grid gap-10 rounded-[clamp(1.75rem,3.1vw,3.75rem)] bg-ink px-[clamp(1.5rem,3.85vw,4.6rem)] py-[clamp(2.5rem,4.6vw,5.5rem)] text-white lg:grid-cols-[58fr_42fr] lg:items-center lg:gap-[clamp(2rem,4vw,4.8rem)]">
           <div>
             <h2 id="services-contact-title" class="max-w-[24ch] text-[clamp(1.75rem,2.3vw,2.75rem)] font-bold leading-[1.2] tracking-[-0.015em] text-white">
-              Skontaktuj się z nami, aby omówić zakres prac i przygotować ofertę dopasowaną do Twoich potrzeb!
+              Skontaktuj się z&nbsp;nami, aby omówić zakres prac i&nbsp;przygotować ofertę dopasowaną do Twoich potrzeb!
             </h2>
             <p
               v-if="company"

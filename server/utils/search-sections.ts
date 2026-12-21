@@ -152,7 +152,7 @@ const homeSections = (sources: SearchSources): SearchSection[] => {
 
   return [
     section("/", home, [], text(
-      "Termospec — systemy chłodzenia i wentylacji dla przemysłu, górnictwa oraz infrastruktury technicznej.",
+      "Termospec – systemy chłodzenia i wentylacji dla przemysłu, górnictwa oraz infrastruktury technicznej.",
       sources.heroSlides.map((slide) => text(slide.title, slide.lead)),
       (sources.about?.metrics ?? []).slice(0, VISIBLE_HERO_FIGURES).map((metric) => text(metric.value, metric.label)),
     )),

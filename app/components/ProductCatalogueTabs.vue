@@ -143,7 +143,7 @@ const selectAdjacent = async (
                 {{ entry.label }}
                 <small
                   v-if="entry.isDraft"
-                  class="ms-1 align-middle font-sans text-[0.6rem] font-black uppercase tracking-wide"
+                  class="ms-1 align-middle font-sans text-[0.6rem] font-bold uppercase tracking-wide"
                   :class="activeIndex === index ? 'text-white' : 'text-brand'"
                 >
                   szkic
@@ -158,7 +158,7 @@ const selectAdjacent = async (
           to="/#kontakt"
           class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-brand"
         >
-          Zapytaj o {{ activeEntry.label }} <span aria-hidden="true">→</span>
+          zapytaj o&nbsp;{{ activeEntry.label }} <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>
     </div>
@@ -192,7 +192,7 @@ const selectAdjacent = async (
         to="/#kontakt"
         class="design-button mt-8 bg-brand text-white hover:bg-ink"
       >
-        Wyślij zapytanie <span aria-hidden="true">→</span>
+        wyślij zapytanie <span aria-hidden="true">→</span>
       </NuxtLink>
     </section>
 
@@ -218,11 +218,11 @@ const selectAdjacent = async (
           {{ activeEntry.label }}
         </h3>
         <p class="design-body mt-5 max-w-2xl">
-          Szczegółowa karta modelu {{ activeEntry.label }} jest w przygotowaniu. Parametry i dokumentację otrzymasz w odpowiedzi na zapytanie.
+          Szczegółowa karta modelu {{ activeEntry.label }} jest w&nbsp;przygotowaniu. Parametry i&nbsp;dokumentację otrzymasz w&nbsp;odpowiedzi na zapytanie.
         </p>
         <div class="mt-7 flex flex-wrap gap-3">
           <NuxtLink to="/#kontakt" class="design-button bg-brand text-white hover:bg-ink">
-            Zapytaj o {{ activeEntry.label }} <span aria-hidden="true">→</span>
+            zapytaj o&nbsp;{{ activeEntry.label }} <span aria-hidden="true">→</span>
           </NuxtLink>
           <button
             v-if="authoredSibling"
@@ -230,7 +230,7 @@ const selectAdjacent = async (
             class="design-button border border-line bg-white text-heading hover:border-ink"
             @click="selectEntry(authoredSiblingIndex, true)"
           >
-            Zobacz kartę {{ authoredSibling.label }}
+            zobacz kartę {{ authoredSibling.label }}
           </button>
         </div>
       </section>

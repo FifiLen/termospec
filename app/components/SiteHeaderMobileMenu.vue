@@ -55,7 +55,7 @@ defineExpose({
           :class="route.path === '/o-firmie' ? 'bg-white/10 text-white' : 'text-white/[0.86] hover:bg-white/[0.06]'"
           @click="emit('navigate')"
         >
-          <span>o firmie</span><span class="text-base text-brand" aria-hidden="true">→</span>
+          <span>o&nbsp;firmie</span><span class="text-base text-brand" aria-hidden="true">→</span>
         </NuxtLink>
 
         <div>
@@ -72,12 +72,12 @@ defineExpose({
             <div class="overflow-hidden">
               <div class="mx-5 mb-4 rounded-[1.25rem] bg-white/[0.06] px-5 py-2">
                 <NuxtLink to="/produkty" class="flex min-h-11 items-center justify-between border-b border-white/10 text-sm font-semibold text-white" @click="emit('navigate')">
-                  Pełny katalog <span class="text-brand" aria-hidden="true">→</span>
+                  pełny katalog <span class="text-brand" aria-hidden="true">→</span>
                 </NuxtLink>
                 <NuxtLink
                   v-for="category in props.productCategories"
                   :key="category.slug"
-                  :to="`/produkty#${category.groups[0]?.entries[0]?.id || category.entries[0]?.id || ''}`"
+                  :to="`/produkty#${category.slug}`"
                   class="block border-b border-white/[0.08] py-3 text-sm text-white/62 last:border-b-0 hover:text-white"
                   @click="emit('navigate')"
                 >
@@ -131,7 +131,7 @@ defineExpose({
           aria-expanded="false"
           @click="emit('openAccessibility')"
         >
-          <span>Dostosuj widok</span><span class="text-base text-white/38" aria-hidden="true">→</span>
+          <span>dostosuj widok</span><span class="text-base text-white/38" aria-hidden="true">→</span>
         </button>
       </nav>
 

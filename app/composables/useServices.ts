@@ -11,8 +11,8 @@ export const useServices = async () => {
   });
 
   return computed(() => {
-    return config.public.studioEnabled && studioServices.value
+    return withPolishTypography(config.public.studioEnabled && studioServices.value
       ? studioServices.value
-      : (data.value ?? []);
+      : (data.value ?? []));
   });
 };

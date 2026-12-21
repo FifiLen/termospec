@@ -13,8 +13,8 @@ export const useHome = async () => {
   });
 
   return computed(() => {
-    return config.public.studioEnabled && studioHome.value
+    return withPolishTypography(config.public.studioEnabled && studioHome.value
       ? studioHome.value
-      : (data.value ?? null);
+      : (data.value ?? null));
   });
 };

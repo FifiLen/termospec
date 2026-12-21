@@ -150,7 +150,7 @@ const modelSummary = computed(() => {
         :class="focusDescription.length ? 'mt-8 border-t border-line pt-8' : ''"
       >
         <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-brand">
-          O kategorii: {{ props.category.label }}
+          O&nbsp;kategorii: {{ props.category.label }}
         </h3>
         <div class="mt-4 space-y-4">
           <p v-for="(paragraph, index) in parentDescription" :key="index" class="text-base leading-relaxed text-muted">
@@ -176,10 +176,10 @@ const modelSummary = computed(() => {
       :aria-label="`Oferta: ${focusLabel}`"
     >
       <p v-if="!focusDescription.length" class="mb-6 design-body max-w-2xl">
-        Szczegółową ofertę w tej grupie przygotowujemy. Zapytaj o dostępne rozwiązania — opisz obiekt i warunki pracy w wiadomości e-mail lub zadzwoń do nas.
+        Szczegółową ofertę w&nbsp;tej grupie przygotowujemy. Zapytaj o&nbsp;dostępne rozwiązania – opisz obiekt i&nbsp;warunki pracy w&nbsp;wiadomości e-mail lub zadzwoń do nas.
       </p>
       <NuxtLink to="/#kontakt" class="design-button bg-brand text-white hover:bg-ink">
-        Zapytaj o {{ focusLabel.toLocaleLowerCase("pl") }} <span aria-hidden="true">→</span>
+        zapytaj o&nbsp;{{ focusLabel.toLocaleLowerCase("pl") }} <span aria-hidden="true">→</span>
       </NuxtLink>
     </section>
 

@@ -41,13 +41,13 @@ categories:
           - { id: agregaty-srubowe-ts-700, label: TS-700, kind: model }
           - { id: agregaty-srubowe-ts-750, label: TS-750, kind: model }
           - { id: agregaty-srubowe-ts-800, label: TS-800, kind: model }
-      - label: Agregaty chłodnicze dwu-sprężarkowe
+      - label: Agregaty chłodnicze dwusprężarkowe
         slug: agregaty-dwu-sprezarkowe
         description:
           - "Agregaty chłodnicze dwusprężarkowe przeznaczone są do instalacji wymagających dużej mocy i elastyczności w regulacji wydajności chłodniczej oraz wysokiej dyspozycyjności i możliwości dostosowania pracy urządzenia do zmiennych warunków eksploatacyjnych. Agregaty te występują ze sprężarkami tłokowymi lub śrubowymi, w wersjach półhermetycznych oraz otwartych. Ich zastosowanie jest zasadne zarówno dla dwóch niezależnych (odseparowanych) jednostek chłodzących, jak i połączonych w jednym obiegu. Agregaty chłodnicze dwusprężarkowe cechuje przede wszystkim możliwość uzyskiwania oszczędności w zakresie zużycia energii elektrycznej i wody względem dwóch indywidualnych jednostek o tej samej sumarycznej mocy chłodniczej. Agregaty te występują w wykonaniu zarówno standardowym, jak i przeciwwybuchowym (ATEX)."
         render:
           src: /images/products/catalogue-renders/agregaty-dwu-sprezarkowe.jpg
-          alt: Dwu-sprężarkowy agregat chłodniczy Termospec
+          alt: Dwusprężarkowy agregat chłodniczy Termospec
         entries:
           - { id: agregaty-dwu-sprezarkowe-ts-500, label: TS-500, kind: model }
           - { id: agregaty-dwu-sprezarkowe-ts-600, label: TS-600, kind: model }
@@ -193,11 +193,11 @@ categories:
     entries:
       - { id: zbiorniki-cisnieniowe-skraplacze, label: Skraplacze o mocy 10–4000 kW, kind: description }
       - id: zbiorniki-cisnieniowe-parowniki
-        label: Parowniki — przejdź do kategorii 05
+        label: Parowniki – przejdź do kategorii 05
         kind: description
         targetSlug: parowniki
       - id: zbiorniki-cisnieniowe-wymienniki-ciepla
-        label: Wymienniki ciepła — przejdź do kategorii 04
+        label: Wymienniki ciepła – przejdź do kategorii 04
         kind: description
         targetSlug: wymienniki-ciepla
     groups: []

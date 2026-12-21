@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
           <div class="flex items-center justify-between gap-5 py-4">
             <div>
               <p class="text-sm font-semibold">Wyższy kontrast</p>
-              <p class="mt-1 text-xs leading-5 text-muted">Wyraźniejsze tło, obramowania i tekst pomocniczy.</p>
+              <p class="mt-1 text-xs leading-5 text-muted">Wyraźniejsze tło, obramowania i&nbsp;tekst pomocniczy.</p>
             </div>
             <button
               type="button"
@@ -167,7 +167,7 @@ onBeforeUnmount(() => {
           <div class="flex items-center justify-between gap-5 py-4">
             <div>
               <p class="text-sm font-semibold">Ogranicz ruch</p>
-              <p class="mt-1 text-xs leading-5 text-muted">Zatrzymuje automatyczne przejścia i płynne przewijanie.</p>
+              <p class="mt-1 text-xs leading-5 text-muted">Zatrzymuje automatyczne przejścia i&nbsp;płynne przewijanie.</p>
             </div>
             <button
               type="button"
