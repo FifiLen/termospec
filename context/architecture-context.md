@@ -175,7 +175,7 @@ No global state library is needed unless requirements change.
 
 ## Forms
 
-Contact form handling is not confirmed.
+Contact form handling: decided 2026-12-21 — the site has no web form and sends nothing; `HomeContactForm` offers mailto links, phone links and a copy-address button. The previous form markup is in git history before that date if server-side delivery is ever added (it would need an endpoint, spam protection and a privacy-policy section for form data).
 
 Until confirmed:
 

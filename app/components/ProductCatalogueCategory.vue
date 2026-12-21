@@ -176,7 +176,7 @@ const modelSummary = computed(() => {
       :aria-label="`Oferta: ${focusLabel}`"
     >
       <p v-if="!focusDescription.length" class="mb-6 design-body max-w-2xl">
-        Szczegółową ofertę w tej grupie przygotowujemy. Zapytaj o dostępne rozwiązania — opisz obiekt i warunki pracy w formularzu kontaktowym.
+        Szczegółową ofertę w tej grupie przygotowujemy. Zapytaj o dostępne rozwiązania — opisz obiekt i warunki pracy w wiadomości e-mail lub zadzwoń do nas.
       </p>
       <NuxtLink to="/#kontakt" class="design-button bg-brand text-white hover:bg-ink">
         Zapytaj o {{ focusLabel.toLocaleLowerCase("pl") }} <span aria-hidden="true">→</span>

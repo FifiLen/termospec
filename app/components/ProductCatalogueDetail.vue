@@ -31,7 +31,7 @@ const labels = computed(() => {
       gallery: "Product in its working environment",
       projects: "Related applications",
       inquiryTitle: "Ask about",
-      inquiryBody: "Describe the site and operating conditions in the contact form.",
+      inquiryBody: "Describe the site and operating conditions in an e-mail or give us a call.",
       inquiry: "Send an inquiry",
     };
   }
@@ -56,7 +56,7 @@ const labels = computed(() => {
     gallery: "Urządzenie w środowisku pracy",
     projects: "Powiązane zastosowania",
     inquiryTitle: "Zapytaj o",
-    inquiryBody: "Opisz obiekt i warunki pracy urządzenia w formularzu kontaktowym.",
+    inquiryBody: "Opisz obiekt i warunki pracy urządzenia w wiadomości e-mail lub zadzwoń do nas.",
     inquiry: "Wyślij zapytanie",
   };
 });

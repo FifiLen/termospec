@@ -208,7 +208,7 @@ Current product mega menu implementation:
 
 ## Contact Section
 
-- `HomeContactForm`: navy rounded panel (heading, lead, `Adres`/`Kontakt` columns, red `Serwis 24/7` phone box with tool icon, embedded Google map with `Otwórz w Mapach`) beside a white rounded form with light-grey fields, pill topic radios and a red `wyślij` button.
+- `HomeContactForm`: navy rounded panel (heading, lead, `Adres`/`Kontakt` columns, red `Serwis 24/7` phone box anchored to the bottom) beside a white rounded `Napisz do nas` card: topic pills as mailto links (`bg-field`, ink text, navy on hover), red `napisz e-mail` and light `zadzwoń` pill buttons, the e-mail address with a red `skopiuj adres` text button (Clipboard API with a selection fallback, polite live region), the reply-time note, and a click-to-load map panel (`bg-ink-deep`, address with a red pin, white `pokaż mapę` and outlined `Otwórz w Mapach Google` buttons, a note that the map loads from Google after the click).
 
 ## Homepage Sections
 

@@ -59,8 +59,8 @@ export const searchQuickLinkGroups: SearchQuickLinkGroup[] = [
     label: "Kontakt i dokumenty",
     items: [
       {
-        label: "Formularz kontaktowy",
-        description: "Zapytania ofertowe, techniczne, serwisowe i rekrutacyjne.",
+        label: "Kontakt",
+        description: "Adres, telefony, e-mail i serwis 24/7 – zapytania ofertowe, techniczne i serwisowe.",
         to: "/#kontakt",
         icon: "i-lucide-file",
       },

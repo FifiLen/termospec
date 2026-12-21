@@ -10,8 +10,64 @@ const props = defineProps<{
 
 const studioEditable = useStudioEditable();
 
-const fieldClass =
-  "mt-2.5 h-[clamp(3rem,3.4vw,4.05rem)] w-full rounded-[1.1rem] border-0 bg-field px-5 text-base text-ink outline-none ring-brand transition focus:ring-2";
+/*
+ * The site does not send messages itself (owner decision, 2026-12-21): the
+ * contact block opens the visitor's e-mail program instead of a web form, so
+ * no personal data is collected by the page. The previous web form is in git
+ * history (HomeContactForm.vue before 2026-12-21) if delivery is added later.
+ */
+const mailBody = [
+  "Lokalizacja obiektu / instalacji:",
+  "",
+  "Opis instalacji lub zakresu prac:",
+  "",
+  "Imię i nazwisko, firma, telefon:",
+  "",
+].join("\n");
+
+const mailtoHref = (subject: string) =>
+  `mailto:${props.company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+
+const copied = ref(false);
+let copiedTimer: ReturnType<typeof setTimeout> | undefined;
+
+// The Clipboard API can be unavailable (older browsers, embedded views or a
+// denied permission), so fall back to copying from a temporary text field.
+function copyWithSelection(text: string) {
+  const field = document.createElement("textarea");
+  field.value = text;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  document.body.appendChild(field);
+  field.select();
+  const ok = document.execCommand("copy");
+  field.remove();
+  return ok;
+}
+
+async function copyEmail() {
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(props.company.email);
+    ok = true;
+  } catch {
+    ok = copyWithSelection(props.company.email);
+  }
+  copied.value = ok;
+  clearTimeout(copiedTimer);
+  if (ok) {
+    copiedTimer = setTimeout(() => {
+      copied.value = false;
+    }, 2500);
+  }
+}
+
+// Google Maps loads only after the visitor asks for it, so no Google request
+// (and no third-party cookies) happens before that click.
+const mapVisible = ref(false);
+
+onBeforeUnmount(() => clearTimeout(copiedTimer));
 </script>
 
 <template>
@@ -60,17 +116,126 @@ const fieldClass =
           </div>
         </div>
 
-        <ServiceHotline :hotline="props.company.serviceHotline" class="mt-[clamp(2rem,3.4vw,4.1rem)]" />
+        <div class="mt-auto pt-[clamp(2rem,3.4vw,4.1rem)]">
+          <ServiceHotline :hotline="props.company.serviceHotline" />
+        </div>
+      </div>
 
-        <div class="relative mt-[clamp(1.5rem,1.95vw,2.35rem)] min-h-64 flex-1 overflow-hidden rounded-[clamp(1.25rem,1.6vw,1.9rem)] bg-ink-deep">
+      <div
+        aria-labelledby="contact-write-title"
+        class="flex flex-col rounded-[clamp(1.75rem,3.1vw,3.75rem)] bg-white px-[clamp(1.5rem,3.3vw,4rem)] py-[clamp(2rem,2.85vw,3.4rem)]"
+        role="region"
+      >
+        <h3
+          id="contact-write-title"
+          class="text-[clamp(1.6rem,1.9vw,2.3rem)] font-bold leading-tight tracking-[-0.015em] text-heading"
+        >
+          Napisz do nas
+        </h3>
+        <p class="mt-4 max-w-[38rem] text-[clamp(1rem,1.1vw,1.32rem)] leading-[1.6] text-muted">
+          W wiadomości podaj lokalizację obiektu lub instalacji i krótki opis zakresu prac.
+          Wybierz temat, a program pocztowy otworzy gotową wiadomość.
+        </p>
+
+        <div v-bind="studioEditable(props.topicsContentId)" class="mt-[clamp(1.75rem,2.3vw,2.75rem)]">
+          <p class="text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
+            Zakres zapytania technicznego
+          </p>
+          <ul class="mt-4 flex flex-wrap gap-x-2.5 gap-y-2">
+            <li v-for="topic in props.topics" :key="topic">
+              <a
+                :href="mailtoHref(`Zapytanie: ${topic}`)"
+                class="flex min-h-11 items-center rounded-full bg-field px-[clamp(1rem,1.3vw,1.55rem)] py-[clamp(0.75rem,0.95vw,1.1rem)] text-[clamp(0.8rem,0.72vw,0.88rem)] text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              >
+                {{ topic }}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="pt-[clamp(2rem,2.6vw,3.1rem)]">
+          <div class="flex flex-wrap items-center gap-[clamp(0.75rem,1.2vw,1.4rem)]">
+            <a
+              :href="mailtoHref('Zapytanie techniczne')"
+              class="design-button min-h-[clamp(3.25rem,4.4vw,5.25rem)] px-[clamp(1.5rem,2.4vw,2.9rem)] bg-brand text-[clamp(1.05rem,1.2vw,1.45rem)] text-white hover:bg-ink"
+            >
+              napisz e-mail <span aria-hidden="true">→</span>
+            </a>
+            <a
+              :href="telephoneHref(props.company.phone)"
+              class="design-button min-h-[clamp(3.25rem,4.4vw,5.25rem)] px-[clamp(1.5rem,2.4vw,2.9rem)] bg-field text-[clamp(1.05rem,1.2vw,1.45rem)] text-ink hover:bg-ink hover:text-white"
+            >
+              zadzwoń: {{ props.company.phone }}
+            </a>
+          </div>
+
+          <p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 ps-1.5 text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
+            <span>Adres e-mail: <span class="font-medium text-ink">{{ props.company.email }}</span></span>
+            <button
+              type="button"
+              class="inline-flex min-h-11 items-center font-medium text-brand underline-offset-4 hover:underline focus-visible:underline"
+              @click="copyEmail"
+            >
+              {{ copied ? "skopiowano" : "skopiuj adres" }}
+            </button>
+            <span class="sr-only" aria-live="polite">{{ copied ? "Adres e-mail skopiowano do schowka." : "" }}</span>
+          </p>
+          <p class="mt-1 ps-1.5 text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
+            Odpowiadamy zwykle w ciągu jednego dnia roboczego.
+          </p>
+        </div>
+
+        <div class="relative mt-[clamp(1.75rem,2.3vw,2.75rem)] min-h-64 flex-1 lg:min-h-[clamp(10rem,11vw,13rem)] overflow-hidden rounded-[clamp(1.25rem,1.6vw,1.9rem)] bg-ink-deep">
           <iframe
+            v-if="mapVisible"
             :src="companyMapUrl(props.company, true)"
             title="Mapa lokalizacji Termospec"
             class="absolute inset-0 h-full w-full border-0"
-            loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
           />
+          <div
+            v-else
+            class="absolute inset-0 flex flex-col justify-center gap-[clamp(1rem,1.3vw,1.5rem)] px-[clamp(1.5rem,2.4vw,2.9rem)] py-6"
+          >
+            <p class="flex items-center gap-3 text-[clamp(0.95rem,0.95vw,1.12rem)] leading-snug text-white">
+              <svg
+                class="size-7 shrink-0 text-brand"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </svg>
+              <span>{{ props.company.address.street }}, {{ props.company.address.postalCode }} {{ props.company.address.city }}</span>
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                class="inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                @click="mapVisible = true"
+              >
+                pokaż mapę
+              </button>
+              <a
+                :href="companyMapUrl(props.company)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-brand hover:bg-brand"
+              >
+                Otwórz w Mapach Google
+              </a>
+            </div>
+            <p class="text-xs leading-relaxed text-white/60">
+              Mapa wczytuje się z serwisu Google dopiero po kliknięciu.
+            </p>
+          </div>
           <a
+            v-if="mapVisible"
             :href="companyMapUrl(props.company)"
             target="_blank"
             rel="noopener noreferrer"
@@ -80,92 +245,6 @@ const fieldClass =
           </a>
         </div>
       </div>
-
-      <form
-        class="flex flex-col rounded-[clamp(1.75rem,3.1vw,3.75rem)] bg-white px-[clamp(1.5rem,3.3vw,4rem)] py-[clamp(2rem,2.85vw,3.4rem)]"
-        @submit.prevent
-      >
-        <div class="grid gap-x-[clamp(1rem,1.6vw,1.9rem)] gap-y-[clamp(1.25rem,1.6vw,1.9rem)] sm:grid-cols-[365fr_405fr]">
-          <label class="block text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
-            Imię i nazwisko
-            <input name="name" type="text" autocomplete="name" required :class="fieldClass">
-          </label>
-          <label class="block text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
-            Firma
-            <input name="company" type="text" autocomplete="organization" :class="fieldClass">
-          </label>
-          <label class="block text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
-            E-mail
-            <input name="email" type="email" autocomplete="email" required :class="fieldClass">
-          </label>
-          <label class="block text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
-            Telefon
-            <input name="phone" type="tel" autocomplete="tel" :class="fieldClass">
-          </label>
-        </div>
-
-        <fieldset v-bind="studioEditable(props.topicsContentId)" class="mt-[clamp(1.75rem,2.3vw,2.75rem)]">
-          <legend class="text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
-            Zakres zapytania technicznego
-          </legend>
-          <div class="mt-4 flex flex-wrap gap-x-2.5 gap-y-2">
-            <label
-              v-for="topic in props.topics"
-              :key="topic"
-              class="cursor-pointer"
-            >
-              <input
-                type="radio"
-                name="topic"
-                :value="topic"
-                class="peer sr-only"
-              >
-              <span
-                class="flex min-h-11 items-center rounded-full bg-field px-[clamp(1rem,1.3vw,1.55rem)] py-[clamp(0.75rem,0.95vw,1.1rem)] text-[clamp(0.75rem,0.68vw,0.82rem)] text-muted transition peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand hover:text-ink"
-              >
-                {{ topic }}
-              </span>
-            </label>
-          </div>
-        </fieldset>
-
-        <label class="mt-[clamp(1.5rem,1.65vw,2rem)] block text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted lg:me-[2.5%]">
-          Lokalizacja obiektu / instalacji
-          <input name="location" type="text" :class="fieldClass">
-        </label>
-
-        <label class="mt-[clamp(1.5rem,2.1vw,2.5rem)] block text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted lg:me-[2.5%]">
-          Opis instalacji lub zakresu prac
-          <textarea
-            name="message"
-            rows="7"
-            required
-            class="mt-2.5 min-h-[clamp(10rem,12vw,14.5rem)] w-full resize-none rounded-[1.1rem] border-0 bg-field px-5 py-4 text-base text-ink outline-none ring-brand transition focus:ring-2"
-          />
-        </label>
-
-        <label class="mt-5 flex cursor-pointer items-start gap-3 text-[clamp(0.75rem,0.69vw,0.84rem)] leading-5 text-muted">
-          <input
-            type="checkbox"
-            name="privacy"
-            required
-            class="mt-px size-[1.6rem] shrink-0 cursor-pointer rounded-md border-line accent-brand"
-          >
-          <span class="pt-0.5">Wyrażam zgodę na kontakt w sprawie przesłanego zapytania. Dane będą przetwarzane zgodnie z polityką prywatności.</span>
-        </label>
-
-        <div class="mt-auto flex flex-wrap items-center justify-between gap-5 pt-[clamp(1.75rem,2.1vw,2.5rem)] lg:me-[2.5%]">
-          <p class="ps-1.5 text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
-            Odpowiadamy zwykle w ciągu jednego dnia roboczego.
-          </p>
-          <button
-            type="submit"
-            class="design-button min-h-[clamp(3.25rem,4.4vw,5.25rem)] min-w-[clamp(9rem,12.35vw,14.8rem)] bg-brand text-[clamp(1.1rem,1.25vw,1.5rem)] text-white hover:bg-ink"
-          >
-            wyślij <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </form>
     </div>
   </section>
 </template>
