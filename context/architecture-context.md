@@ -102,6 +102,8 @@ Current implementation:
 - `app.vue` calls `useSiteSeo()` once: canonical and `og:url` (production origin + route path, no trailing slash), shared Open Graph/Twitter defaults with `/images/brand/og-termospec.jpg` (1200×630), and a site-wide `Organization` JSON-LD block.
 - The production origin is `runtimeConfig.public.siteUrl` (default `https://termospec.pl`, override with `NUXT_PUBLIC_SITE_URL`). Company identity for SEO lives in `data/company.ts`.
 - `/robots.txt` and `/sitemap.xml` are Nitro server routes (`server/routes/`), prerendered at build time. Indexable paths are listed in `server/utils/sitemap-routes.ts`; keep it aligned with the prerendered `routeRules` when routes are added or removed.
+- Icons: `public/favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icons/icon-192.png`, `icons/icon-512.png` and `site.webmanifest`, all rendered from the emblem in `public/images/brand/termospec-logo.svg` and linked in `nuxt.config.ts` (`app.head.link`, `theme-color` `#0a1847`). Regenerate all of them together if the brand mark changes.
+- `app/error.vue` renders unknown URLs and runtime errors in Polish with the real status code and `noindex`. It replaces `app.vue` (no header/footer) and depends only on `/api/content/company` for the contact line, so it still renders if other content fails.
 - Each page has exactly one `h1`. On the homepage it is a visually hidden heading in `app/pages/index.vue`; hero slide titles are `h2`.
 
 ## Image / Asset Model

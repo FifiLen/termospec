@@ -37,6 +37,16 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'pl' },
       titleTemplate: '%s | Termospec',
+      // Icons are rendered from the emblem in public/images/brand/termospec-logo.svg.
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
+      ],
+      meta: [
+        { name: 'theme-color', content: '#0a1847' },
+      ],
     },
   },
   vite: {

@@ -10,6 +10,10 @@ const props = defineProps<{
 
 const studioEditable = useStudioEditable();
 
+// Keeps the number on one line but lets an extension ("wew. 16") wrap to the
+// next line in the narrow two-column layout.
+const faxParts = computed(() => (props.company.fax ?? "").split(/\s+(?=wew\.)/));
+
 /*
  * The site does not send messages itself (owner decision, 2026-12-21): the
  * contact block opens the visitor's e-mail program instead of a web form, so
@@ -94,7 +98,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
         </p>
 
         <div
-          class="mt-[clamp(2.25rem,3.4vw,4.1rem)] grid gap-8 text-[clamp(1.05rem,1.31vw,1.57rem)] leading-[1.42] sm:grid-cols-[clamp(10rem,15.6vw,18.75rem)_minmax(0,1fr)] sm:gap-x-0"
+          class="mt-[clamp(2.25rem,3.4vw,4.1rem)] grid gap-8 text-[clamp(1.05rem,1.31vw,1.57rem)] leading-[1.42] sm:grid-cols-[clamp(10rem,15.6vw,18.75rem)_minmax(0,1fr)] sm:gap-x-6 lg:max-xl:grid-cols-1"
         >
           <div>
             <h3 class="text-[clamp(1.3rem,1.44vw,1.73rem)] font-bold text-white">Adres</h3>
@@ -108,9 +112,9 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
             <h3 class="text-[clamp(1.3rem,1.44vw,1.73rem)] font-bold text-white">Kontakt</h3>
             <p class="mt-4 text-white/90">
               <a :href="`mailto:${props.company.email}`" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ props.company.email }}</a><br>
-              <a :href="telephoneHref(props.company.phone)" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">tel. {{ props.company.phone }}</a>
+              <a :href="telephoneHref(props.company.phone)" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center whitespace-nowrap">tel. {{ props.company.phone }}</a>
               <template v-if="props.company.fax">
-                <br><span class="xl:whitespace-nowrap">fax. {{ props.company.fax }}</span>
+                <br><span class="whitespace-nowrap">fax. {{ faxParts[0] }}</span><template v-if="faxParts[1]">{{ " " }}<span class="whitespace-nowrap">{{ faxParts[1] }}</span></template>
               </template>
             </p>
           </div>

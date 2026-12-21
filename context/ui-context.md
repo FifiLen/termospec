@@ -208,7 +208,11 @@ Current product mega menu implementation:
 
 ## Contact Section
 
-- `HomeContactForm`: navy rounded panel (heading, lead, `Adres`/`Kontakt` columns, red `Serwis 24/7` phone box anchored to the bottom) beside a white rounded `Napisz do nas` card: topic pills as mailto links (`bg-field`, ink text, navy on hover), red `napisz e-mail` and light `zadzwoń` pill buttons, the e-mail address with a red `skopiuj adres` text button (Clipboard API with a selection fallback, polite live region), the reply-time note, and a click-to-load map panel (`bg-ink-deep`, address with a red pin, white `pokaż mapę` and outlined `Otwórz w Mapach Google` buttons, a note that the map loads from Google after the click).
+- `HomeContactForm`: navy rounded panel (heading, lead, `Adres`/`Kontakt` columns, red `Serwis 24/7` phone box anchored to the bottom; the two columns stack between `lg` and `xl`, phone numbers never break and a fax extension may wrap) beside a white rounded `Napisz do nas` card: topic pills as mailto links (`bg-field`, ink text, navy on hover), red `napisz e-mail` and light `zadzwoń` pill buttons, the e-mail address with a red `skopiuj adres` text button (Clipboard API with a selection fallback, polite live region), the reply-time note, and a click-to-load map panel (`bg-ink-deep`, address with a red pin, white `pokaż mapę` and outlined `Otwórz w Mapach Google` buttons, a note that the map loads from Google after the click).
+
+## Error Page
+
+- `app/error.vue`: no header or footer; the navy wordmark top left, then one white rounded card on the light surface with a red uppercase eyebrow (`Błąd 404`), `design-heading` title, `design-lead` text, a red primary pill (`strona główna →`) and light `bg-field` pills for catalogue, services and contact, and a divider line with office phone, red 24/7 number and e-mail (44 px touch targets).
 
 ## Homepage Sections
 
