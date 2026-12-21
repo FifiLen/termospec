@@ -29,6 +29,10 @@ await usePageSeo("stronaGlowna");
       :topics="home?.contact.topics ?? []"
       :topics-content-id="home?.id"
     />
-    <HomePartners />
+    <!--
+      HomePartners is hidden until the client supplies partner logos and approval to show them
+      (still "LOGO" placeholders from data/home.ts at the 2026-12-22 launch). Restore this line then.
+      <HomePartners />
+    -->
   </main>
 </template>
