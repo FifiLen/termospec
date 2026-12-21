@@ -204,7 +204,7 @@ Current product mega menu implementation:
 
 ## Footer
 
-- Deep-navy `SiteFooter` from the PSD: white vector logo, positioning paragraph, contact lines, registry line (`KRS • NIP • REGON • Kapitał`); `Firma` and `Informacje` link columns with white tracked headings led by a red dash (same pattern as the utility cards; red text on navy is only 3.4:1); a red `Porozmawiajmy o Twoim projekcie` card with the service photo and navy `wyślij zapytanie` button; two darker `Kariera` / `Serwis` utility cards; rule and copyright. The previous yellow footer and certificate pills are retired.
+- Deep-navy `SiteFooter` from the PSD: white vector logo, positioning paragraph, contact lines, registry line (`KRS • NIP • REGON • Kapitał zakładowy`, wrapping only between entries); `Firma` and `Informacje` link columns (only existing pages: `Informacje` = `dotacje`, `koncesja`, `rodo`) with white tracked headings led by a red dash (same pattern as the utility cards; red text on navy is only 3.4:1); a red `Porozmawiajmy o Twoim projekcie` card with the service photo and navy `wyślij zapytanie` button; two darker `Kariera` / `Serwis 24/7` utility cards (`Zgłoś awarię` dials the service hotline); rule and copyright with the current year. The previous yellow footer and certificate pills are retired.
 
 ## Contact Section
 

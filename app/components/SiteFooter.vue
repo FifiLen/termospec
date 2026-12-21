@@ -9,7 +9,7 @@ const studioEditable = useStudioEditable();
 
 interface FooterLink {
   label: string;
-  to?: string;
+  to: string;
 }
 
 const companyLinks: FooterLink[] = [
@@ -19,12 +19,12 @@ const companyLinks: FooterLink[] = [
   { label: "kontakt", to: "/#kontakt" },
 ];
 
+// Only pages that exist. "certyfikaty", "polityka prywatności" and "mapa strony"
+// were inactive labels from the design; add them back with their pages.
 const informationLinks: FooterLink[] = [
-  { label: "certyfikaty" },
   { label: "dotacje", to: "/dofinansowania" },
+  { label: "koncesja", to: "/koncesja" },
   { label: "rodo", to: "/rodo" },
-  { label: "polityka prywatności" },
-  { label: "mapa strony" },
 ];
 
 const linkGroups = [
@@ -39,14 +39,17 @@ const registryDetails = computed(() => {
     { label: "KRS", value: krs },
     { label: "NIP", value: nip },
     { label: "REGON", value: regon },
-    { label: "Kapitał", value: shareCapital },
+    { label: "Kapitał zakładowy", value: shareCapital },
   ].filter((detail) => detail.value);
 });
 
-const utilityCards = [
+const utilityCards = computed(() => [
   { eyebrow: "kariera", title: "Dołącz do zespołu", to: "/#kontakt" },
-  { eyebrow: "serwis", title: "Zgłoś awarię", to: "/#kontakt" },
-];
+  // A breakdown report goes straight to the 24/7 service line.
+  { eyebrow: props.company.serviceHotline.label.toLocaleLowerCase("pl"), title: "Zgłoś awarię", to: telephoneHref(props.company.serviceHotline.phone) },
+]);
+
+const currentYear = new Date().getFullYear();
 </script>
 
 <template>
@@ -78,10 +81,10 @@ const utilityCards = [
             <span class="block text-white">{{ props.company.address.street }}, {{ props.company.address.postalCode }} {{ props.company.address.city }}, {{ props.company.address.country }}</span>
           </address>
 
-          <p v-bind="studioEditable(props.company.id)" class="mt-[clamp(1.5rem,2.6vw,3.1rem)] text-[clamp(0.85rem,0.92vw,1.1rem)] leading-relaxed xl:whitespace-nowrap text-white/55">
+          <p v-bind="studioEditable(props.company.id)" class="mt-[clamp(1.5rem,2.6vw,3.1rem)] text-[clamp(0.85rem,0.92vw,1.1rem)] leading-relaxed text-white/55">
+            <!-- Lines break only between entries, never inside a number. -->
             <template v-for="(detail, index) in registryDetails" :key="detail.label">
-              <span v-if="index > 0" aria-hidden="true"> • </span>
-              {{ detail.label }} <span class="text-white/80">{{ detail.value }}</span>
+              <span class="whitespace-nowrap">{{ detail.label }} <span class="text-white/80">{{ detail.value }}</span><span v-if="index < registryDetails.length - 1" aria-hidden="true"> •</span></span>{{ " " }}
             </template>
           </p>
         </div>
@@ -94,10 +97,9 @@ const utilityCards = [
             </h2>
             <ul class="mt-[clamp(1rem,1.1vw,1.3rem)] text-[clamp(0.95rem,0.92vw,1.1rem)] leading-[2.5] text-white/65">
               <li v-for="link in group.links" :key="link.label">
-                <NuxtLink v-if="link.to" :to="link.to" class="transition-colors hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:min-w-11 max-xl:items-center">
+                <NuxtLink :to="link.to" class="transition-colors hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:min-w-11 max-xl:items-center">
                   {{ link.label }}
                 </NuxtLink>
-                <span v-else class="max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ link.label }}</span>
               </li>
             </ul>
           </div>
@@ -153,7 +155,7 @@ const utilityCards = [
       </div>
 
       <div class="mt-[clamp(2rem,2.1vw,2.5rem)] border-t border-white/25 pt-[clamp(1.25rem,1.6vw,1.9rem)] text-[clamp(0.85rem,0.92vw,1.1rem)] text-white/55">
-        <p class="xl:ps-[0.3vw]">© 2026 {{ props.company.legalName }} Wszelkie prawa zastrzeżone.</p>
+        <p class="xl:ps-[0.3vw]">© {{ currentYear }} {{ props.company.legalName }} Wszelkie prawa zastrzeżone.</p>
       </div>
     </div>
   </footer>

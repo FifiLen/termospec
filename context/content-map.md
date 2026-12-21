@@ -139,7 +139,7 @@ Current `/dofinansowania` composition:
 - `content/rodo.yml` (Studio collection `rodo`, `schemas/rodo.ts`, `/api/content/rodo`, `useRodo`) stores the `/rodo` heading, intro and clause items (numbers `01…` derived from order).
 - `app/pages/dofinansowania.vue` renders a simple document-like public page using the supplied funding logo groups: `/grupa-dofinansowanie-grant-01.png`, `/grupa-dofinansowanie-grand-02.png`, and `/grupa-dofinansowanie-grant-03.jpg`.
 - The header funding panel and footer `dotacje` link point to `/dofinansowania`.
-- `SiteFooter` follows the approved three-column editorial composition while retaining the established Termospec yellow background. The left column contains the logo, positioning copy, and compact navigation directly below it; the middle column contains the centered project image CTA with a taller service-photo stage; the right column contains the career/service utility cards and verified company details. Legal labels and certification markers form one quiet bottom row.
+- `SiteFooter` (deep navy, see `ui-context.md` `## Footer`): logo, positioning copy, company contacts and registry line; `Firma` links (o firmie, produkty, usługi, kontakt) and `Informacje` links (dotacje, koncesja, rodo — the inactive `certyfikaty`, `polityka prywatności` and `mapa strony` labels were removed on 2026-12-21 until those pages exist); the project CTA card; `Kariera` → `/#kontakt` and `Serwis 24/7` `Zgłoś awarię` → the hotline `tel:` link; copyright with the current year.
 
 Current `/o-firmie` composition:
 

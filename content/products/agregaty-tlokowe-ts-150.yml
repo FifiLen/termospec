@@ -32,17 +32,6 @@ imageAlt: Poglądowy render agregatu chłodniczego Termospec ze sprężarką tł
 lead: Lokalne urządzenie chłodnicze do klimatyzacji robót przodkowych, chodników, przekopów i ścian eksploatacyjnych.
 modelCode: ""
 powerRange: 150–450 kW
-relatedProjects:
-  - number: R/01
-    category: klimatyzacja kopalń
-    title: Układ chłodzenia dla wyrobisk podziemnych
-    body: Dobór i obsługa rozwiązania chłodniczego dla infrastruktury pracującej w wymagających warunkach eksploatacyjnych.
-    image: /images/realizations/uklad-chlodzenia-wyrobisko-podziemne.webp
-    imageAlt: Przemysłowy układ chłodzenia w wyrobisku podziemnym
-    scope:
-      - analiza warunków
-      - dobór urządzeń
-      - serwis układu
 sections:
   - title: Zastosowanie
     body: W podziemnych kopalniach węgla kamiennego stosuje się lokalne urządzenia chłodnicze do klimatyzacji robót przodkowych, drążonych chodników, przekopów i ścian eksploatacyjnych.

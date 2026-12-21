@@ -3,7 +3,7 @@
   "entryId": "agregaty-tlokowe-ts-150",
   "sourceLocale": "pl",
   "locale": "en",
-  "sourceRevision": "v1-f4f27757",
+  "sourceRevision": "v1-a25f9368",
   "status": "draft",
   "content": {
     "title": "TS-150",
@@ -83,19 +83,6 @@
         "alt": "Illustrative view of the refrigeration unit from the fan side"
       }
     ],
-    "documents": [],
-    "relatedProjects": [
-      {
-        "category": "mine air conditioning",
-        "title": "Cooling system for underground mine workings",
-        "body": "Selection and servicing of a refrigeration solution for infrastructure operating under demanding mining conditions.",
-        "imageAlt": "Industrial cooling system in an underground mine working",
-        "scope": [
-          "conditions analysis",
-          "equipment selection",
-          "system servicing"
-        ]
-      }
-    ]
+    "documents": []
   }
 }
