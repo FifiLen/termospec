@@ -283,6 +283,7 @@ Update this file whenever the current phase, active feature, implementation stat
   - Labels below 12 px raised to 12 px (catalogue `dt`, footer card eyebrows, accessibility panel eyebrow); mobile header bar tightened below 360 px (smaller logo, 40 px buttons); `.design-heading` uses `clamp(2rem, 11vw, 2.35rem)` below 25rem so long Polish words fit a 320 px column (automatic hyphenation was tried and rejected — it split words incorrectly).
   - Verified in the dev preview: no title under the header from 320×568 to 2560×1080, slider arrows inside their pill on all phone widths, accessibility panel reachable at 844×390, no text overflow or sub-12 px text on `/`, `/o-firmie`, `/produkty`, no console errors.
 - Accessibility panel rebuilt (2026-12-22) as the site's own panel, not an external widget. Text size now changes all text (before, most desktop text barely grew), high contrast is a full black/white theme, underlined links and wider text spacing were added, and saved settings apply before the first paint.
+- `/uslugi` sections rebuilt on one shared frame (2026-12-22): same order of name, intro, enquiry, photo, scope and details in every service, one page background, phone number first in `Serwis 24/7`, machines as expandable cards. Client copy, order and anchors are unchanged.
 
 ## In Progress
 
@@ -314,7 +315,7 @@ Update this file whenever the current phase, active feature, implementation stat
 - PSD homepage: the navigation omits the owner-confirmed `Koncesja` link (the designer's right-side cluster is a screenshot of the older site). `Koncesja` is kept; confirm whether it should stay in the bar.
 - PSD homepage: hero group `4b` (engineers photo) is an alternative to `4` (blueprint machine) with identical copy. `4` is used; `hero-zespol-inzynierow.jpg` is stored for a quick swap.
 - PSD homepage: the three realization cards repeat one placeholder text; real project names/descriptions for the new yellow-aggregate images are needed. The footer repeats the copyright on the right; only one copy is rendered.
-- `/uslugi`: real photos are still needed for the four machine cards and for welding/steel structures (the section currently shows the CNC machining banner).
+- `/uslugi`: real photos are still needed for the four machine cards and for welding/steel structures (the section has no photo until then; the CNC machining banner moved to `Obróbka metali`).
 - Designer asked whether to design remaining subpages or let development carry the homepage style over. Development carried the style over to `/uslugi`, `/o-firmie`, `/produkty`, `/dofinansowania` and `/rodo`; these layouts are an interpretation of the homepage PSD and await designer/client review.
 
 - Product mega-menu preview: should individual models eventually receive separate thumbnails? Until supplied, the compact preview will reuse the exact verified family/category render shown on `/produkty`; branches without artwork will omit the image.

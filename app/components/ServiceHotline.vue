@@ -9,10 +9,10 @@ const props = defineProps<{
 <template>
   <a
     :href="telephoneHref(props.hotline.phone)"
-    class="flex flex-wrap items-center gap-x-[clamp(1rem,2.6vw,3.1rem)] gap-y-4 rounded-box bg-brand px-[clamp(1.25rem,3.3vw,4rem)] sm:flex-nowrap py-[clamp(1.25rem,2vw,2.4rem)] text-white transition-colors hover:bg-white hover:text-brand"
+    class="flex flex-wrap items-center gap-x-[clamp(0.75rem,2.6vw,3.1rem)] gap-y-4 rounded-box bg-brand px-[clamp(1.25rem,3.3vw,4rem)] sm:flex-nowrap py-[clamp(1.25rem,2vw,2.4rem)] text-white transition-colors hover:bg-white hover:text-brand"
   >
     <svg
-      class="size-[clamp(3rem,4.1vw,4.95rem)] shrink-0"
+      class="size-[clamp(2.25rem,4.1vw,4.95rem)] shrink-0"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
