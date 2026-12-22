@@ -540,7 +540,7 @@ onUnmounted(() => {
       </div>
 
       <!-- Below lg the slides share one grid cell, so the hero grows with the tallest slide instead of clipping it. -->
-      <div class="relative z-10 grid min-h-[inherit] lg:absolute lg:inset-0 lg:block">
+      <div data-hero-stack class="relative z-10 grid min-h-[inherit] lg:absolute lg:inset-0 lg:block">
         <article
           v-for="(slide, index) in props.slides"
           :key="`content-${index}`"

@@ -170,7 +170,7 @@ For the current public website, state should remain minimal:
 - navigation open/closed
 - mega menu open/closed
 - mobile menu open/closed
-- locally persisted accessibility preferences (text size, higher contrast, reduced motion)
+- locally persisted accessibility preferences (text size, high contrast, underlined links, text spacing, reduced motion); applied by an inline script in `<head>` before the first paint and then by `useAccessibilityPreferences`. Without saved settings the site follows the system contrast preference; the system reduced-motion preference always applies
 - optional accordion/tab state
 - optional filters on product/reference lists
 

@@ -35,7 +35,7 @@ defineExpose({
 </script>
 
 <template>
-  <div id="mobile-navigation-panel" ref="panel" class="pointer-events-auto fixed inset-0 overflow-y-auto overscroll-contain bg-ink text-white lg:hidden">
+  <div id="mobile-navigation-panel" ref="panel" data-header-layout="menu" class="pointer-events-auto fixed inset-0 overflow-y-auto overscroll-contain bg-ink text-white lg:hidden">
     <div class="mx-auto flex min-h-full w-full max-w-xl flex-col px-5 py-5 sm:px-7">
       <div class="flex items-center justify-between">
         <NuxtLink to="/" class="inline-flex min-h-11 items-center" draggable="false" aria-label="Termospec, strona główna" @click="emit('navigate')">

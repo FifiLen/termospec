@@ -112,8 +112,11 @@
    * Media queries still use the browser's default 16 px rem.
    */
   html {
+    /* Set by the accessibility panel; `postcss/text-scale.mjs` applies them to every
+       font size. Headings are already large, so they grow half as much. */
     --text-scale: 1;
-    font-size: calc(var(--text-scale) * max(100%, 100vw / 120));
+    --heading-scale: 1;
+    font-size: max(100%, 100vw / 120);
     background: var(--surface);
     font-family: var(--font-sans);
     /*
@@ -164,27 +167,38 @@
   }
 
   html[data-accessibility-text-size="large"] {
-    --text-scale: 1.125;
+    --text-scale: 1.2;
+    --heading-scale: 1.1;
   }
 
   html[data-accessibility-text-size="largest"] {
-    --text-scale: 1.25;
+    --text-scale: 1.4;
+    --heading-scale: 1.2;
   }
 
   html[data-accessibility-contrast="high"] {
+    --brand: #b0000c;
+    --ink: #000000;
     --surface: #ffffff;
     --panel-soft: #ffffff;
-    --muted: #4c455a;
-    --line: #706780;
-    --line-strong: #514962;
+    --muted: #000000;
+    --line: #000000;
+    --line-strong: #000000;
+    --color-brand: #b0000c;
+    --color-ink: #000000;
+    --color-ink-deep: #000000;
+    --color-heading: #000000;
     --color-surface: #ffffff;
     --color-panel-soft: #ffffff;
-    --color-muted: #4c455a;
-    --color-line: #706780;
+    --color-field: #ffffff;
+    --color-chip: #ffffff;
+    --color-muted: #000000;
+    --color-line: #000000;
   }
 
   body {
     margin: 0;
+    font-size: 1rem;
     min-width: 320px;
     background: var(--surface);
     color: var(--ink);
@@ -1330,6 +1344,117 @@
     scroll-behavior: auto !important;
     transition-duration: 1ms !important;
   }
+}
+
+/*
+ * Accessibility panel. These rules sit outside the cascade layers on purpose:
+ * they must win over the utility classes.
+ */
+
+/* Enlarged navigation no longer fits the desktop bar on narrower screens. */
+@media (min-width: 64rem) and (max-width: 93.99rem) {
+  html[data-accessibility-text-size="large"] [data-header-layout="desktop"] {
+    display: none;
+  }
+
+  html[data-accessibility-text-size="large"] [data-header-layout="compact"] {
+    display: flex;
+  }
+
+  html[data-accessibility-text-size="large"] [data-header-layout="menu"] {
+    display: block;
+  }
+}
+
+@media (min-width: 64rem) and (max-width: 112.49rem) {
+  html[data-accessibility-text-size="largest"] [data-header-layout="desktop"] {
+    display: none;
+  }
+
+  html[data-accessibility-text-size="largest"] [data-header-layout="compact"] {
+    display: flex;
+  }
+
+  html[data-accessibility-text-size="largest"] [data-header-layout="menu"] {
+    display: block;
+  }
+}
+
+/* Long Polish words must not push a column wider than its card. */
+html[data-accessibility-text-size] :is(main, footer) :is(h1, h2, h3, h4, p, li, dt, dd) {
+  hyphens: auto;
+  hyphenate-limit-chars: 12 5 5;
+  overflow-wrap: anywhere;
+}
+
+html[data-accessibility-text-size] [data-hero-content] :is(h2, p) {
+  hyphens: manual;
+}
+
+html[data-accessibility-text-size] :is(main, footer) .whitespace-nowrap {
+  white-space: normal;
+}
+
+/* The hero grows with enlarged text, as it already does below 64rem. */
+html[data-accessibility-text-size] [data-hero-stack] {
+  position: relative;
+  display: grid;
+}
+
+html[data-accessibility-text-size] [data-hero-content] {
+  position: relative;
+}
+
+html[data-accessibility-contrast="high"] {
+  /* Text set in partly transparent white or ink. */
+  [class^="text-white/"],
+  [class*=" text-white/"] {
+    color: #fff;
+  }
+
+  [class^="text-ink/"]:not(:disabled),
+  [class*=" text-ink/"]:not(:disabled) {
+    color: #000;
+  }
+
+  /* White cards lie on a white page here, so a frame replaces the background tint. */
+  :is(.rounded-card, .rounded-box, [class*="rounded-nested-"], .bg-chip, .bg-field):not(img, :focus-visible) {
+    outline: 2px solid currentcolor;
+    outline-offset: -2px;
+  }
+
+  :is(.bg-ink, .bg-ink-deep) .text-brand {
+    color: #fff;
+  }
+
+  :is(.bg-ink, .bg-ink-deep) a:not([class*="rounded-"], .design-button):hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  .hero-media {
+    filter: brightness(0.45);
+  }
+
+  /* Red ring with a white gap, visible on white, black and red. */
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fff;
+  }
+}
+
+/* Buttons and cards already look clickable; only plain text links need the line. */
+html[data-accessibility-links="underlined"] :is(main, footer) a:not([class*="rounded-"], .design-button) {
+  text-decoration: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+
+html[data-accessibility-spacing="wide"] :is(main, footer) :is(p, li, dt, dd, th, td, address) {
+  letter-spacing: 0.04em;
+  line-height: 1.9;
+  word-spacing: 0.14em;
 }
 
 html[data-accessibility-motion="reduced"] *,

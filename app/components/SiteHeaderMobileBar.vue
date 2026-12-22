@@ -20,7 +20,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="flex min-h-[var(--site-header-bar)] w-full items-center rounded-full bg-white px-3 shadow-[0_14px_40px_rgb(10_24_71_/_0.09)] lg:hidden">
+  <div data-header-layout="compact" class="flex min-h-[var(--site-header-bar)] w-full items-center rounded-full bg-white px-3 shadow-[0_14px_40px_rgb(10_24_71_/_0.09)] lg:hidden">
     <NuxtLink class="inline-flex min-h-11 items-center" to="/" aria-label="Termospec, strona główna" draggable="false" @click="emit('navigate')">
       <img src="/images/brand/termospec-logo.svg" draggable="false" alt="Termospec" width="160" height="23" class="h-auto w-28 min-[360px]:w-32 sm:w-36">
     </NuxtLink>

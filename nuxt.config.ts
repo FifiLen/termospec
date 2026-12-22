@@ -37,6 +37,11 @@ export default defineNuxtConfig({
     },
   },
   css: ['~/assets/css/main.css'],
+  postcss: {
+    plugins: {
+      '~~/postcss/text-scale.mjs': {},
+    },
+  },
   devtools: { enabled: true },
   app: {
     head: {

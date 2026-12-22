@@ -282,6 +282,7 @@ Update this file whenever the current phase, active feature, implementation stat
   - `AccessibilityPanel` is capped to the viewport (`max-h` with `100dvh`) and scrolls, so all options stay reachable on short screens.
   - Labels below 12 px raised to 12 px (catalogue `dt`, footer card eyebrows, accessibility panel eyebrow); mobile header bar tightened below 360 px (smaller logo, 40 px buttons); `.design-heading` uses `clamp(2rem, 11vw, 2.35rem)` below 25rem so long Polish words fit a 320 px column (automatic hyphenation was tried and rejected — it split words incorrectly).
   - Verified in the dev preview: no title under the header from 320×568 to 2560×1080, slider arrows inside their pill on all phone widths, accessibility panel reachable at 844×390, no text overflow or sub-12 px text on `/`, `/o-firmie`, `/produkty`, no console errors.
+- Accessibility panel rebuilt (2026-12-22) as the site's own panel, not an external widget. Text size now changes all text (before, most desktop text barely grew), high contrast is a full black/white theme, underlined links and wider text spacing were added, and saved settings apply before the first paint.
 
 ## In Progress
 
@@ -331,7 +332,6 @@ Update this file whenever the current phase, active feature, implementation stat
 - A future English version is confirmed. The public URL strategy, fallback behavior for untranslated entries, and independent EN publication rules still need confirmation before locale-aware rendering is implemented.
 - Should the currently disabled `HomeProcess` section return to the homepage before a Studio schema is prepared for it?
 - Footer: certificates, a privacy policy and a sitemap page were removed from the footer because they do not exist. Does the client want any of them (certificate list/PDFs, a privacy policy covering cookies and e-mail contact)? Also: a company website of a sp. z o.o. should name the registry court (art. 206 KSH, e.g. `Sąd Rejonowy …, Wydział Gospodarczy KRS`); the court is not in `company.yml` — ask the client for the exact wording.
-- What controls should the future accessibility panel include, and should the floating accessibility icon open a custom panel or an external accessibility widget?
 - Which verified realizations, photos, or project references should be assigned to each product family in `/produkty`?
 - Should the final `/produkty` realization grid contain 9 photos in a strict 3x3 layout, or remain a 6-photo temporary grid arranged across three columns?
 

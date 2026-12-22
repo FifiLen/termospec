@@ -1,10 +1,14 @@
 export type AccessibilityTextSize = "default" | "large" | "largest";
 
-interface AccessibilityPreferences {
+export interface AccessibilityPreferences {
   textSize: AccessibilityTextSize;
   highContrast: boolean;
+  underlineLinks: boolean;
+  textSpacing: boolean;
   reduceMotion: boolean;
 }
+
+export type AccessibilityToggle = Exclude<keyof AccessibilityPreferences, "textSize">;
 
 const storageKey = "termospec-accessibility-preferences";
 
@@ -13,23 +17,44 @@ export const accessibilityPreferencesEvent = "termospec:accessibility-change";
 const defaultPreferences = (): AccessibilityPreferences => ({
   textSize: "default",
   highContrast: false,
+  underlineLinks: false,
+  textSpacing: false,
   reduceMotion: false,
 });
 
-const isTextSize = (value: unknown): value is AccessibilityTextSize => {
-  return value === "default" || value === "large" || value === "largest";
-};
+// Each setting is one attribute on <html>; `main.css` holds the matching rules.
+export const accessibilityRootAttributes = (preferences: AccessibilityPreferences) => ({
+  accessibilityTextSize: preferences.textSize === "default" ? "" : preferences.textSize,
+  accessibilityContrast: preferences.highContrast ? "high" : "",
+  accessibilityLinks: preferences.underlineLinks ? "underlined" : "",
+  accessibilitySpacing: preferences.textSpacing ? "wide" : "",
+  accessibilityMotion: preferences.reduceMotion ? "reduced" : "",
+});
 
-const isPreferences = (value: unknown): value is AccessibilityPreferences => {
-  if (!value || typeof value !== "object") {
-    return false;
-  }
+// Runs in <head> before the first paint, so a saved setting does not flash the standard
+// view on every page load. Must set the same attributes as
+// `accessibilityRootAttributes` (checked in tests/accessibility.test.ts).
+export const accessibilityBootScript = `(function(){try{
+var s=localStorage.getItem("${storageKey}"),d=document.documentElement.dataset,
+p=s?JSON.parse(s):{highContrast:matchMedia("(prefers-contrast: more)").matches};
+if(p.textSize==="large"||p.textSize==="largest")d.accessibilityTextSize=p.textSize;
+if(p.highContrast===true)d.accessibilityContrast="high";
+if(p.underlineLinks===true)d.accessibilityLinks="underlined";
+if(p.textSpacing===true)d.accessibilitySpacing="wide";
+if(p.reduceMotion===true)d.accessibilityMotion="reduced";
+}catch(e){}})()`;
 
-  const preferences = value as Partial<AccessibilityPreferences>;
+// Settings saved before an option existed lack its key, so every key is read on its own.
+const parsePreferences = (saved: string): AccessibilityPreferences => {
+  const values = (JSON.parse(saved) ?? {}) as Partial<Record<keyof AccessibilityPreferences, unknown>>;
 
-  return isTextSize(preferences.textSize)
-    && typeof preferences.highContrast === "boolean"
-    && typeof preferences.reduceMotion === "boolean";
+  return {
+    textSize: values.textSize === "large" || values.textSize === "largest" ? values.textSize : "default",
+    highContrast: values.highContrast === true,
+    underlineLinks: values.underlineLinks === true,
+    textSpacing: values.textSpacing === true,
+    reduceMotion: values.reduceMotion === true,
+  };
 };
 
 export const useAccessibilityPreferences = () => {
@@ -40,81 +65,52 @@ export const useAccessibilityPreferences = () => {
   const isInitialized = useState("accessibility-preferences-initialized", () => false);
 
   const applyPreferences = () => {
-    if (!import.meta.client) {
-      return;
-    }
-
     const root = document.documentElement;
 
-    if (preferences.value.textSize === "default") {
-      delete root.dataset.accessibilityTextSize;
-    } else {
-      root.dataset.accessibilityTextSize = preferences.value.textSize;
+    for (const [name, value] of Object.entries(accessibilityRootAttributes(preferences.value))) {
+      if (value) {
+        root.dataset[name] = value;
+      } else {
+        delete root.dataset[name];
+      }
     }
 
-    root.dataset.accessibilityContrast = preferences.value.highContrast
-      ? "high"
-      : "default";
-    root.dataset.accessibilityMotion = preferences.value.reduceMotion
-      ? "reduced"
-      : "default";
-
-    window.dispatchEvent(
-      new CustomEvent(accessibilityPreferencesEvent, {
-        detail: preferences.value,
-      }),
-    );
-  };
-
-  const persistPreferences = () => {
-    if (!import.meta.client) {
-      return;
-    }
-
-    window.localStorage.setItem(storageKey, JSON.stringify(preferences.value));
+    window.dispatchEvent(new CustomEvent(accessibilityPreferencesEvent));
   };
 
   const updatePreferences = (updates: Partial<AccessibilityPreferences>) => {
-    preferences.value = {
-      ...preferences.value,
-      ...updates,
-    };
-    persistPreferences();
+    preferences.value = { ...preferences.value, ...updates };
+
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(preferences.value));
+    } catch {
+      // Storage can be blocked; the setting then lasts until the page is closed.
+    }
+
     applyPreferences();
   };
 
-  const setTextSize = (textSize: AccessibilityTextSize) => {
-    updatePreferences({ textSize });
+  const setTextSize = (textSize: AccessibilityTextSize) => updatePreferences({ textSize });
+
+  const togglePreference = (name: AccessibilityToggle) => {
+    updatePreferences({ [name]: !preferences.value[name] });
   };
 
-  const toggleHighContrast = () => {
-    updatePreferences({ highContrast: !preferences.value.highContrast });
-  };
-
-  const toggleReduceMotion = () => {
-    updatePreferences({ reduceMotion: !preferences.value.reduceMotion });
-  };
-
-  const resetPreferences = () => {
-    preferences.value = defaultPreferences();
-    persistPreferences();
-    applyPreferences();
-  };
+  const resetPreferences = () => updatePreferences(defaultPreferences());
 
   onMounted(() => {
     if (!isInitialized.value) {
       try {
-        const savedPreferences = window.localStorage.getItem(storageKey);
+        const saved = window.localStorage.getItem(storageKey);
 
-        if (savedPreferences) {
-          const parsedPreferences = JSON.parse(savedPreferences) as unknown;
-
-          if (isPreferences(parsedPreferences)) {
-            preferences.value = parsedPreferences;
-          }
-        }
+        preferences.value = saved
+          ? parsePreferences(saved)
+          : {
+              ...defaultPreferences(),
+              highContrast: window.matchMedia("(prefers-contrast: more)").matches,
+            };
       } catch {
-        window.localStorage.removeItem(storageKey);
+        preferences.value = defaultPreferences();
       }
 
       isInitialized.value = true;
@@ -124,17 +120,14 @@ export const useAccessibilityPreferences = () => {
   });
 
   const hasCustomPreferences = computed(() => {
-    return preferences.value.textSize !== "default"
-      || preferences.value.highContrast
-      || preferences.value.reduceMotion;
+    return Object.values(accessibilityRootAttributes(preferences.value)).some(Boolean);
   });
 
   return {
     preferences,
     hasCustomPreferences,
     setTextSize,
-    toggleHighContrast,
-    toggleReduceMotion,
+    togglePreference,
     resetPreferences,
   };
 };

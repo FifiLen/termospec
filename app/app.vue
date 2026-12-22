@@ -10,6 +10,7 @@ const company = await useCompany()
 const services = await useServices()
 const serviceNavigation = computed(() => toServiceNavigation(services.value))
 useSiteSeo(company)
+useHead({ script: [{ innerHTML: accessibilityBootScript, tagPosition: "head", tagPriority: "critical" }] })
 
 const searchTerm = ref('')
 

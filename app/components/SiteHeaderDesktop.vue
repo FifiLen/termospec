@@ -45,6 +45,7 @@ watch(() => route.fullPath, () => {
 
 <template>
   <div
+    data-header-layout="desktop"
     class="relative hidden w-full lg:block"
     @mouseleave="openMenu = null"
     @keydown.esc="openMenu = null"
