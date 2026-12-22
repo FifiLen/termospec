@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ProductNavigationEntry } from "~~/types/navigation";
-import { hasProductContent, polishModelCount } from "~/utils/product-catalogue";
+import { hasProductContent } from "~/utils/product-catalogue";
 
 const props = defineProps<{
   entries: ProductNavigationEntry[];
@@ -12,6 +12,8 @@ const emit = defineEmits<{
   select: [entryId: string];
 }>();
 
+const { t } = useSiteLocale();
+
 const models = computed(() => props.entries.filter((entry) => entry.kind !== "description"));
 const extras = computed(() => props.entries.filter((entry) => entry.kind === "description"));
 const authoredCount = computed(() => {
@@ -19,10 +21,12 @@ const authoredCount = computed(() => {
 });
 
 const title = computed(() => {
-  if (!models.value.length) return "Zakres oferty";
-  if (models.value.every((entry) => entry.kind === "series")) return "Dostępny typoszereg";
+  if (!models.value.length) return t.value.catalogue.offerScope;
+  if (models.value.every((entry) => entry.kind === "series")) return t.value.catalogue.availableSeries;
 
-  return `${polishModelCount(models.value.length)} w\u00a0tej ${props.isFamily ? "rodzinie" : "kategorii"}`;
+  return props.isFamily
+    ? t.value.catalogue.modelsInFamily(models.value.length)
+    : t.value.catalogue.modelsInCategory(models.value.length);
 });
 
 // A menu or search link can point at a model without a sheet; mark it in the list.
@@ -48,8 +52,8 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
           @click="emit('select', entry.id)"
         >
           {{ entry.label }}
-          <small v-if="entry.isDraft" class="text-xs font-semibold">szkic</small>
-          <span class="font-medium">– zobacz kartę</span>
+          <small v-if="entry.isDraft" class="text-xs font-semibold">{{ t.common.draft }}</small>
+          <span class="font-medium">{{ t.catalogue.openSheet }}</span>
           <span aria-hidden="true">↓</span>
         </button>
         <span
@@ -84,7 +88,7 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
     </ul>
 
     <p v-if="models.length > authoredCount" class="mt-5 text-base text-muted">
-      {{ authoredCount ? "Parametry i\u00a0dokumentację pozostałych modeli" : "Szczegółowe parametry i\u00a0dokumentację" }} otrzymasz w&nbsp;odpowiedzi na zapytanie.
+      {{ authoredCount ? t.catalogue.otherModelsOnRequest : t.catalogue.allModelsOnRequest }}
     </p>
   </ProductCatalogueSection>
 </template>

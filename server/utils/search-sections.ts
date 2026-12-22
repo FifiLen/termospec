@@ -3,6 +3,60 @@
 // (Studio collections and the remaining `data/*.ts` modules), so published
 // Studio edits reach the search without a hand-maintained mirror.
 
+type Locale = "pl" | "en";
+
+// Page names, addresses and connecting words of the generated entries.
+const searchCopy = {
+  pl: {
+    routes: {
+      home: "/", about: "/o-firmie", services: "/uslugi", products: "/produkty",
+      funding: "/dofinansowania", privacy: "/rodo", concession: "/koncesja",
+    },
+    anchors: { scope: "zakres", contact: "kontakt", history: "historia" },
+    home: "Strona główna",
+    homeLead: "Termospec – systemy chłodzenia i wentylacji dla przemysłu, górnictwa oraz infrastruktury technicznej.",
+    scope: "Zakres działalności",
+    scopeLead: "Rozwiązania techniczne dla wymagających instalacji.",
+    contact: "Kontakt",
+    phone: "Telefon",
+    fax: "Faks",
+    about: "O firmie",
+    profile: "Profil firmy",
+    history: "Historia firmy",
+    services: "Usługi",
+    products: "Produkty",
+    catalogueLead: "Katalog produktów Termospec:",
+    funding: "Dofinansowania",
+    privacy: "RODO",
+    concession: "Koncesja",
+  },
+  en: {
+    routes: {
+      home: "/en", about: "/en/about", services: "/en/services", products: "/en/products",
+      funding: "/en/eu-funding", privacy: "/en/privacy", concession: "/en/concession",
+    },
+    anchors: { scope: "scope", contact: "contact", history: "history" },
+    home: "Home page",
+    homeLead: "Termospec – cooling and ventilation systems for industry, mining and technical infrastructure.",
+    scope: "What we do",
+    scopeLead: "Engineering solutions for demanding installations.",
+    contact: "Contact",
+    phone: "Telephone",
+    fax: "Fax",
+    about: "About us",
+    profile: "Company profile",
+    history: "Company history",
+    services: "Services",
+    products: "Products",
+    catalogueLead: "Termospec product catalogue:",
+    funding: "EU funding",
+    privacy: "Privacy notice (GDPR)",
+    concession: "Concession",
+  },
+};
+
+type SearchCopy = (typeof searchCopy)[Locale];
+
 export interface SearchSection {
   id: string;
   title: string;
@@ -82,10 +136,11 @@ interface SearchCatalogueCategory {
 interface SearchProduct {
   title: string;
   category: string;
-  lead: string;
-  shortDescription: string;
-  applications: string[];
-  features: string[];
+  // Records without an authored sheet carry only the title and category.
+  lead?: string;
+  shortDescription?: string;
+  applications?: string[];
+  features?: string[];
   cataloguePlacement: { entryId: string };
 }
 
@@ -147,33 +202,33 @@ const section = (
   content: string,
 ): SearchSection => ({ id, title, titles, level: titles.length + 1, content });
 
-const homeSections = (sources: SearchSources): SearchSection[] => {
-  const home = "Strona główna";
+const homeSections = (sources: SearchSources, copy: SearchCopy): SearchSection[] => {
+  const { home, routes, anchors } = copy;
   const company = sources.company;
   const scopeItems = sources.scopeItems;
 
   return [
-    section("/", home, [], text(
-      "Termospec – systemy chłodzenia i wentylacji dla przemysłu, górnictwa oraz infrastruktury technicznej.",
+    section(routes.home, home, [], text(
+      copy.homeLead,
       sources.heroSlides.map((slide) => text(slide.title, slide.lead)),
       (sources.about?.metrics ?? []).slice(0, VISIBLE_HERO_FIGURES).map((metric) => text(metric.value, metric.label)),
     )),
-    section("/#zakres", "Zakres działalności", [home], text(
-      "Rozwiązania techniczne dla wymagających instalacji.",
+    section(`${routes.home}#${anchors.scope}`, copy.scope, [home], text(
+      copy.scopeLead,
       scopeItems.map((item) => item.title),
     )),
     ...scopeItems.map((item) => section(
-      "/#zakres",
+      `${routes.home}#${anchors.scope}`,
       item.title,
-      [home, "Zakres działalności"],
+      [home, copy.scope],
       text(item.lead, item.points),
     )),
     ...(company
-      ? [section("/#kontakt", "Kontakt", [home], text(
+      ? [section(`${routes.home}#${anchors.contact}`, copy.contact, [home], text(
           company.legalName,
           `${company.address.street}, ${company.address.postalCode} ${company.address.city}, ${company.address.country}.`,
-          `Telefon: ${company.phone}.`,
-          company.fax && `Faks: ${company.fax}.`,
+          `${copy.phone}: ${company.phone}.`,
+          company.fax && `${copy.fax}: ${company.fax}.`,
           `E-mail: ${company.email}.`,
           `${company.serviceHotline.label}: ${company.serviceHotline.phone}.`,
           `KRS ${company.registry.krs}, NIP ${company.registry.nip}, REGON ${company.registry.regon}.`,
@@ -182,38 +237,40 @@ const homeSections = (sources: SearchSources): SearchSection[] => {
   ];
 };
 
-const aboutSections = (about: SearchAbout | null): SearchSection[] => {
-  const page = "O firmie";
+const aboutSections = (about: SearchAbout | null, copy: SearchCopy): SearchSection[] => {
+  const { about: page, profile: profileTitle } = copy;
+  const route = copy.routes.about;
 
   if (!about) {
-    return [section("/o-firmie", page, [], "")];
+    return [section(route, page, [], "")];
   }
 
   const { profile } = about;
   const milestones = about.timeline.slice(0, VISIBLE_MILESTONES);
 
   return [
-    section("/o-firmie", page, [], text(profile.title, profile.lead)),
-    section("/o-firmie", "Profil firmy", [page], text(profile.intro, profile.servicesIntro, profile.specialties)),
-    ...profile.sections.map((item) => section("/o-firmie", item.title, [page, "Profil firmy"], item.body)),
+    section(route, page, [], text(profile.title, profile.lead)),
+    section(route, profileTitle, [page], text(profile.intro, profile.servicesIntro, profile.specialties)),
+    ...profile.sections.map((item) => section(route, item.title, [page, profileTitle], item.body)),
     ...(milestones.length
-      ? [section("/o-firmie#historia", "Historia firmy", [page], text(
+      ? [section(`${route}#${copy.anchors.history}`, copy.history, [page], text(
           milestones.map((item) => text(item.year, item.title, item.body)),
         ))]
       : []),
   ];
 };
 
-const serviceSections = (services: SearchService[], servicesIntro: string): SearchSection[] => {
-  const page = "Usługi";
+const serviceSections = (services: SearchService[], servicesIntro: string, copy: SearchCopy): SearchSection[] => {
+  const page = copy.services;
+  const route = copy.routes.services;
 
   return [
-    section("/uslugi", page, [], text(
+    section(route, page, [], text(
       servicesIntro,
       services.map((service) => service.label),
     )),
     ...services.flatMap((service) => {
-      const anchor = `/uslugi#${service.slug}`;
+      const anchor = `${route}#${service.slug}`;
       const untitled = service.sections.filter((item) => !item.title);
       const titled = service.sections.flatMap((item) => (item.title ? [{ ...item, title: item.title }] : []));
 
@@ -234,13 +291,18 @@ const serviceSections = (services: SearchService[], servicesIntro: string): Sear
   ];
 };
 
-const productSections = (catalogue: SearchCatalogueCategory[], products: SearchProduct[]): SearchSection[] => {
-  const page = "Produkty";
+const productSections = (
+  catalogue: SearchCatalogueCategory[],
+  products: SearchProduct[],
+  copy: SearchCopy,
+): SearchSection[] => {
+  const page = copy.products;
+  const route = copy.routes.products;
   const productByEntry = new Map(products.map((product) => [product.cataloguePlacement.entryId, product]));
   const entrySection = (entry: SearchCatalogueEntry, titles: string[]) => {
     const product = productByEntry.get(entry.id);
 
-    return section(`/produkty#${entry.id}`, entry.label, titles, text(
+    return section(`${route}#${entry.id}`, entry.label, titles, text(
       product?.title,
       product?.category,
       product?.lead,
@@ -251,8 +313,8 @@ const productSections = (catalogue: SearchCatalogueCategory[], products: SearchP
   };
 
   return [
-    section("/produkty", page, [], text(
-      "Katalog produktów Termospec:",
+    section(route, page, [], text(
+      copy.catalogueLead,
       catalogue.map((category) => category.label),
     )),
     ...catalogue.flatMap((category) => {
@@ -260,7 +322,7 @@ const productSections = (catalogue: SearchCatalogueCategory[], products: SearchP
       const groups = category.groups ?? [];
 
       return [
-        section(`/produkty#${category.slug}`, category.label, [page], text(
+        section(`${route}#${category.slug}`, category.label, [page], text(
           category.note,
           category.description ?? [],
           (category.specs ?? []).map((spec) => `${spec.label}: ${spec.value}`),
@@ -269,7 +331,7 @@ const productSections = (catalogue: SearchCatalogueCategory[], products: SearchP
         )),
         ...entries.map((entry) => entrySection(entry, [page, category.label])),
         ...groups.flatMap((group) => [
-          section(`/produkty#${group.slug}`, group.label, [page, category.label], text(
+          section(`${route}#${group.slug}`, group.label, [page, category.label], text(
             group.note,
             group.description ?? [],
             (group.specs ?? []).map((spec) => `${spec.label}: ${spec.value}`),
@@ -282,13 +344,14 @@ const productSections = (catalogue: SearchCatalogueCategory[], products: SearchP
   ];
 };
 
-const fundingSections = (funding: SearchFunding | null): SearchSection[] => {
-  const page = "Dofinansowania";
+const fundingSections = (funding: SearchFunding | null, copy: SearchCopy): SearchSection[] => {
+  const page = copy.funding;
+  const route = copy.routes.funding;
 
   return [
-    section("/dofinansowania", page, [], funding?.title ?? ""),
+    section(route, page, [], funding?.title ?? ""),
     ...(funding?.projects ?? []).map((project) => section(
-      "/dofinansowania",
+      route,
       project.name,
       [page],
       text(
@@ -301,14 +364,14 @@ const fundingSections = (funding: SearchFunding | null): SearchSection[] => {
   ];
 };
 
-const rodoSections = (rodo: SearchRodo | null): SearchSection[] => [
-  section("/rodo", rodo?.title ?? "RODO", [], text(rodo?.intro, rodo?.items ?? [])),
+const rodoSections = (rodo: SearchRodo | null, copy: SearchCopy): SearchSection[] => [
+  section(copy.routes.privacy, rodo?.title ?? copy.privacy, [], text(rodo?.intro, rodo?.items ?? [])),
 ];
 
-const koncesjaSections = (koncesja: SearchKoncesja | null): SearchSection[] => [
+const koncesjaSections = (koncesja: SearchKoncesja | null, copy: SearchCopy): SearchSection[] => [
   section(
-    "/koncesja",
-    koncesja?.title ?? "Koncesja",
+    copy.routes.concession,
+    koncesja?.title ?? copy.concession,
     [],
     text(koncesja?.paragraphs ?? [], (koncesja?.documents ?? []).map((document) => document.label)),
   ),
@@ -321,12 +384,17 @@ const withPageDescription = (entry: SearchSection, description: string | undefin
     : entry;
 };
 
-export const buildSearchSections = (sources: SearchSources): SearchSection[] => [
-  ...homeSections(sources),
-  ...aboutSections(sources.about),
-  ...serviceSections(sources.services, sources.about?.profile.servicesIntro ?? ""),
-  ...productSections(sources.catalogue, sources.products),
-  ...fundingSections(sources.funding),
-  ...rodoSections(sources.rodo),
-  ...koncesjaSections(sources.koncesja),
-].map((entry) => withPageDescription(entry, sources.pageDescriptions[entry.id]));
+// `sources` must already be in the given language, with its own anchors.
+export const buildSearchSections = (sources: SearchSources, locale: Locale = "pl"): SearchSection[] => {
+  const copy = searchCopy[locale];
+
+  return [
+    ...homeSections(sources, copy),
+    ...aboutSections(sources.about, copy),
+    ...serviceSections(sources.services, sources.about?.profile.servicesIntro ?? "", copy),
+    ...productSections(sources.catalogue, sources.products, copy),
+    ...fundingSections(sources.funding, copy),
+    ...rodoSections(sources.rodo, copy),
+    ...koncesjaSections(sources.koncesja, copy),
+  ].map((entry) => withPageDescription(entry, sources.pageDescriptions[entry.id]));
+};

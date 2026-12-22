@@ -10,6 +10,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ navigate: [] }>();
 
+const { t, links } = useSiteLocale();
 const searchQuery = ref("");
 const filteredCategories = computed(() => {
   return filterCatalogueCategories(props.categories, searchQuery.value);
@@ -42,7 +43,7 @@ const previewRender = computed(() => {
 const previewLabel = computed(() => activeGroup.value?.label ?? previewCategory.value?.label);
 const previewTarget = computed(() => {
   const id = activeEntry.value?.id || activeGroup.value?.slug || previewCategory.value?.slug;
-  return id ? `/produkty#${id}` : "/produkty";
+  return id ? `${links.value.products}#${id}` : links.value.products;
 });
 
 const selectBranch = (categorySlug: string, groupSlug = "", entryId = "") => {
@@ -88,7 +89,7 @@ watch(filteredCategories, (categories) => {
 <template>
   <section
     class="grid h-[min(42rem,calc(100dvh-7.25rem))] min-h-0 w-full grid-cols-[20rem_minmax(0,1fr)] gap-5 overflow-hidden rounded-card bg-white p-4 shadow-[0_20px_60px_rgb(10_24_71_/_0.12)]"
-    aria-label="Katalog produktów – podgląd"
+    :aria-label="t.megaMenu.productsLabel"
     data-lenis-prevent
   >
     <ProductCatalogueIndex
@@ -137,16 +138,16 @@ watch(filteredCategories, (categories) => {
         </div>
 
         <div class="flex shrink-0 items-center justify-between gap-4 border-t border-line pt-5 text-sm font-medium text-ink transition-colors group-hover:text-brand">
-          <span>zobacz w&nbsp;katalogu</span>
+          <span>{{ t.megaMenu.viewInCatalogue }}</span>
           <span aria-hidden="true">→</span>
         </div>
       </NuxtLink>
       <div v-else class="flex h-full flex-col items-center justify-center gap-5 p-8 text-center">
         <p class="text-sm text-ink/62" role="status">
-          {{ props.categories.length ? 'Brak kategorii lub typów pasujących do wyszukiwania.' : 'Katalog jest ładowany…' }}
+          {{ props.categories.length ? t.catalogue.noResults : t.megaMenu.loading }}
         </p>
-        <NuxtLink to="/produkty" class="text-sm font-medium text-brand underline underline-offset-4" @click="emit('navigate')">
-          pełny katalog
+        <NuxtLink :to="links.products" class="text-sm font-medium text-brand underline underline-offset-4" @click="emit('navigate')">
+          {{ t.megaMenu.fullCatalogue }}
         </NuxtLink>
       </div>
     </div>

@@ -1,0 +1,81 @@
+label: Metalworking
+intro:
+  - CNC (Computer Numerical Control) machines made a breakthrough in industrial production possible, thanks to the automation and precision of machining.
+  - "Termospec provides the following services in this field:"
+sections:
+  - points:
+      - milling – removing material with a rotating tool, the milling cutter
+      - cutting – separating part of the material from the whole using saws, lasers or plasma
+      - turning – machining material that rotates about its own axis while a cutting tool removes the excess
+      - grinding – abrading material with a grinding tool
+      - drilling – making holes in material using special drill bits
+machines:
+  - title: Mazak VTC 820/20 vertical machining centre
+    description: This vertical machining centre was designed for a wide range of machining applications. The machine offers long travel in all three axes, flexibility and high precision.
+    specifications:
+      - label: X-axis travel
+        value: 2000 mm
+      - label: Y-axis travel
+        value: 820 mm
+      - label: Z-axis travel
+        value: 720 mm
+      - label: table length
+        value: 2500 mm
+      - label: table width
+        value: 820 mm
+      - label: max. spindle speed
+        value: 12,000 rpm
+      - label: spindle motor power
+        value: 22 kW
+  - title: SMEC SL 2000M CNC lathe
+    description: This is an advanced machine tool with turning functions and, thanks to driven tools, milling functions. The model belongs to the SL 2000 series manufactured by SMEC (Samsung Machine Tools Engineering Company).
+    specifications:
+      - label: max. swing over bed
+        value: 570 mm
+      - label: max. turning diameter
+        value: 360 mm
+      - label: max. turning length
+        value: 520 mm
+      - label: max. bar capacity
+        value: 68 mm
+      - label: spindle speed
+        value: 4,500 rpm
+      - label: spindle nose
+        value: A 2-6"
+      - label: spindle bore
+        value: 76 mm
+      - label: 3-jaw chuck diameter
+        value: 8"
+      - label: torque (max./100%)
+        value: 410/249 Nm
+  - title: SLV800M RH vertical turning lathe
+    description: This is an advanced machining centre intended for complex turning and milling operations on large components.
+    specifications:
+      - label: max. swing over bed
+        value: 890 mm
+      - label: max. turning diameter
+        value: 830 mm
+      - label: max. turning length
+        value: 775 mm
+      - label: max. milling diameter
+        value: 624 mm
+      - label: spindle speed
+        value: 1,500 rpm
+      - label: spindle nose
+        value: A 2-11"
+      - label: 3-jaw chuck diameter
+        value: 24"
+      - label: torque (max./100%)
+        value: 1158/850 Nm
+  - title: Alubran CNC 3050 PRO plasma cutter
+    description: A CNC plasma cutter is a computer-controlled (CNC) industrial machine used for the precision cutting of metals with plasma. It is used to cut sheet and plate, pipes and other steel components.
+    specifications:
+      - label: table size
+        value: 1550 × 3050 mm
+      - label: height of cut parts
+        value: up to 220 mm
+      - label: plasma power source
+        value: EX-TRAFIRE 100 SD
+      - label: torch
+        value: FHT-EX 105 TXH
+closing: Our machinery also includes a laser cutter with a working area of 3000 × 1500 mm and a fibre-laser marking machine.

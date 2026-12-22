@@ -1,0 +1,160 @@
+hero:
+  slides:
+    - title: |-
+        Air conditioning
+        for mining and industry.
+      lead: We create engineering solutions designed to work in demanding conditions, both in mines and in industrial installations on the surface.
+      presentation: nakladka
+      image:
+        alt: Termospec refrigeration and ventilation equipment in an underground mine working
+        desktop:
+          src: /images/hero/hero-gornictwo-przemysl.jpg
+          position: center center
+        mobile:
+          src: /images/hero/hero-gornictwo-przemysl.jpg
+          position: right center
+      facts:
+        - value: nearly 30 years
+          label: of experience
+        - value: 500 MW
+          label: total cooling capacity of units sold
+        - value: mines / tunnels / industrial plants
+          label: areas of application
+      primaryLink:
+        label: view products
+        href: /en/products
+    - title: |-
+        Central mine cooling
+        and water pressure reduction systems.
+      lead: Full control of water temperature, flow and pressure underground.
+      presentation: nakladka
+      image:
+        alt: Pipelines of a central air-conditioning system in an underground mine working
+        desktop:
+          src: /images/hero/hero-kontrola-warunkow.jpg
+          position: center center
+        mobile:
+          src: /images/hero/hero-kontrola-warunkow.jpg
+          position: center center
+      facts:
+        - value: nearly 30 years
+          label: of experience
+        - value: 500 MW
+          label: total cooling capacity of units sold
+        - value: mines / tunnels / industrial plants
+          label: areas of application
+      primaryLink:
+        label: view products
+        href: /en/products
+    - title: |-
+        High-performance
+        heat exchangers.
+      lead: We offer a wide range of heat exchangers for very demanding operating and ambient conditions.
+      presentation: nakladka
+      image:
+        alt: Termospec heat exchanger installed in an underground mine working
+        desktop:
+          src: /images/hero/hero-wymienniki-ciepla.jpg
+          position: center center
+        mobile:
+          src: /images/hero/hero-wymienniki-ciepla.jpg
+          position: left center
+      facts:
+        - value: nearly 30 years
+          label: of experience
+        - value: 500 MW
+          label: total cooling capacity of units sold
+        - value: mines / tunnels / industrial plants
+          label: areas of application
+      primaryLink:
+        label: view products
+        href: /en/products#heat-exchangers
+    - title: |-
+        Professional
+        steel processing.
+      lead: We offer machining, laser cutting and laser blanking, both for series production and for single parts.
+      presentation: nakladka
+      image:
+        alt: Machining of steel on a CNC milling machine at the Termospec plant
+        desktop:
+          src: /images/hero/hero-obrobka-stali.jpg
+          position: center center
+        mobile:
+          src: /images/hero/hero-obrobka-stali.jpg
+          position: center center
+      facts:
+        - value: Precision
+          label: accurate to 0.1 mm
+        - value: Modern machinery
+          label: Advanced machines, innovative solutions
+      primaryLink:
+        label: view services
+        href: /en/services
+    - title: From design to system maintenance.
+      lead: We combine design capabilities, equipment manufacture, commissioning, servicing and post-service support.
+      presentation: nakladka
+      image:
+        alt: Technical model of a Termospec refrigeration unit turning into the finished unit
+        desktop:
+          src: /images/hero/hero-od-projektu.jpg
+          position: center center
+        mobile:
+          src: /images/hero/hero-od-projektu.jpg
+          position: right center
+      facts:
+        - value: nearly 30 years
+          label: of experience
+        - value: 500 MW
+          label: total cooling capacity of units sold
+        - value: mines / tunnels / industrial plants
+          label: areas of application
+      primaryLink:
+        label: view products
+        href: /en/products
+scope:
+  image:
+    src: /images/home/zakres-siedziba-termospec.webp
+    alt: Termospec headquarters and production plant in Żory
+  items:
+    - title: Air conditioning
+      lead: |-
+        Manufacture of refrigeration equipment for underground mines and tunnels.
+        Design, support and servicing of mine air-conditioning systems.
+      points:
+        - mine air-conditioning systems
+        - refrigeration equipment
+        - selection of operating parameters
+        - system servicing and upgrades
+      icon: /images/home/ikona-klimatyzacja.png
+      action:
+        label: view products
+        href: /en/products
+    - title: Ventilation
+      lead: Manufacture and servicing of fans and ventilation stoppings for mines.
+      points:
+        - industrial fans
+        - ventilation stoppings
+        - operational support
+        - maintaining air flow
+      icon: /images/home/ikona-wentylacja.png
+      action:
+        label: view products
+        href: /en/products
+    - title: Renewable energy
+      lead: Design, installation, servicing and support of systems based on renewable energy sources.
+      points:
+        - selection of renewable energy solutions
+        - system installation
+        - technical support
+        - servicing and maintenance
+      icon: /images/home/ikona-odnawialna.png
+      action:
+        label: view services
+        href: /en/services
+contact:
+  topics:
+    - Air conditioning / cooling
+    - Ventilation
+    - Servicing or upgrades
+    - Renewable energy
+    - Other technical matter

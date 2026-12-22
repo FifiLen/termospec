@@ -95,7 +95,7 @@ The product overview should include:
 
 ## In Scope
 
-- Public marketing/company website
+- Public marketing/company website in Polish and English
 - SEO-friendly routes
 - Structured content model
 - Product/service mega menu
@@ -113,7 +113,7 @@ The product overview should include:
 - Real online payments
 - Complex CRM integration
 - Large custom backend unless later requested
-- Public multilingual routing and translated shell content; the Studio product-translation workflow is prepared separately
+- Editing the English texts in Nuxt Studio (the public English site under `/en` exists since 2026-12-22; its files are edited in the repository for now)
 - Advanced product configurators unless confirmed
 
 ## Success Criteria

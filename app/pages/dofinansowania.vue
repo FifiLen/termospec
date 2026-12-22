@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const funding = await useFunding();
+const { t } = useSiteLocale();
 const studioEditable = useStudioEditable();
 
 await usePageSeo("dofinansowania");
@@ -46,7 +47,7 @@ await usePageSeo("dofinansowania");
             :key="paragraphIndex"
             :class="paragraph.emphasis ? 'design-lead font-semibold italic text-heading' : 'design-body'"
           >
-            <template v-if="paragraph.emphasis">„{{ paragraph.text }}”</template>
+            <template v-if="paragraph.emphasis">{{ t.funding.quotationMarks.join(paragraph.text) }}</template>
             <template v-else>{{ paragraph.text }}</template>
           </p>
 

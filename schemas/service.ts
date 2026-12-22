@@ -90,8 +90,10 @@ export const serviceSchema = z.object({
 
 export type ServiceData = z.output<typeof serviceSchema>;
 
-// Published records and Studio drafts carry the file-based slug and the Nuxt Content id.
+// Published records and Studio drafts carry the file name (`key`, the same in every
+// language), the address anchor (`slug`) and the Nuxt Content id.
 export type ServiceContent = ServiceData & {
+  key: string;
   slug: string;
   id?: string;
 };

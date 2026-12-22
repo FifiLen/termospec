@@ -1,7 +1,7 @@
 import { queryCollection } from "@nuxt/content/server";
 
 export default defineEventHandler(async (event) => {
-  const record = await queryCollection(event, "koncesja").first();
+  const record = await queryCollection(event, contentLocale(event) === "en" ? "koncesjaEn" : "koncesja").first();
 
   if (!record) {
     throw createError({ statusCode: 404, statusMessage: "Brak treści strony Koncesja" });

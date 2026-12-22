@@ -15,6 +15,8 @@ const emit = defineEmits<{
   selectEntry: [payload: { groupSlug: string; entryId: string }];
 }>();
 
+const { t, links } = useSiteLocale();
+
 const activeGroup = computed(() => {
   if (!props.category.groups.length) {
     return undefined;
@@ -88,9 +90,9 @@ const openSheet = async (entryId: string) => {
       :class="focusRender ? 'lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.95fr)]' : ''"
     >
       <div class="flex flex-col justify-center px-6 py-8 md:px-8 lg:px-10 lg:py-10">
-        <nav v-if="activeGroup" class="mb-4" aria-label="Ścieżka w katalogu">
+        <nav v-if="activeGroup" class="mb-4" :aria-label="t.catalogue.breadcrumb">
           <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
-            <li>Produkty</li>
+            <li>{{ t.catalogue.products }}</li>
             <li aria-hidden="true" class="text-brand">›</li>
             <li>{{ props.category.label }}</li>
           </ol>
@@ -101,11 +103,11 @@ const openSheet = async (entryId: string) => {
         </h2>
 
         <p v-if="!focusDescription.length && !focusEntries.length" class="design-body mt-4 max-w-[48ch]">
-          Szczegółową ofertę w&nbsp;tej grupie przygotowujemy. Opisz obiekt i&nbsp;warunki pracy w&nbsp;wiadomości e-mail lub zadzwoń do nas.
+          {{ t.catalogue.inPreparation }}
         </p>
 
-        <NuxtLink to="/#kontakt" class="design-button mt-7 self-start bg-brand text-white hover:bg-ink">
-          wyślij zapytanie <span aria-hidden="true">→</span>
+        <NuxtLink :to="links.contact" class="design-button mt-7 self-start bg-brand text-white hover:bg-ink">
+          {{ t.common.sendEnquiry }} <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>
 
@@ -127,7 +129,7 @@ const openSheet = async (entryId: string) => {
       </figure>
     </header>
 
-    <ProductCatalogueSection v-if="focusSpecs.length" title="Najważniejsze parametry">
+    <ProductCatalogueSection v-if="focusSpecs.length" :title="t.catalogue.keyParameters">
       <dl class="grid gap-y-4 @3xl:gap-y-3">
         <div
           v-for="spec in focusSpecs"
@@ -148,7 +150,7 @@ const openSheet = async (entryId: string) => {
       @select="openSheet"
     />
 
-    <ProductCatalogueSection v-if="focusDescription.length || parentDescription.length" title="Opis">
+    <ProductCatalogueSection v-if="focusDescription.length || parentDescription.length" :title="t.catalogue.description">
       <div class="max-w-[72ch] space-y-4">
         <p v-for="(paragraph, index) in focusDescription" :key="index" class="design-body">
           {{ paragraph }}
@@ -157,7 +159,7 @@ const openSheet = async (entryId: string) => {
 
       <details v-if="parentDescription.length" class="group mt-6 max-w-[72ch]">
         <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-semibold text-heading transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
-          <span>O&nbsp;kategorii: {{ props.category.label }}</span>
+          <span>{{ t.catalogue.aboutCategory }} {{ props.category.label }}</span>
           <UIcon
             name="i-lucide-chevron-down"
             class="size-5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"

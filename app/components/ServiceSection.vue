@@ -11,6 +11,7 @@ const props = defineProps<{
 }>();
 
 const studioEditable = useStudioEditable();
+const { t, links } = useSiteLocale();
 const intro = computed(() => props.intro ?? props.service.intro);
 </script>
 
@@ -39,8 +40,8 @@ const intro = computed(() => props.intro ?? props.service.intro);
               <p v-if="props.service.cta" class="design-body mt-[clamp(1.25rem,1.8vw,2.2rem)] font-semibold text-heading">
                 {{ props.service.cta }}
               </p>
-              <NuxtLink to="/#kontakt" class="design-button mt-[clamp(1.25rem,1.8vw,2.2rem)] bg-brand text-white hover:bg-ink">
-                wyślij zapytanie <span aria-hidden="true">→</span>
+              <NuxtLink :to="links.contact" class="design-button mt-[clamp(1.25rem,1.8vw,2.2rem)] bg-brand text-white hover:bg-ink">
+                {{ t.common.sendEnquiry }} <span aria-hidden="true">→</span>
               </NuxtLink>
             </template>
           </div>

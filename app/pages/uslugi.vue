@@ -3,11 +3,12 @@ import type { ServiceLayoutSlug } from "~~/data/services";
 
 const company = await useCompany();
 const services = await useServices();
+const { t, links } = useSiteLocale();
 const studioEditable = useStudioEditable();
 
 // Each section below is a dedicated layout for one service (see `serviceLayoutSlugs`).
 const serviceBySlug = (slug: ServiceLayoutSlug) => computed(() => {
-  return services.value.find((service) => service.slug === slug);
+  return services.value.find((service) => service.key === slug);
 });
 
 const designService = serviceBySlug("projektowanie-systemow-klimatyzacji-i-wentylacji");
@@ -35,7 +36,7 @@ await usePageSeo("uslugi");
 </script>
 
 <template>
-  <main aria-label="Usługi" class="bg-surface text-ink">
+  <main :aria-label="t.services.title" class="bg-surface text-ink">
     <section
       aria-labelledby="services-title"
       class="pb-[clamp(3rem,3.4vw,4.1rem)] pt-[calc(var(--site-header-height)+clamp(3rem,5vw,6rem))]"
@@ -43,29 +44,29 @@ await usePageSeo("uslugi");
       <div class="design-shell">
         <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-start lg:gap-0">
           <h1 id="services-title" class="design-heading">
-            Usługi
+            {{ t.services.title }}
           </h1>
 
           <p class="design-lead max-w-[44rem] lg:pt-[clamp(0.5rem,0.9vw,1.1rem)]">
-            Poza działalnością stricte produkcyjną oferujemy szeroki zakres usług – od projektowania i&nbsp;modernizacji instalacji, poprzez montaż i&nbsp;uruchomienie urządzeń, aż po ich regularny serwis, konserwację oraz remonty.
+            {{ t.services.lead }}
           </p>
         </div>
 
-        <nav aria-label="Zakres usług" class="mt-[clamp(2.5rem,4.15vw,5rem)]">
+        <nav :aria-label="t.services.navigation" class="mt-[clamp(2.5rem,4.15vw,5rem)]">
           <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-[clamp(1rem,1.6vw,1.9rem)]">
             <li v-for="(service, index) in services" :key="service.slug">
               <a
                 :href="`#${service.slug}`"
                 class="group flex h-full min-h-[clamp(11rem,13vw,15.5rem)] flex-col rounded-box p-[clamp(1.5rem,2vw,2.4rem)] transition-colors"
-                :class="service.slug === 'serwis-24-7' ? 'bg-ink text-white hover:bg-brand' : 'bg-white text-heading hover:bg-ink hover:text-white'"
+                :class="service.key === 'serwis-24-7' ? 'bg-ink text-white hover:bg-brand' : 'bg-white text-heading hover:bg-ink hover:text-white'"
               >
-                <span class="text-[clamp(1rem,1.15vw,1.38rem)] font-semibold leading-none" :class="service.slug === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">
+                <span class="text-[clamp(1rem,1.15vw,1.38rem)] font-semibold leading-none" :class="service.key === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">
                   {{ serviceNumber(index) }}
                 </span>
                 <span class="mt-auto pt-8 text-[clamp(1.1rem,1.2vw,1.45rem)] font-bold leading-[1.25]">
                   {{ service.label }}
                 </span>
-                <span aria-hidden="true" class="mt-4 transition-transform group-hover:translate-x-1" :class="service.slug === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">→</span>
+                <span aria-hidden="true" class="mt-4 transition-transform group-hover:translate-x-1" :class="service.key === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">→</span>
               </a>
             </li>
           </ul>
@@ -78,7 +79,7 @@ await usePageSeo("uslugi");
       :service="designService"
       :image="{
         src: '/images/realizations/uklad-chlodzenia-instalacja-przemyslowa.webp',
-        alt: 'Przemysłowa instalacja chłodnicza Termospec',
+        alt: t.services.designImageAlt,
         width: 1672,
         height: 941,
       }"
@@ -148,14 +149,14 @@ await usePageSeo("uslugi");
       :service="repairService"
       :image="{
         src: '/images/products/chlodziarka-bezposredniego-dzialania-wyrobisko-ujecie-01.webp',
-        alt: 'Urządzenie chłodnicze Termospec podczas pracy',
+        alt: t.services.repairImageAlt,
         width: 1672,
         height: 941,
       }"
     >
       <ServiceScope
         :title="repairService.sections[0]?.title"
-        lead="W&nbsp;ramach usług wykonujemy m.in.:"
+        :lead="t.services.repairScopeLead"
         :points="repairService.sections[0]?.points ?? []"
       />
       <ServiceDetails :sections="repairService.sections.slice(1)" />
@@ -167,7 +168,7 @@ await usePageSeo("uslugi");
       :intro="metalService.intro.slice(0, 1)"
       :image="{
         src: '/images/hero/hero-obrobka-stali.jpg',
-        alt: 'Obróbka stali w zakładzie Termospec',
+        alt: t.services.metalImageAlt,
         width: 1920,
         height: 1241,
       }"
@@ -183,7 +184,7 @@ await usePageSeo("uslugi");
       </div>
 
       <h3 class="mt-[clamp(2.5rem,4vw,4.8rem)] text-[clamp(1.5rem,2.1vw,2.5rem)] font-bold leading-[1.2] tracking-[-0.01em] text-heading">
-        Park maszynowy naszej firmy
+        {{ t.services.machinesTitle }}
       </h3>
       <ServiceMachines class="mt-[clamp(1.25rem,1.8vw,2.2rem)]" :machines="metalService.machines" />
       <p v-if="metalService.closing" class="design-body mt-[clamp(1.5rem,2.1vw,2.5rem)] max-w-[60rem]">
@@ -199,18 +200,18 @@ await usePageSeo("uslugi");
         <div class="grid gap-10 rounded-card bg-ink p-[clamp(1.75rem,3.85vw,4.6rem)] text-white lg:grid-cols-[58fr_42fr] lg:items-center lg:gap-[clamp(2rem,4vw,4.8rem)]">
           <div>
             <h2 id="services-contact-title" class="max-w-[24ch] text-[clamp(2rem,2.3vw,2.75rem)] font-bold leading-tight tracking-[-0.015em] text-white">
-              Skontaktuj się z&nbsp;nami, aby omówić zakres prac i&nbsp;przygotować ofertę dopasowaną do Twoich potrzeb!
+              {{ t.services.contactTitle }}
             </h2>
             <p
               v-if="company"
               v-bind="studioEditable(company.id)"
               class="mt-[clamp(1.5rem,2.1vw,2.5rem)] text-[clamp(1.05rem,1.31vw,1.57rem)] leading-[1.6] text-white/90"
             >
-              <a :href="telephoneHref(company.phone)" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">tel. {{ company.phone }}</a><br>
+              <a :href="telephoneHref(company.phone)" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ t.common.phonePrefix }} {{ company.phone }}</a><br>
               <a :href="`mailto:${company.email}`" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ company.email }}</a>
             </p>
-            <NuxtLink to="/#kontakt" class="design-button mt-[clamp(1.5rem,2.1vw,2.5rem)] bg-brand text-white hover:bg-white hover:text-brand">
-              wyślij zapytanie <span aria-hidden="true">→</span>
+            <NuxtLink :to="links.contact" class="design-button mt-[clamp(1.5rem,2.1vw,2.5rem)] bg-brand text-white hover:bg-white hover:text-brand">
+              {{ t.common.sendEnquiry }} <span aria-hidden="true">→</span>
             </NuxtLink>
           </div>
 

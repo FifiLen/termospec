@@ -1,0 +1,46 @@
+profile:
+  title: End-to-end delivery and servicing of high-capacity air-conditioning and ventilation systems.
+  lead: Termospec Sp. z o.o. is one of the largest manufacturers of refrigeration equipment in Poland, with an established reputation and nearly thirty years of experience in the industry.
+  intro: Our company is well known for the end-to-end delivery and servicing of high-capacity air-conditioning and ventilation systems, and for a portfolio matched to the needs of customers in the industrial, production, warehousing and commercial sectors.
+  servicesIntro: "Beyond manufacturing itself, we offer a wide range of services – from system design and upgrades, through equipment installation and commissioning, to regular servicing, maintenance and overhauls. We specialise in particular in:"
+  specialties:
+    - design of high-capacity industrial air-conditioning and ventilation systems for industry and mining
+    - installation of refrigeration systems and upgrades of existing ones
+    - overhauls and repairs of refrigeration equipment
+    - technical inspections and system maintenance
+    - diagnostics and fault repair
+    - turnkey projects
+    - 24/7 emergency service
+  sections:
+    - title: Experience and professionalism
+      body: We treat every project individually, analysing the specifics of the facility, the process requirements and the customer’s expectations. We focus on sound workmanship, high-quality services and solutions that ensure reliable system operation. Our priority is the performance, safety and efficiency of the equipment, as well as reducing the risk of breakdowns and costly downtime.
+    - title: A partner at every stage of the project
+      body: From design and installation through to after-sales service – we provide expert advice and comprehensive support, both for new projects and for upgrades or overhauls of existing systems.
+metrics:
+  - value: nearly 30 years
+    label: of experience
+  - value: 500 MW
+    label: of total cooling capacity
+  - value: mines / tunnels
+    label: areas of application
+  - value: Poland and abroad
+    label: markets served
+timeline:
+  - year: "1995"
+    title: Company founded
+    body: The beginning of Termospec’s operations and of its expertise in refrigeration equipment and systems.
+  - year: "2000"
+    title: Growth in the Polish market
+    body: Growth in the scale of projects and services for industrial customers in the domestic market.
+  - year: Later years
+    title: Specialisation and technology development
+    body: Development of solutions for underground mines and tunnels, supported by cooperation with research institutions and the experience of the technical team.
+  - year: 2020–2021
+    title: Innovative series of refrigeration units
+    body: Expansion of our machine shop and introduction of refrigeration units operating with a secondary refrigerant based on a water-glycol solution.
+  - year: 2023–2025
+    title: New metalworking services
+    body: Development of advanced machining of metals and plastics, purchase of modern CNC machines and introduction of solutions that reduce energy consumption and waste generation.
+  - year: Today
+    title: Comprehensive support for industry
+    body: Manufacture, design, implementation and servicing of systems with a total cooling capacity exceeding 500 MW.

@@ -1,5 +1,4 @@
-import { company } from "~~/data/company";
-import { standaloneSeoTitlePages } from "~~/data/seo";
+import { pageTitleTemplate, standaloneSeoTitlePages } from "~~/data/seo";
 import type { SeoData, SeoPageKey } from "~~/schemas/seo";
 
 export type SeoContent = SeoData & { id: string };
@@ -11,10 +10,13 @@ export async function usePageSeo(page: SeoPageKey) {
   // fetched record once it resolves.
   const config = useRuntimeConfig();
   const studioSeo = useState<SeoContent | null>("studio-seo", () => null);
-  const request = useFetch<SeoContent>("/api/content/seo", { key: "seo-content" });
+  const { locale } = useSiteLocale();
+  const request = useFetch<SeoContent>("/api/content/seo", contentRequest("seo-content", locale.value));
 
   const entry = computed(() => {
-    const seo = config.public.studioEnabled && studioSeo.value ? studioSeo.value : request.data.value;
+    const seo = config.public.studioEnabled && locale.value === "pl" && studioSeo.value
+      ? studioSeo.value
+      : request.data.value;
     return seo?.[page];
   });
   const standaloneTitle = (standaloneSeoTitlePages as readonly SeoPageKey[]).includes(page);
@@ -29,7 +31,7 @@ export async function usePageSeo(page: SeoPageKey) {
     description,
     ogTitle: () => {
       const title = entry.value?.tytul;
-      return title && !standaloneTitle ? `${title} | ${company.name}` : title;
+      return title && !standaloneTitle ? pageTitleTemplate.replace("%s", title) : title;
     },
     ogDescription: description,
   });

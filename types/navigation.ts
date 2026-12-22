@@ -44,6 +44,8 @@ export interface ProductNavigationCategory {
 }
 
 export interface ServiceNavigationItem {
+  // File name of the service, the same in every language.
+  key: string;
   label: string;
   slug: string;
   href: string;

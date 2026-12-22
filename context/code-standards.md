@@ -59,6 +59,7 @@ Avoid:
 
 ## Content
 
+- Every visible text exists in Polish and English. Interface texts go to `data/messages/pl.ts` and `en.ts`, page copy to `content/` and `content/en/`; internal links come from `useSiteLocale().links`. Follow `context/en-glossary.md`.
 - Keep old-site extracted copy in structured files before rewriting.
 - Do not overwrite source copy without preserving the original.
 - Use `TODO: verify` for unconfirmed facts.

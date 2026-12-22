@@ -6,7 +6,6 @@ import { parse } from "yaml";
 
 import {
   hasProductContent,
-  polishModelCount,
   mergeProductsIntoCatalogue,
   normalizeCatalogueText,
   resolveCatalogueSelection,
@@ -21,6 +20,7 @@ import type {
   ProductNavigationCategory,
   ProductNavigationEntry,
 } from "../types/navigation.ts";
+import { pl } from "../data/messages/pl.ts";
 import { buildSearchSections } from "../server/utils/search-sections.ts";
 import { loadSearchSources } from "./helpers/search-sources.ts";
 
@@ -227,7 +227,7 @@ test("key parameters only repeat figures from the client descriptions", async ()
 
 test("model counts use Polish plural forms", () => {
   assert.deepEqual(
-    [1, 3, 5, 11, 12, 22].map(polishModelCount),
-    ["1 model", "3 modele", "5 modeli", "11 modeli", "12 modeli", "22 modele"],
+    [1, 3, 5, 11, 12, 22].map((count) => pl.catalogue.modelsInFamily(count).split("\u00a0")[0]),
+    ["1 model w", "3 modele w", "5 modeli w", "11 modeli w", "12 modeli w", "22 modele w"],
   );
 });

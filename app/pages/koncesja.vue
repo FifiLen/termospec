@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const koncesja = await useKoncesja();
+const { t } = useSiteLocale();
 const studioEditable = useStudioEditable();
 
 await usePageSeo("koncesja");
@@ -52,7 +53,7 @@ await usePageSeo("koncesja");
                 <span class="design-body flex-1 text-heading group-hover:text-brand">
                   {{ document.label }}
                 </span>
-                <span class="sr-only">(otwiera się w nowej karcie)</span>
+                <span class="sr-only">{{ t.concession.opensInNewTab }}</span>
                 <span class="text-lg text-brand transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
               </a>
             </li>

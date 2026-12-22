@@ -1,9 +1,18 @@
 import { company } from "~~/data/company";
+import {
+  defaultHreflangLocale,
+  locales,
+  localizedRoutes,
+  openGraphLocales,
+  pageOfPath,
+} from "~~/data/locales";
 import type { CompanyContent } from "~/composables/useCompany";
 
-// Site-wide canonical URL, Open Graph defaults and Organization JSON-LD.
+// Site-wide page language, canonical and hreflang URLs, Open Graph defaults and
+// Organization JSON-LD.
 export function useSiteSeo(contact: Ref<CompanyContent | null>) {
   const route = useRoute();
+  const { locale, t } = useSiteLocale();
   const siteUrl = useRuntimeConfig().public.siteUrl.replace(/\/+$/, "");
 
   const canonicalUrl = computed(() => {
@@ -11,8 +20,25 @@ export function useSiteSeo(contact: Ref<CompanyContent | null>) {
     return `${siteUrl}${path}`;
   });
 
+  // Both versions list the same alternates, so the pair is always reciprocal.
+  const alternateLinks = computed(() => {
+    const page = pageOfPath(route.path);
+
+    if (!page) {
+      return [];
+    }
+
+    const href = (language: (typeof locales)[number]) => `${siteUrl}${localizedRoutes[page][language]}`;
+
+    return [
+      ...locales.map((language) => ({ rel: "alternate" as const, hreflang: language as string, href: href(language) })),
+      { rel: "alternate" as const, hreflang: "x-default", href: href(defaultHreflangLocale) },
+    ];
+  });
+
   useHead({
-    link: [{ rel: "canonical", href: canonicalUrl }],
+    htmlAttrs: { lang: locale },
+    link: () => [{ rel: "canonical", href: canonicalUrl.value }, ...alternateLinks.value],
     script: [
       {
         type: "application/ld+json",
@@ -25,12 +51,15 @@ export function useSiteSeo(contact: Ref<CompanyContent | null>) {
   useSeoMeta({
     ogType: "website",
     ogSiteName: company.name,
-    ogLocale: "pl_PL",
+    ogLocale: () => openGraphLocales[locale.value],
+    ogLocaleAlternate: () => locales
+      .filter((language) => language !== locale.value)
+      .map((language) => openGraphLocales[language]),
     ogUrl: canonicalUrl,
     ogImage: `${siteUrl}${company.ogImage.src}`,
     ogImageWidth: company.ogImage.width,
     ogImageHeight: company.ogImage.height,
-    ogImageAlt: company.ogImage.alt,
+    ogImageAlt: () => t.value.seo.ogImageAlt,
     twitterCard: "summary_large_image",
   });
 }

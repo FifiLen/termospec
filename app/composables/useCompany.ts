@@ -8,13 +8,15 @@ export const useCompany = async () => {
   // Resolve every Nuxt composable before the await: the Nuxt instance is not
   // restored after an await inside a composable (only in <script setup>).
   const config = useRuntimeConfig();
+  const { locale } = useSiteLocale();
   const studioCompany = useState<CompanyContent | null>("studio-company", () => null);
-  const { data } = await useFetch<CompanyContent>("/api/content/company", {
-    key: "company-content",
-  });
+  const { data } = await useFetch<CompanyContent>(
+    "/api/content/company",
+    contentRequest("company-content", locale.value),
+  );
 
   return computed(() => {
-    return config.public.studioEnabled && studioCompany.value
+    return config.public.studioEnabled && locale.value === "pl" && studioCompany.value
       ? studioCompany.value
       : (data.value ?? null);
   });

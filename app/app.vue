@@ -1,26 +1,24 @@
 <script setup lang="ts">
-import { searchQuickLinkGroups } from "~~/data/search";
+import { searchQuickLinks } from "~~/data/search";
 import { toServiceNavigation } from "~~/data/navigation";
 import { normalizeCatalogueCategories } from "~/utils/product-catalogue";
 
 const route = useRoute()
 const config = useRuntimeConfig()
 
+const { locale, t, links } = useSiteLocale()
+
 const company = await useCompany()
 const services = await useServices()
-const serviceNavigation = computed(() => toServiceNavigation(services.value))
+const serviceNavigation = computed(() => toServiceNavigation(services.value, links.value.services))
 useSiteSeo(company)
 useHead({ script: [{ innerHTML: accessibilityBootScript, tagPosition: "head", tagPriority: "critical" }] })
 
 const searchTerm = ref('')
 
-const { data: siteContent } = await useFetch('/api/content/site', {
-  key: 'site-content',
-})
+const { data: siteContent } = await useFetch('/api/content/site', contentRequest('site-content', locale.value))
 
-const { data: catalogueContent } = await useFetch('/api/content/catalogue', {
-  key: 'catalogue-navigation',
-})
+const { data: catalogueContent } = await useFetch('/api/content/catalogue', contentRequest('catalogue-navigation', locale.value))
 
 const baseProductNavigation = computed(() => {
   return normalizeCatalogueCategories(
@@ -58,10 +56,10 @@ const contentSearchItems = computed(() => {
 })
 
 const searchGroups = computed(() => [
-  ...searchQuickLinkGroups,
+  ...searchQuickLinks[locale.value],
   {
     id: 'content',
-    label: 'Strony i treści',
+    label: t.value.search.contentGroup,
     items: contentSearchItems.value,
     postFilter: (term: string, items: typeof contentSearchItems.value) => term ? items : [],
   },
@@ -120,9 +118,9 @@ const contentSearchUi = {
         preserve-group-order
         size="lg"
         shortcut="meta_k"
-        title="Wyszukiwarka"
-        description="Przeszukaj produkty, usługi i pozostałe treści serwisu."
-        placeholder="Szukaj w serwisie"
+        :title="t.search.title"
+        :description="t.search.description"
+        :placeholder="t.search.placeholder"
         :fuse="{ fuseOptions: { ignoreDiacritics: true, threshold: 0.22 }, resultLimit: 10 }"
       />
     </UiLocaleProvider>

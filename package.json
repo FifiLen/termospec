@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "imports": {
+    "#termospec/anchors": "./data/anchors.ts",
     "#termospec/product-schema": "./schemas/product.ts",
     "#termospec/product-translation-schema": "./schemas/product-translation.ts"
   },

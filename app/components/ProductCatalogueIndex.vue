@@ -15,6 +15,7 @@ const props = defineProps<{
 
 const searchQuery = defineModel<string>("searchQuery", { default: "" });
 const searchId = useId();
+const { t } = useSiteLocale();
 const emit = defineEmits<{
   categoryExpanded: [categorySlug: string, open: boolean];
   groupExpanded: [categorySlug: string, groupSlug: string, open: boolean];
@@ -26,11 +27,11 @@ const emit = defineEmits<{
   <aside
     class="overflow-y-auto overscroll-contain bg-brand text-white"
     data-lenis-prevent
-    aria-label="Indeks katalogu produktów"
+    :aria-label="t.catalogue.index"
   >
     <div class="sticky top-0 z-20 border-b border-white/15 bg-brand px-5 py-5">
       <label :for="searchId" class="sr-only">
-        Szukaj w katalogu produktów
+        {{ t.catalogue.searchLabel }}
       </label>
       <div class="relative">
         <UIcon
@@ -43,13 +44,13 @@ const emit = defineEmits<{
           v-model="searchQuery"
           type="search"
           class="h-12 w-full rounded-nested-5 border border-white/20 bg-black/10 pl-10 pr-3 text-sm font-medium text-white outline-none transition placeholder:text-white/85 focus:border-white focus:ring-2 focus:ring-white/60"
-          placeholder="Szukaj typu lub kategorii"
+          :placeholder="t.catalogue.searchPlaceholder"
           autocomplete="off"
         />
       </div>
     </div>
 
-    <nav aria-label="Główne kategorie produktów">
+    <nav :aria-label="t.catalogue.categories">
       <div
         v-for="category in props.categories"
         :key="category.slug"
@@ -103,7 +104,7 @@ const emit = defineEmits<{
 
           <template #content>
             <div class="border-t border-white/15 bg-black/10 py-1.5">
-              <ul v-if="props.depth === 'families'" :aria-label="`Rodziny w kategorii ${category.label}`">
+              <ul v-if="props.depth === 'families'" :aria-label="t.catalogue.familiesIn(category.label)">
                 <li v-for="group in category.groups" :key="group.slug">
                   <button
                     type="button"
@@ -148,7 +149,7 @@ const emit = defineEmits<{
                   <template #content>
                     <ul
                       class="border-y border-white/10 bg-black/10 py-1.5"
-                      :aria-label="`Typy w podkategorii ${group.label}`"
+                      :aria-label="t.catalogue.typesInFamily(group.label)"
                     >
                       <li
                         v-for="entry in selectableCatalogueEntries(group.entries)"
@@ -170,7 +171,7 @@ const emit = defineEmits<{
 
               <ul
                 v-else
-                :aria-label="`Typy w kategorii ${category.label}`"
+                :aria-label="t.catalogue.typesInCategory(category.label)"
               >
                 <li
                   v-for="entry in selectableCatalogueEntries(category.entries)"
@@ -192,7 +193,7 @@ const emit = defineEmits<{
       </div>
     </nav>
     <p v-if="!props.categories.length" class="px-5 py-6 text-sm text-white" role="status">
-      Brak pasujących produktów.
+      {{ t.catalogue.noProducts }}
     </p>
   </aside>
 </template>

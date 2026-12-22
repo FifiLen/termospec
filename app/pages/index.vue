@@ -3,6 +3,7 @@ const home = await useHome();
 
 const company = await useCompany();
 const about = await useAbout();
+const { t } = useSiteLocale();
 const studioEditable = useStudioEditable();
 
 const heroSlides = computed(() => home.value?.hero.slides ?? []);
@@ -14,8 +15,8 @@ await usePageSeo("stronaGlowna");
 </script>
 
 <template>
-  <main aria-label="Strona główna" class="bg-surface text-ink">
-    <h1 class="sr-only">Termospec – systemy chłodzenia i wentylacji dla przemysłu</h1>
+  <main :aria-label="t.home.pageLabel" class="bg-surface text-ink">
+    <h1 class="sr-only">{{ t.home.heading }}</h1>
     <HomeHero
       v-if="heroSlides.length"
       v-bind="studioEditable(home?.id)"

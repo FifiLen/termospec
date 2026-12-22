@@ -20,14 +20,12 @@ const {
   resetPreferences,
 } = useAccessibilityPreferences();
 
-const textSizes: Array<{
-  value: AccessibilityTextSize;
-  label: string;
-  sampleClass: string;
-}> = [
-  { value: "default", label: "Zwykły", sampleClass: "text-base" },
-  { value: "large", label: "Większy", sampleClass: "text-xl" },
-  { value: "largest", label: "Największy", sampleClass: "text-2xl" },
+const { t } = useSiteLocale();
+
+const textSizes: Array<{ value: AccessibilityTextSize; sampleClass: string }> = [
+  { value: "default", sampleClass: "text-base" },
+  { value: "large", sampleClass: "text-xl" },
+  { value: "largest", sampleClass: "text-2xl" },
 ];
 
 // Motion reduced in the operating system always wins, so the switch shows it as on and locked.
@@ -42,31 +40,28 @@ const toggles = computed<Array<{
 }>>(() => [
   {
     name: "highContrast",
-    label: "Wysoki kontrast",
-    description: "Czarny tekst na białym tle i wyraźne ramki.",
+    ...t.value.accessibility.highContrast,
     checked: preferences.value.highContrast,
     locked: false,
   },
   {
     name: "underlineLinks",
-    label: "Podkreślone linki",
-    description: "Linki w tekście widać bez rozróżniania kolorów.",
+    ...t.value.accessibility.underlineLinks,
     checked: preferences.value.underlineLinks,
     locked: false,
   },
   {
     name: "textSpacing",
-    label: "Większe odstępy w tekście",
-    description: "Więcej miejsca między wierszami, słowami i literami.",
+    ...t.value.accessibility.textSpacing,
     checked: preferences.value.textSpacing,
     locked: false,
   },
   {
     name: "reduceMotion",
-    label: "Mniej ruchu",
+    label: t.value.accessibility.reduceMotion.label,
     description: systemReducesMotion.value
-      ? "Włączone w ustawieniach Twojego urządzenia."
-      : "Bez animacji i samoczynnej zmiany slajdów.",
+      ? t.value.accessibility.reduceMotion.lockedDescription
+      : t.value.accessibility.reduceMotion.description,
     checked: preferences.value.reduceMotion || systemReducesMotion.value,
     locked: systemReducesMotion.value,
   },
@@ -149,12 +144,12 @@ onBeforeUnmount(() => {
       data-lenis-prevent
     >
       <div class="flex items-center justify-between gap-5 ps-3">
-        <h2 id="accessibility-panel-title" class="max-w-none text-xl font-bold leading-tight tracking-[-0.01em] text-heading">Dostosuj widok</h2>
+        <h2 id="accessibility-panel-title" class="max-w-none text-xl font-bold leading-tight tracking-[-0.01em] text-heading">{{ t.accessibility.title }}</h2>
         <button
           ref="closeButton"
           type="button"
           class="grid size-11 shrink-0 place-items-center rounded-full bg-chip text-ink transition-colors hover:bg-ink hover:text-white"
-          aria-label="Zamknij panel dostosowania widoku"
+          :aria-label="t.accessibility.close"
           @click="closeAndRestoreFocus"
         >
           <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -164,7 +159,7 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="mt-5" role="group" aria-labelledby="accessibility-text-size">
-        <p id="accessibility-text-size" class="ps-3 text-base font-semibold">Rozmiar tekstu</p>
+        <p id="accessibility-text-size" class="ps-3 text-base font-semibold">{{ t.accessibility.textSize }}</p>
         <div class="mt-2.5 grid grid-cols-[repeat(auto-fit,minmax(calc(4.2rem*var(--text-scale)),1fr))] gap-2">
           <button
             v-for="size in textSizes"
@@ -176,7 +171,7 @@ onBeforeUnmount(() => {
             @click="setTextSize(size.value)"
           >
             <span class="font-bold leading-none" :class="size.sampleClass" aria-hidden="true">A</span>
-            <span class="text-xs font-medium">{{ size.label }}</span>
+            <span class="text-xs font-medium">{{ t.accessibility.textSizes[size.value] }}</span>
           </button>
         </div>
       </div>
@@ -196,8 +191,8 @@ onBeforeUnmount(() => {
           @click="toggle.locked || togglePreference(toggle.name)"
         >
           <span>
-            <span :id="`accessibility-${toggle.name}-label`" class="block text-base font-semibold leading-snug">{{ bindOneLetterWords(toggle.label) }}</span>
-            <span :id="`accessibility-${toggle.name}-description`" class="mt-0.5 block text-sm leading-snug text-muted">{{ bindOneLetterWords(toggle.description) }}</span>
+            <span :id="`accessibility-${toggle.name}-label`" class="block text-base font-semibold leading-snug">{{ toggle.label }}</span>
+            <span :id="`accessibility-${toggle.name}-description`" class="mt-0.5 block text-sm leading-snug text-muted">{{ toggle.description }}</span>
           </span>
           <span
             aria-hidden="true"
@@ -216,7 +211,7 @@ onBeforeUnmount(() => {
         :aria-disabled="!hasCustomPreferences || undefined"
         @click="hasCustomPreferences && resetPreferences()"
       >
-        Przywróć ustawienia domyślne
+        {{ t.accessibility.reset }}
       </button>
     </section>
   </Transition>

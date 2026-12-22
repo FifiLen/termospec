@@ -3,6 +3,7 @@ import path from "node:path";
 import { parse } from "yaml";
 
 import { seoPageRoutes } from "../../data/seo.ts";
+import { pathInLocale, type Locale } from "../../data/locales.ts";
 import { orderServicesByLayout, serviceSlugFromPath } from "../../data/services.ts";
 import { aboutSchema } from "../../schemas/about.ts";
 import { companySchema } from "../../schemas/company.ts";
@@ -13,6 +14,7 @@ import { productSchema } from "../../schemas/product.ts";
 import { rodoSchema } from "../../schemas/rodo.ts";
 import { seoSchema } from "../../schemas/seo.ts";
 import { serviceSchema } from "../../schemas/service.ts";
+import { localizeAnchor, localizeCompany, localizeProducts } from "../../server/utils/localize.ts";
 import type { SearchSources } from "../../server/utils/search-sections.ts";
 
 const contentRoot = path.join(process.cwd(), "content");
@@ -34,33 +36,38 @@ const readCollection = async (directory: string) => {
 
 // Loads the published content the same way the collections validate it, so tests
 // exercise the generated search index against the real site sources.
-export const loadSearchSources = async (): Promise<SearchSources> => {
-  const catalogue = await readYaml(path.join(contentRoot, "catalogue.yml")) as {
+export const loadSearchSources = async (locale: Locale = "pl"): Promise<SearchSources> => {
+  const source = (file: string) => path.join(contentRoot, locale === "en" ? "en" : "", file);
+  const catalogue = await readYaml(source("catalogue.yml")) as {
     categories: SearchSources["catalogue"];
   };
-  const services = await readCollection("services");
+  const services = await readCollection(locale === "en" ? "en/services" : "services");
   const products = await readCollection("products");
-  const home = homeSchema.parse(await readYaml(path.join(contentRoot, "home.yml")));
-  const seo = seoSchema.parse(await readYaml(path.join(contentRoot, "seo.yml")));
+  const home = homeSchema.parse(await readYaml(source("home.yml")));
+  const seo = seoSchema.parse(await readYaml(source("seo.yml")));
+
+  const publishedProducts = products
+    .map(({ data }) => productSchema.parse(data))
+    .filter((product) => product.status === "published");
 
   return {
-    funding: fundingSchema.parse(await readYaml(path.join(contentRoot, "dofinansowania.yml"))),
-    rodo: rodoSchema.parse(await readYaml(path.join(contentRoot, "rodo.yml"))),
-    koncesja: koncesjaSchema.parse(await readYaml(path.join(contentRoot, "koncesja.yml"))),
+    funding: fundingSchema.parse(await readYaml(source("dofinansowania.yml"))),
+    rodo: rodoSchema.parse(await readYaml(source("rodo.yml"))),
+    koncesja: koncesjaSchema.parse(await readYaml(source("koncesja.yml"))),
     pageDescriptions: Object.fromEntries(Object.entries(seoPageRoutes).map(([key, route]) => {
-      return [route, seo[key as keyof typeof seoPageRoutes].opis];
+      return [pathInLocale(route, locale), seo[key as keyof typeof seoPageRoutes].opis];
     })),
-    about: aboutSchema.parse(await readYaml(path.join(contentRoot, "about.yml"))),
-    company: companySchema.parse(await readYaml(path.join(contentRoot, "company.yml"))),
+    about: aboutSchema.parse(await readYaml(source("about.yml"))),
+    company: localizeCompany(companySchema.parse(await readYaml(path.join(contentRoot, "company.yml"))), locale),
     services: orderServicesByLayout(services.map(({ file, data }) => ({
       ...serviceSchema.parse(data),
       slug: serviceSlugFromPath(file),
-    }))),
+    }))).map((service) => ({ ...service, slug: localizeAnchor(service.slug, locale)! })),
     heroSlides: home.hero.slides,
     scopeItems: home.scope.items,
     catalogue: catalogue.categories,
-    products: products
-      .map(({ data }) => productSchema.parse(data))
-      .filter((product) => product.status === "published"),
+    products: locale === "en"
+      ? localizeProducts(publishedProducts, catalogue, () => undefined)
+      : publishedProducts,
   };
 };

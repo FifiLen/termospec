@@ -12,6 +12,7 @@ const emit = defineEmits<{
 }>();
 
 const { open: isSearchOpen } = useContentSearch();
+const { t, links } = useSiteLocale();
 const menuButton = ref<HTMLButtonElement | null>(null);
 
 defineExpose({
@@ -21,7 +22,7 @@ defineExpose({
 
 <template>
   <div data-header-layout="compact" class="flex min-h-[var(--site-header-bar)] w-full items-center rounded-full bg-white px-3 shadow-[0_14px_40px_rgb(10_24_71_/_0.09)] lg:hidden">
-    <NuxtLink class="inline-flex min-h-11 items-center" to="/" aria-label="Termospec, strona główna" draggable="false" @click="emit('navigate')">
+    <NuxtLink class="inline-flex min-h-11 items-center" :to="links.home" :aria-label="t.common.homeLink" draggable="false" @click="emit('navigate')">
       <img src="/images/brand/termospec-logo.svg" draggable="false" alt="Termospec" width="160" height="23" class="h-auto w-28 min-[360px]:w-32 sm:w-36">
     </NuxtLink>
 
@@ -29,7 +30,7 @@ defineExpose({
       <button
         type="button"
         class="grid size-10 place-items-center rounded-full min-[360px]:size-11 bg-chip text-muted transition-colors hover:text-ink"
-        aria-label="Otwórz wyszukiwanie"
+        :aria-label="t.header.openSearch"
         @click="isSearchOpen = true"
       >
         <svg
@@ -52,7 +53,7 @@ defineExpose({
         data-accessibility-trigger
         class="grid size-10 place-items-center rounded-full min-[360px]:size-11 transition-colors"
         :class="accessibilityOpen ? 'bg-ink text-white' : 'bg-chip text-muted hover:text-ink'"
-        aria-label="Ustawienia dostępności"
+        :aria-label="t.common.accessibilitySettings"
         aria-haspopup="dialog"
         aria-controls="accessibility-panel"
         :aria-expanded="accessibilityOpen"
@@ -80,7 +81,7 @@ defineExpose({
         class="grid size-10 place-items-center rounded-full min-[360px]:size-11 bg-ink text-white transition-colors hover:bg-brand"
         aria-controls="mobile-navigation-panel"
         :aria-expanded="isOpen"
-        :aria-label="isOpen ? 'Zamknij menu główne' : 'Otwórz menu główne'"
+        :aria-label="isOpen ? t.header.closeMenu : t.header.openMenu"
         @click="emit('toggle')"
       >
         <span class="relative block h-4 w-5" aria-hidden="true">

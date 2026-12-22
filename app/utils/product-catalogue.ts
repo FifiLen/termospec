@@ -224,14 +224,6 @@ export const hasProductContent = (product: ProductFamily | undefined) => {
   );
 };
 
-export const polishModelCount = (count: number) => {
-  const lastDigit = count % 10;
-  const lastTwoDigits = count % 100;
-  const isFew = lastDigit >= 2 && lastDigit <= 4 && (lastTwoDigits < 12 || lastTwoDigits > 14);
-
-  return `${count} ${count === 1 ? "model" : isFew ? "modele" : "modeli"}`;
-};
-
 export const selectableCatalogueEntries = (
   entries: ProductNavigationEntry[],
 ) => {

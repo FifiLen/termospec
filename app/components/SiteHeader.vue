@@ -22,15 +22,15 @@ interface MobileMenuHandle {
   focusFirstItem: () => void;
 }
 const route = useRoute();
+const { links } = useSiteLocale();
 const mobileBar = ref<MobileBarHandle | null>(null);
 const mobileMenu = ref<MobileMenuHandle | null>(null);
 const isScrolled = ref(false);
 const isMobileMenuOpen = ref(false);
 const isAccessibilityOpen = ref(false);
 useAccessibilityPreferences();
-const isHeroOverlay = computed(() => {
-  return route.path === "/" && !isScrolled.value && !isMobileMenuOpen.value;
-});
+const isHeroOverlay = computed(() =>
+  route.path === links.value.home && !isScrolled.value && !isMobileMenuOpen.value);
 let previousDocumentOverflow = "";
 let desktopBreakpoint: MediaQueryList | null = null;
 const updateScrollState = () => {

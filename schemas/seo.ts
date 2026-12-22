@@ -25,7 +25,7 @@ const seoField = <T extends z.ZodType>(
   return schema;
 };
 
-const SHORT_TITLE = "Krótka nazwa strony. Na końcu tytułu automatycznie dopisywane jest „ | Termospec”.";
+const SHORT_TITLE = "Krótka nazwa strony. Na końcu tytułu automatycznie dopisywane jest „ | TERMOSPEC”.";
 
 // Keys are Polish because Studio 1.7.0 shows property names instead of the labels below.
 const pageSeo = (label: string, titleDescription: string) => seoField(z.object({

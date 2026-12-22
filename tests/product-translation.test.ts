@@ -126,7 +126,7 @@ test("saved TS-150 English draft matches and merges with the current Polish sour
   assert.equal(merged.title, "TS-150");
   assert.equal(
     merged.category,
-    "Refrigeration units with reciprocating compressor",
+    "Reciprocating-compressor refrigeration units",
   );
   assert.equal(merged.sections[1]?.title, "Operating principle");
   assert.equal(merged.powerRange, "150–450 kW");

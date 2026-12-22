@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const about = await useAbout();
+const { locale, t, links } = useSiteLocale();
 const studioEditable = useStudioEditable();
 
 const profile = computed(() => about.value?.profile);
@@ -10,7 +11,7 @@ await usePageSeo("oFirmie");
 </script>
 
 <template>
-  <main aria-label="O firmie" class="bg-surface text-ink">
+  <main :aria-label="t.about.pageLabel" class="bg-surface text-ink">
     <section
       v-if="profile"
       v-bind="studioEditable(about?.id)"
@@ -34,7 +35,7 @@ await usePageSeo("oFirmie");
           format="webp"
           preload
           fetchpriority="high"
-          alt="Siedziba i zakład produkcyjny Termospec w Żorach"
+          :alt="t.common.headquartersAlt"
           width="1775"
           height="570"
           loading="eager"
@@ -44,7 +45,7 @@ await usePageSeo("oFirmie");
       </div>
     </section>
 
-    <section v-if="profile" v-bind="studioEditable(about?.id)" aria-label="Profil firmy" class="pb-[clamp(3.5rem,4.1vw,5rem)]">
+    <section v-if="profile" v-bind="studioEditable(about?.id)" :aria-label="t.about.profileLabel" class="pb-[clamp(3.5rem,4.1vw,5rem)]">
       <div class="design-shell grid gap-10 lg:grid-cols-[58fr_42fr] lg:gap-[clamp(2rem,4vw,4.8rem)]">
         <div>
           <p class="text-[clamp(1.5rem,2.1vw,2.5rem)] font-bold leading-[1.35] tracking-[-0.01em] text-heading">
@@ -67,14 +68,14 @@ await usePageSeo("oFirmie");
               {{ specialty }}
             </li>
           </ul>
-          <NuxtLink to="/uslugi" class="design-button mt-[clamp(1.75rem,2.6vw,3.1rem)] bg-brand text-white hover:bg-ink">
-            zobacz usługi <span aria-hidden="true">→</span>
+          <NuxtLink :to="links.services" class="design-button mt-[clamp(1.75rem,2.6vw,3.1rem)] bg-brand text-white hover:bg-ink">
+            {{ t.about.viewServices }} <span aria-hidden="true">→</span>
           </NuxtLink>
         </article>
       </div>
     </section>
 
-    <section v-if="profile?.sections.length" v-bind="studioEditable(about?.id)" aria-label="Podejście do współpracy" class="pb-[clamp(3.5rem,4.1vw,5rem)]">
+    <section v-if="profile?.sections.length" v-bind="studioEditable(about?.id)" :aria-label="t.about.approachLabel" class="pb-[clamp(3.5rem,4.1vw,5rem)]">
       <div class="design-shell grid gap-5 lg:grid-cols-2 lg:gap-[clamp(1.5rem,3.1vw,3.75rem)]">
         <article
           v-for="(item, index) in profile.sections"
@@ -96,11 +97,12 @@ await usePageSeo("oFirmie");
       </div>
     </section>
 
-    <section v-if="milestones.length" v-bind="studioEditable(about?.id)" id="historia" aria-labelledby="history-title" class="scroll-mt-[var(--site-header-height)] pt-[clamp(1.5rem,2vw,2.4rem)] pb-[clamp(3.5rem,4.1vw,5rem)]">
+    <section v-if="milestones.length" v-bind="studioEditable(about?.id)" :id="locale === 'en' ? 'history' : 'historia'" aria-labelledby="history-title" class="scroll-mt-[var(--site-header-height)] pt-[clamp(1.5rem,2vw,2.4rem)] pb-[clamp(3.5rem,4.1vw,5rem)]">
       <div class="design-shell">
         <h2 id="history-title" class="design-heading">
-          Trzy dekady<br class="hidden lg:inline">
-          konsekwentnego rozwoju.
+          <template v-for="(line, index) in t.about.historyTitle" :key="line">
+            <br v-if="index" class="hidden lg:inline">{{ ` ${line}` }}
+          </template>
         </h2>
 
         <ol class="mt-[clamp(2.5rem,4.15vw,5rem)] grid gap-6 lg:grid-cols-5 lg:gap-[clamp(1rem,1.6vw,1.9rem)]">

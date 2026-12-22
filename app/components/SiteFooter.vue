@@ -7,30 +7,21 @@ const props = defineProps<{
 
 const studioEditable = useStudioEditable();
 
-interface FooterLink {
-  label: string;
-  to: string;
-}
-
-const companyLinks: FooterLink[] = [
-  { label: "o firmie", to: "/o-firmie" },
-  { label: "produkty", to: "/produkty" },
-  { label: "usługi", to: "/uslugi" },
-  { label: "kontakt", to: "/#kontakt" },
-];
+const { t, links } = useSiteLocale();
 
 // Only pages that exist. "certyfikaty", "polityka prywatności" and "mapa strony"
 // were inactive labels from the design; add them back with their pages.
-const informationLinks: FooterLink[] = [
-  { label: "dofinansowania", to: "/dofinansowania" },
-  { label: "koncesja", to: "/koncesja" },
-  { label: "RODO", to: "/rodo" },
-];
+const linkGroups = computed(() => {
+  const labels = t.value.footer.links;
 
-const linkGroups = [
-  { title: "Firma", links: companyLinks },
-  { title: "Informacje", links: informationLinks },
-];
+  return [
+    { title: t.value.footer.company, pages: ["about", "products", "services", "contact"] as const },
+    { title: t.value.footer.information, pages: ["funding", "concession", "privacy"] as const },
+  ].map(({ title, pages }) => ({
+    title,
+    links: pages.map((page) => ({ label: labels[page], to: links.value[page] })),
+  }));
+});
 
 const registryDetails = computed(() => {
   const { krs, nip, regon, shareCapital } = props.company.registry;
@@ -39,14 +30,14 @@ const registryDetails = computed(() => {
     { label: "KRS", value: krs },
     { label: "NIP", value: nip },
     { label: "REGON", value: regon },
-    { label: "Kapitał zakładowy", value: shareCapital },
+    { label: t.value.footer.shareCapital, value: shareCapital },
   ].filter((detail) => detail.value);
 });
 
 const utilityCards = computed(() => [
-  { eyebrow: "kariera", title: "Dołącz do zespołu", to: "/#kontakt" },
+  { eyebrow: t.value.footer.careers, title: t.value.footer.joinTeam, to: links.value.contact },
   // A breakdown report goes straight to the 24/7 service line.
-  { eyebrow: props.company.serviceHotline.label.toLocaleLowerCase("pl"), title: "Zgłoś awarię", to: telephoneHref(props.company.serviceHotline.phone) },
+  { eyebrow: props.company.serviceHotline.label.toLocaleLowerCase("pl"), title: t.value.footer.reportBreakdown, to: telephoneHref(props.company.serviceHotline.phone) },
 ]);
 
 const currentYear = new Date().getFullYear();
@@ -69,18 +60,16 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
             class="h-auto w-[clamp(11rem,11.9vw,14.3rem)]"
           >
           <p class="mt-[clamp(1.5rem,1.6vw,1.9rem)] max-w-[32rem] text-[clamp(1rem,1.05vw,1.25rem)] leading-[1.95] text-white/65">
-            Projektujemy i&nbsp;dostarczamy zaawansowane rozwiązania cieplne dla
-            przemysłu, górnictwa i&nbsp;energetyki. Niezawodność. Efektywność.
-            Inżynieria.
+            {{ t.footer.about }}
           </p>
 
           <address
             v-bind="studioEditable(props.company.id)"
             class="mt-[clamp(1.5rem,2.1vw,2.5rem)] text-[clamp(0.95rem,0.92vw,1.1rem)] not-italic leading-[1.9] text-white/65"
           >
-            <span class="block">Tel: <a :href="telephoneHref(props.company.phone)" class="text-white hover:text-brand max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ props.company.phone }}</a></span>
-            <span v-if="props.company.fax" class="block">Fax: <span class="text-white">{{ props.company.fax }}</span></span>
-            <span class="block">E-mail: <a :href="`mailto:${props.company.email}`" class="text-white hover:text-brand max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ props.company.email }}</a></span>
+            <span class="block">{{ t.footer.phone }} <a :href="telephoneHref(props.company.phone)" class="text-white hover:text-brand max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ props.company.phone }}</a></span>
+            <span v-if="props.company.fax" class="block">{{ t.footer.fax }} <span class="text-white">{{ props.company.fax }}</span></span>
+            <span class="block">{{ t.footer.email }} <a :href="`mailto:${props.company.email}`" class="text-white hover:text-brand max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ props.company.email }}</a></span>
             <span class="block text-white">{{ props.company.address.street }}, {{ props.company.address.postalCode }} {{ props.company.address.city }}, {{ props.company.address.country }}</span>
           </address>
 
@@ -92,7 +81,7 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
           </p>
         </div>
 
-        <nav aria-label="Nawigacja w stopce" class="grid grid-cols-2 gap-8 xl:grid-cols-[minmax(0,170fr)_minmax(0,300fr)] xl:gap-0 xl:ps-[0.6vw]">
+        <nav :aria-label="t.footer.navigation" class="grid grid-cols-2 gap-8 xl:grid-cols-[minmax(0,170fr)_minmax(0,300fr)] xl:gap-0 xl:ps-[0.6vw]">
           <div v-for="group in linkGroups" :key="group.title">
             <h2 :class="labelClass">
               {{ group.title }}
@@ -100,7 +89,7 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
             <ul class="mt-[clamp(1rem,1.1vw,1.3rem)] text-[clamp(0.95rem,0.92vw,1.1rem)] leading-[2.5] text-white/65">
               <li v-for="link in group.links" :key="link.label">
                 <NuxtLink :to="link.to" class="transition-colors hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:min-w-11 max-xl:items-center">
-                  {{ bindOneLetterWords(link.label) }}
+                  {{ link.label }}
                 </NuxtLink>
               </li>
             </ul>
@@ -113,7 +102,7 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
               src="/stopka-img.webp"
               sizes="sm:100vw md:31vw xl:12vw"
               format="webp"
-              alt="Serwisant Termospec przy urządzeniu chłodniczym"
+              :alt="t.footer.imageAlt"
               width="941"
               height="1672"
               loading="lazy"
@@ -122,16 +111,16 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
             />
             <div class="px-[clamp(1.5rem,2.5vw,3rem)] py-[clamp(1.5rem,1.85vw,2.2rem)]">
               <h2 class="max-w-none text-[clamp(1.4rem,1.5vw,1.8rem)] font-bold leading-[1.26] tracking-[-0.01em] text-white">
-                Porozmawiajmy o&nbsp;Twoim projekcie
+                {{ t.footer.projectTitle }}
               </h2>
               <p class="mt-4 text-[clamp(0.85rem,0.8vw,0.95rem)] leading-[1.7] text-white">
-                Nasi specjaliści pomogą dobrać optymalne rozwiązania dopasowane do Twoich potrzeb.
+                {{ t.footer.projectBody }}
               </p>
               <NuxtLink
-                to="/#kontakt"
+                :to="links.contact"
                 class="mt-[clamp(1.25rem,1.3vw,1.6rem)] inline-flex min-h-[clamp(2.75rem,3vw,3.6rem)] items-center gap-2 rounded-full bg-ink px-[clamp(1.25rem,1.6vw,1.9rem)] text-[clamp(0.85rem,0.84vw,1rem)] font-medium text-white transition-colors hover:bg-white hover:text-ink"
               >
-                wyślij zapytanie <span aria-hidden="true">→</span>
+                {{ t.common.sendEnquiry }} <span aria-hidden="true">→</span>
               </NuxtLink>
             </div>
           </article>
@@ -156,7 +145,7 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
       </div>
 
       <div class="mt-[clamp(2rem,2.1vw,2.5rem)] border-t border-white/25 pt-[clamp(1.25rem,1.6vw,1.9rem)] text-[clamp(0.85rem,0.92vw,1.1rem)] text-white/55">
-        <p>© {{ currentYear }} {{ bindOneLetterWords(props.company.legalName) }} Wszelkie prawa zastrzeżone.</p>
+        <p>© {{ currentYear }} {{ bindOneLetterWords(props.company.legalName) }} {{ t.footer.rightsReserved }}</p>
       </div>
     </div>
   </footer>

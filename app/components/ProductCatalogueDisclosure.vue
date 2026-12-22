@@ -6,6 +6,8 @@ const props = defineProps<{
   isDraft?: boolean;
 }>();
 
+const { t } = useSiteLocale();
+
 const intro = computed(() => {
   return props.product.shortDescription || props.product.lead;
 });
@@ -34,7 +36,7 @@ const intro = computed(() => {
             v-if="props.isDraft"
             class="text-xs font-bold uppercase text-brand"
           >
-            Szkic
+            {{ t.product.draft }}
           </span>
         </div>
 
@@ -47,8 +49,8 @@ const intro = computed(() => {
       </div>
 
       <span class="inline-flex items-center gap-2 text-xs font-bold uppercase text-ink transition group-open:text-brand">
-        <span class="group-open:hidden">Pokaż szczegóły</span>
-        <span class="hidden group-open:inline">Ukryj szczegóły</span>
+        <span class="group-open:hidden">{{ t.catalogue.showDetails }}</span>
+        <span class="hidden group-open:inline">{{ t.catalogue.hideDetails }}</span>
         <UIcon
           name="i-lucide-chevron-down"
           class="size-4 transition-transform duration-200 group-open:rotate-180"

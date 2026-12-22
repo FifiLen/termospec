@@ -10,36 +10,43 @@ const props = defineProps<{ error: NuxtError }>();
 
 const isNotFound = computed(() => props.error.statusCode === 404);
 
-const copy = computed(() => withPolishTypography(
-  isNotFound.value
+const { locale, t, links: pages } = useSiteLocale();
+
+const copy = computed(() => {
+  const { error } = t.value;
+
+  return isNotFound.value
     ? {
-        eyebrow: "Błąd 404",
-        title: "Nie znaleźliśmy tej strony",
-        lead: "Adres mógł się zmienić po przebudowie serwisu albo zawiera literówkę. Przejdź do jednej z sekcji poniżej lub skontaktuj się z nami bezpośrednio.",
+        documentTitle: error.notFoundDocumentTitle,
+        eyebrow: error.code(404),
+        title: error.notFoundTitle,
+        lead: error.notFoundLead,
       }
     : {
-        eyebrow: `Błąd ${props.error.statusCode || 500}`,
-        title: "Coś poszło nie tak",
-        lead: "Strona nie wczytała się poprawnie. Spróbuj ponownie za chwilę, a jeśli sprawa jest pilna, zadzwoń do nas.",
-      },
-));
+        documentTitle: error.failureDocumentTitle,
+        eyebrow: error.code(props.error.statusCode || 500),
+        title: error.failureTitle,
+        lead: error.failureLead,
+      };
+});
 
 useHead({
-  title: () => (isNotFound.value ? "Nie znaleziono strony" : "Błąd strony"),
+  htmlAttrs: { lang: locale },
+  title: () => copy.value.documentTitle,
   meta: [{ name: "robots", content: "noindex" }],
 });
 
 const { data: company } = await useFetch("/api/content/company", {
-  key: "error-company",
+  ...contentRequest("error-company", locale.value),
   default: () => null,
 });
 
-const links = [
-  { label: "strona główna", to: "/" },
-  { label: "katalog produktów", to: "/produkty" },
-  { label: "usługi", to: "/uslugi" },
-  { label: "kontakt", to: "/#kontakt" },
-];
+const links = computed(() => [
+  { label: t.value.error.home, to: pages.value.home },
+  { label: t.value.error.products, to: pages.value.products },
+  { label: t.value.error.services, to: pages.value.services },
+  { label: t.value.error.contact, to: pages.value.contact },
+]);
 
 const goTo = (to: string) => clearError({ redirect: to });
 </script>
@@ -47,7 +54,7 @@ const goTo = (to: string) => clearError({ redirect: to });
 <template>
   <div class="flex min-h-svh flex-col bg-surface text-ink">
     <header class="design-shell pt-[clamp(1.5rem,2.3vw,2.75rem)]">
-      <a href="/" aria-label="Termospec, strona główna" class="inline-flex min-h-11 items-center" @click.prevent="goTo('/')">
+      <a :href="pages.home" :aria-label="t.common.homeLink" class="inline-flex min-h-11 items-center" @click.prevent="goTo(pages.home)">
         <img src="/images/brand/termospec-logo.svg" alt="Termospec" width="198" height="29" class="h-auto w-[clamp(9.5rem,11vw,13rem)]">
       </a>
     </header>
@@ -67,7 +74,7 @@ const goTo = (to: string) => clearError({ redirect: to });
           {{ copy.lead }}
         </p>
 
-        <nav aria-label="Przydatne odnośniki" class="mt-[clamp(2rem,3vw,3.5rem)]">
+        <nav :aria-label="t.error.links" class="mt-[clamp(2rem,3vw,3.5rem)]">
           <ul class="flex flex-wrap gap-[clamp(0.6rem,0.9vw,1rem)]">
             <li v-for="(link, index) in links" :key="link.to">
               <a
@@ -87,7 +94,7 @@ const goTo = (to: string) => clearError({ redirect: to });
           class="mt-[clamp(2rem,3vw,3.5rem)] flex flex-wrap gap-x-6 border-t border-line pt-4 text-[clamp(0.95rem,0.95vw,1.12rem)] text-muted"
         >
           <span>
-            Biuro:
+            {{ t.error.office }}
             <a :href="telephoneHref(company.phone)" class="inline-flex min-h-11 items-center font-medium text-ink hover:text-brand">{{ company.phone }}</a>
           </span>
           <span v-if="company.serviceHotline">
@@ -95,7 +102,7 @@ const goTo = (to: string) => clearError({ redirect: to });
             <a :href="telephoneHref(company.serviceHotline.phone)" class="inline-flex min-h-11 items-center font-medium text-brand hover:text-ink">{{ company.serviceHotline.phone }}</a>
           </span>
           <span>
-            E-mail:
+            {{ t.error.email }}
             <a :href="`mailto:${company.email}`" class="inline-flex min-h-11 items-center font-medium text-ink hover:text-brand">{{ company.email }}</a>
           </span>
         </p>

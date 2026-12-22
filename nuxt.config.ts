@@ -1,7 +1,9 @@
 import tailwindcss from '@tailwindcss/vite'
+import { localizedRoutes } from './data/locales'
 
 const studioMode = process.env.NUXT_STUDIO_ENABLED
 const enableStudio = studioMode === '1'
+const publicRoutes = Object.values(localizedRoutes)
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -18,6 +20,20 @@ export default defineNuxtConfig({
     ...(enableStudio ? ['nuxt-studio'] : []),
   ],
   plugins: enableStudio ? ['~/plugins/studio-preview.client'] : [],
+  hooks: {
+    // English addresses render the same page components; the language follows the address.
+    'pages:extend'(pages) {
+      for (const { pl, en } of publicRoutes) {
+        const page = pages.find(({ path }) => path === pl)
+
+        if (!page) {
+          throw new Error(`Brak strony ${pl} dla adresu ${en}`)
+        }
+
+        pages.push({ ...page, name: `en-${String(page.name)}`, path: en })
+      }
+    },
+  },
   content: {
     experimental: {
       sqliteConnector: 'native',
@@ -45,8 +61,8 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   app: {
     head: {
+      // Default for pages outside the site shell; `useSiteSeo` sets the language of each page.
       htmlAttrs: { lang: 'pl' },
-      titleTemplate: '%s | Termospec',
       // Icons are rendered from the emblem in public/images/brand/termospec-logo.svg.
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
@@ -147,15 +163,13 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
-    '/': { prerender: true },
-    '/produkty': { prerender: true },
-    '/uslugi': { prerender: true },
-    '/o-firmie': { prerender: true },
+    ...Object.fromEntries(
+      publicRoutes.flatMap(({ pl, en }) => [pl, en]).map(path => [path, { prerender: true }]),
+    ),
     '/o-nas': { redirect: { to: '/o-firmie', statusCode: 301 } },
     '/kontakt': { redirect: { to: '/#kontakt', statusCode: 301 } },
-    '/dofinansowania': { prerender: true },
-    '/rodo': { prerender: true },
-    '/koncesja': { prerender: true },
+    // Old-site certificates page. Temporary (302) until a certificates page exists.
+    '/certyfikaty-2': { redirect: { to: '/koncesja', statusCode: 302 } },
     '/studio-login': {
       headers: {
         'cache-control': 'no-store',

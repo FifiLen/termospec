@@ -119,6 +119,7 @@ export default defineNuxtPlugin((nuxtApp) => {
           return result.success
             ? [{
                 ...result.data,
+                key: serviceSlugFromPath(document.fsPath ?? ""),
                 slug: serviceSlugFromPath(document.fsPath ?? ""),
                 id: typeof document.id === "string" ? document.id : undefined,
               }]

@@ -9,10 +9,11 @@ const props = defineProps<{
 }>();
 
 const studioEditable = useStudioEditable();
+const { locale, t } = useSiteLocale();
 
-// Keeps the number on one line but lets an extension ("wew. 16") wrap to the
+// Keeps the number on one line but lets an extension ("wew. 16", "ext. 16") wrap to the
 // next line in the narrow two-column layout.
-const faxParts = computed(() => (props.company.fax ?? "").split(/\s+(?=wew\.)/));
+const faxParts = computed(() => (props.company.fax ?? "").split(/\s+(?=(?:wew|ext)\.)/));
 
 /*
  * The site does not send messages itself (owner decision, 2026-12-21): the
@@ -20,17 +21,12 @@ const faxParts = computed(() => (props.company.fax ?? "").split(/\s+(?=wew\.)/))
  * no personal data is collected by the page. The previous web form is in git
  * history (HomeContactForm.vue before 2026-12-21) if delivery is added later.
  */
-const mailBody = [
-  "Lokalizacja obiektu / instalacji:",
-  "",
-  "Opis instalacji lub zakresu prac:",
-  "",
-  "Imię i nazwisko, firma, telefon:",
-  "",
-].join("\n");
+const mailBody = computed(() => {
+  return t.value.contact.mailBody.map((question) => `${question}\n`).join("\n");
+});
 
 const mailtoHref = (subject: string) =>
-  `mailto:${props.company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+  `mailto:${props.company.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody.value)}`;
 
 const copied = ref(false);
 let copiedTimer: ReturnType<typeof setTimeout> | undefined;
@@ -76,7 +72,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
 
 <template>
   <section
-    id="kontakt"
+    :id="locale === 'en' ? 'contact' : 'kontakt'"
     aria-labelledby="contact-title"
     class="bg-surface py-[clamp(3.5rem,3.75vw,4.5rem)]"
   >
@@ -89,19 +85,17 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
           id="contact-title"
           class="max-w-none text-[clamp(2rem,2.3vw,2.75rem)] font-bold leading-tight tracking-[-0.015em] text-white"
         >
-          Skontaktuj się z&nbsp;nami
+          {{ t.contact.title }}
         </h2>
         <p class="mt-4 max-w-[42.5rem] text-[clamp(1.05rem,1.31vw,1.57rem)] leading-[1.6] text-white/85">
-          Prześlij podstawowe informacje o&nbsp;instalacji, obiekcie lub zakresie prac.
-          Wiadomość trafi bezpośrednio do inżyniera odpowiedzialnego za kontakt
-          techniczny.
+          {{ t.contact.lead }}
         </p>
 
         <div
           class="mt-[clamp(2.25rem,3.4vw,4.1rem)] grid gap-8 text-[clamp(1.05rem,1.31vw,1.57rem)] leading-[1.42] sm:grid-cols-[clamp(10rem,15.6vw,18.75rem)_minmax(0,1fr)] sm:gap-x-6 lg:max-xl:grid-cols-1"
         >
           <div>
-            <h3 class="text-[clamp(1.3rem,1.44vw,1.73rem)] font-bold text-white">Adres</h3>
+            <h3 class="text-[clamp(1.3rem,1.44vw,1.73rem)] font-bold text-white">{{ t.contact.address }}</h3>
             <p class="mt-4 text-white/90">
               {{ bindOneLetterWords(props.company.legalName) }}<br>
               {{ props.company.address.street }}<br>
@@ -109,12 +103,12 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
             </p>
           </div>
           <div>
-            <h3 class="text-[clamp(1.3rem,1.44vw,1.73rem)] font-bold text-white">Kontakt</h3>
+            <h3 class="text-[clamp(1.3rem,1.44vw,1.73rem)] font-bold text-white">{{ t.contact.details }}</h3>
             <p class="mt-4 text-white/90">
               <a :href="`mailto:${props.company.email}`" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ props.company.email }}</a><br>
-              <a :href="telephoneHref(props.company.phone)" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center whitespace-nowrap">tel. {{ props.company.phone }}</a>
+              <a :href="telephoneHref(props.company.phone)" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center whitespace-nowrap">{{ t.common.phonePrefix }} {{ props.company.phone }}</a>
               <template v-if="props.company.fax">
-                <br><span class="whitespace-nowrap">fax. {{ faxParts[0] }}</span><template v-if="faxParts[1]">{{ " " }}<span class="whitespace-nowrap">{{ faxParts[1] }}</span></template>
+                <br><span class="whitespace-nowrap">{{ t.common.faxPrefix }} {{ faxParts[0] }}</span><template v-if="faxParts[1]">{{ " " }}<span class="whitespace-nowrap">{{ faxParts[1] }}</span></template>
               </template>
             </p>
           </div>
@@ -134,21 +128,20 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
           id="contact-write-title"
           class="text-[clamp(1.6rem,1.9vw,2.3rem)] font-bold leading-tight tracking-[-0.015em] text-heading"
         >
-          Napisz do nas
+          {{ t.contact.writeTitle }}
         </h3>
         <p class="mt-4 max-w-[38rem] text-[clamp(1rem,1.1vw,1.32rem)] leading-[1.6] text-muted">
-          W&nbsp;wiadomości podaj lokalizację obiektu lub instalacji i&nbsp;krótki opis zakresu prac.
-          Wybierz temat, a&nbsp;program pocztowy otworzy gotową wiadomość.
+          {{ t.contact.writeLead }}
         </p>
 
         <div v-bind="studioEditable(props.topicsContentId)" class="mt-[clamp(1.75rem,2.3vw,2.75rem)]">
           <p class="text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
-            Zakres zapytania technicznego
+            {{ t.contact.topics }}
           </p>
           <ul class="mt-4 flex flex-wrap gap-x-2.5 gap-y-2">
             <li v-for="topic in props.topics" :key="topic">
               <a
-                :href="mailtoHref(`Zapytanie: ${topic}`)"
+                :href="mailtoHref(t.contact.mailTopicSubject(topic))"
                 class="flex min-h-11 items-center rounded-full bg-field px-[clamp(1rem,1.3vw,1.55rem)] py-[clamp(0.75rem,0.95vw,1.1rem)] text-[clamp(0.8rem,0.72vw,0.88rem)] text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 {{ topic }}
@@ -160,32 +153,32 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
         <div class="pt-[clamp(2rem,2.6vw,3.1rem)]">
           <div class="flex flex-wrap items-center gap-[clamp(0.75rem,1.2vw,1.4rem)]">
             <a
-              :href="mailtoHref('Zapytanie techniczne')"
+              :href="mailtoHref(t.contact.mailSubject)"
               class="design-button min-h-[clamp(3.25rem,4.4vw,5.25rem)] px-[clamp(1.5rem,2.4vw,2.9rem)] bg-brand text-[clamp(1.05rem,1.2vw,1.45rem)] text-white hover:bg-ink"
             >
-              napisz e-mail <span aria-hidden="true">→</span>
+              {{ t.contact.writeEmail }} <span aria-hidden="true">→</span>
             </a>
             <a
               :href="telephoneHref(props.company.phone)"
               class="design-button min-h-[clamp(3.25rem,4.4vw,5.25rem)] px-[clamp(1.5rem,2.4vw,2.9rem)] bg-field text-[clamp(1.05rem,1.2vw,1.45rem)] text-ink hover:bg-ink hover:text-white"
             >
-              zadzwoń: {{ props.company.phone }}
+              {{ t.contact.call }} {{ props.company.phone }}
             </a>
           </div>
 
           <p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 ps-1.5 text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
-            <span>Adres e-mail: <span class="font-medium text-ink">{{ props.company.email }}</span></span>
+            <span>{{ t.contact.emailAddress }} <span class="font-medium text-ink">{{ props.company.email }}</span></span>
             <button
               type="button"
               class="inline-flex min-h-11 items-center font-medium text-brand underline-offset-4 hover:underline focus-visible:underline"
               @click="copyEmail"
             >
-              {{ copied ? "skopiowano" : "skopiuj adres" }}
+              {{ copied ? t.contact.copied : t.contact.copy }}
             </button>
-            <span class="sr-only" aria-live="polite">{{ copied ? "Adres e-mail skopiowano do schowka." : "" }}</span>
+            <span class="sr-only" aria-live="polite">{{ copied ? t.contact.copiedStatus : "" }}</span>
           </p>
           <p class="mt-1 ps-1.5 text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
-            Odpowiadamy zwykle w&nbsp;ciągu jednego dnia roboczego.
+            {{ t.contact.replyTime }}
           </p>
         </div>
 
@@ -193,7 +186,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
           <iframe
             v-if="mapVisible"
             :src="companyMapUrl(props.company, true)"
-            title="Mapa lokalizacji Termospec"
+            :title="t.contact.mapTitle"
             class="absolute inset-0 h-full w-full border-0"
             referrerpolicy="no-referrer-when-downgrade"
           />
@@ -223,7 +216,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
                 class="inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 @click="mapVisible = true"
               >
-                pokaż mapę
+                {{ t.contact.showMap }}
               </button>
               <a
                 :href="companyMapUrl(props.company)"
@@ -231,7 +224,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
                 rel="noopener noreferrer"
                 class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-brand hover:bg-brand"
               >
-                otwórz w&nbsp;Mapach Google
+                {{ t.contact.openGoogleMaps }}
               </a>
             </div>
           </div>
@@ -242,7 +235,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
             rel="noopener noreferrer"
             class="absolute bottom-5 right-5 inline-flex min-h-11 items-center rounded-full bg-ink/90 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-brand"
           >
-            otwórz w&nbsp;Mapach
+            {{ t.contact.openMaps }}
           </a>
         </div>
       </div>

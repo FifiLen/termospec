@@ -10,12 +10,14 @@ const imageShape = computed(() =>
   props.scope.image.src.endsWith("/zakres-siedziba-termospec.webp") ? "headquarters-cutout" : "rounded-card",
 );
 
+const { locale, t } = useSiteLocale();
+
 const cardNumber = (index: number) => String(index + 1).padStart(2, "0");
 </script>
 
 <template>
   <section
-    id="zakres"
+    :id="locale === 'en' ? 'scope' : 'zakres'"
     aria-labelledby="scope-title"
     class="scroll-mt-[var(--site-header-height)] bg-surface pb-[clamp(3.5rem,3.4vw,4.1rem)] pt-[clamp(3.5rem,3.4vw,4.1rem)]"
   >
@@ -23,16 +25,14 @@ const cardNumber = (index: number) => String(index + 1).padStart(2, "0");
       <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-end lg:gap-0">
         <div>
           <h2 id="scope-title" class="design-heading">
-            Rozwiązania techniczne<br class="hidden lg:inline">
-            dla wymagających<br class="hidden lg:inline">
-            instalacji.
+            <template v-for="(line, index) in t.home.scope.title" :key="line">
+              <br v-if="index" class="hidden lg:inline">{{ ` ${line}` }}
+            </template>
           </h2>
         </div>
 
         <p class="design-lead max-w-[44rem] lg:pb-[clamp(0.5rem,1vw,1.2rem)]">
-          <strong class="font-semibold">Termospec</strong> łączy projektowanie,
-          produkcję, serwis i&nbsp;utrzymanie systemów wykorzystywanych w&nbsp;przemyśle,
-          górnictwie oraz infrastrukturze technicznej.
+          <strong class="font-semibold">Termospec</strong> {{ t.home.scope.lead }}
         </p>
       </div>
 

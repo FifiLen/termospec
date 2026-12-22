@@ -9,5 +9,8 @@ export const seoPageRoutes = {
   koncesja: "/koncesja",
 } as const;
 
-// The homepage title already names the brand, so it skips the `%s | Termospec` template.
+// Capitals as in the logo and in the titles of the previous website.
+export const pageTitleTemplate = "%s | TERMOSPEC";
+
+// The homepage title already names the brand, so it skips the template.
 export const standaloneSeoTitlePages = ["stronaGlowna"] as const;

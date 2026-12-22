@@ -9,6 +9,5 @@ export const company = {
     src: "/images/brand/og-termospec.jpg",
     width: 1200,
     height: 630,
-    alt: "Termospec – systemy chłodzenia i wentylacji dla przemysłu",
   },
 } as const;

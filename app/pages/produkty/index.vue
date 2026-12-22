@@ -11,17 +11,17 @@ import {
   selectableCatalogueEntries,
 } from "~/utils/product-catalogue";
 
-const { data: siteContent } = await useFetch("/api/content/site", {
-  key: "site-content",
-});
+const { locale, t } = useSiteLocale();
+const { data: siteContent } = await useFetch("/api/content/site", contentRequest("site-content", locale.value));
 
 const baseProductNavigation = computed<ProductNavigationCategory[]>(() => {
   return normalizeCatalogueCategories(siteContent.value?.catalogue?.categories);
 });
 
-const { data: publishedProducts } = await useFetch("/api/content/products", {
-  key: "product-catalogue-page-products",
-});
+const { data: publishedProducts } = await useFetch(
+  "/api/content/products",
+  contentRequest("product-catalogue-page-products", locale.value),
+);
 
 const catalogueProducts = computed<CatalogueProductRecord[]>(() => {
   return publishedProducts.value ?? [];
@@ -304,7 +304,7 @@ await usePageSeo("produkty");
     <!-- Lower than PageIntro, so the catalogue stays in the first screen. -->
     <header class="design-shell pb-[clamp(1.5rem,2.1vw,2.5rem)]">
       <h1 id="catalogue-title" class="design-heading">
-        Katalog produktów
+        {{ t.catalogue.title }}
       </h1>
     </header>
 
@@ -320,8 +320,8 @@ await usePageSeo("produkty");
         @click="isIndexOpen = !isIndexOpen"
       >
         <span class="min-w-0">
-          <span class="block text-xs font-bold uppercase tracking-[0.16em]">Wybierz produkt</span>
-          <span class="mt-1 line-clamp-2 text-sm font-semibold">
+          <span class="block text-xs font-bold uppercase tracking-[0.16em]">{{ t.catalogue.choose }}</span>
+          <span class="mt-1 line-clamp-3 text-sm font-semibold">
             {{ activeGroup?.label ?? activeCategory?.label }}
           </span>
         </span>
@@ -362,7 +362,7 @@ await usePageSeo("produkty");
 
         <div v-else class="min-h-[22rem] bg-white p-6 md:p-8 lg:p-10" role="status">
           <p class="border-s-2 border-brand ps-4 text-base font-extrabold text-ink/62">
-            Brak kategorii lub typów pasujących do wyszukiwania.
+            {{ t.catalogue.noResults }}
           </p>
         </div>
       </div>

@@ -10,8 +10,28 @@ Update this file whenever the current phase, active feature, implementation stat
 
 - None.
 
+## English Version Status
+
+Built 2026-12-22, not deployed yet. Every row passed the automated tests, a comparison with the Polish text by an independent reviewer, and a browser check at 332–1920 px (Chromium), also with the largest text size.
+
+| Page | Polish | English | Texts | Layout | Client review |
+| --- | --- | --- | --- | --- | --- |
+| Home | `/` | `/en` | done | done | open |
+| Products (11 categories, 8 families, 37 models and series, TS-150 sheet) | `/produkty` | `/en/products` | done | done | open |
+| Services | `/uslugi` | `/en/services` | done | done | open |
+| About | `/o-firmie` | `/en/about` | done | done | open |
+| EU funding | `/dofinansowania` | `/en/eu-funding` | done | done | required (official wording) |
+| Privacy notice (GDPR) | `/rodo` | `/en/privacy` | done | done | required (legal text) |
+| Concession | `/koncesja` | `/en/concession` | done | done | required (legal facts) |
+| 404 and error page | any | `/en/…` | done | done | – |
+| Header, menus, footer, search, display settings, contact block | shared | shared | done | done | open |
+| SEO: titles, descriptions, canonical, `hreflang`, Open Graph, JSON-LD, sitemap | shared | shared | done | – | open |
+
+Left for later (owner decision): editing English texts in Nuxt Studio, publishing re-imported product translations from Studio.
+
 ## Completed
 
+- English version of the whole public site (owner request, 2026-12-22). Addresses under `/en` with English slugs and anchors, a PL/EN switch in the header and mobile menu that keeps the selected product or section, English search, 404 page, SEO data and `hreflang`. How it works is described under Languages in `architecture-context.md`; terms are in `en-glossary.md`; status is in the table above. All component texts moved to `data/messages/`, so a missing translation is a type or test error. The generated HTML of the seven Polish pages was compared with the previous build: the only differences are the switcher, `hreflang` and `og:locale:alternate`. Verified with `npm test` (56), typecheck, production build, `verify:build-output`, route checks on the built server and scripted browser runs in Chromium and WebKit (menus, search, display settings, product selection, back, switching); Studio mode was checked in a separate copy. Not checked in Firefox, Edge or on a real phone.
 - Catalogue "back" fix (2026-12-22): choosing a category, family or model on `/produkty` overwrote the router's `history.state` with `null`, so returning from `wyślij zapytanie` opened the first category instead of the selected one. `replaceHash` now keeps the state and updates its `current` address; the Vue Router `history.state` warning is gone too.
 - Desktop header menu (owner report, 2026-12-22): the product/service panel stayed open when the pointer moved to another item of the bar, so two links were highlighted. The pointer now closes it on the logo, `O firmie`, `Kontakt`, `Koncesja` and the utility controls. Keyboard focus does not close it, because the panel follows the whole bar in tab order.
 - Footer labels unified (owner request, 2026-12-22): `Firma`, `Informacje`, `Kariera` and `Serwis 24/7` share one style (bold uppercase, `tracking-tight`, same size) and lost the red dashes; before, the columns used 0.44em tracking and the cards 0.1em at a smaller size.
@@ -284,6 +304,7 @@ Update this file whenever the current phase, active feature, implementation stat
   - Verified in the dev preview: no title under the header from 320×568 to 2560×1080, slider arrows inside their pill on all phone widths, accessibility panel reachable at 844×390, no text overflow or sub-12 px text on `/`, `/o-firmie`, `/produkty`, no console errors.
 - Accessibility panel rebuilt (2026-12-22) as the site's own panel, not an external widget. Text size now changes all text (before, most desktop text barely grew), high contrast is a full black/white theme, underlined links and wider text spacing were added, and saved settings apply before the first paint.
 - `/uslugi` sections rebuilt on one shared frame (2026-12-22): same order of name, intro, enquiry, photo, scope and details in every service, one page background, phone number first in `Serwis 24/7`, machines as expandable cards. Client copy, order and anchors are unchanged.
+- Page titles (owner request, 2026-12-22): every title ends with `| TERMOSPEC`, also after navigating between pages; the homepage title starts with `TERMOSPEC`.
 
 ## In Progress
 
@@ -330,8 +351,11 @@ Update this file whenever the current phase, active feature, implementation stat
 - Product-family technical copy is marked `status: draft` and should be verified with client/source materials before publication.
 - Should content be managed only through local files/Nuxt Content or a headless CMS?
 - Partner and client logos for the homepage `Partnerzy i klienci` section (hidden at launch): which companies may be shown, logo files, and the client's approval to name them.
-- A future English version is confirmed. The public URL strategy, fallback behavior for untranslated entries, and independent EN publication rules still need confirmation before locale-aware rendering is implemented.
+- English version, for the client: (1) legal and official texts need approval: `/en/privacy`, `/en/concession`, `/en/eu-funding` (Measure FESL.10.03, Priority Axis III and Measure 3.2 have no official English names we could find). (2) Is `Trójkomorowy podajnik pompowy` a three-chamber pipe feeder? What exactly are `Punkty klimatyzacyjne` (now `Air-conditioning points`)? (3) The EU badge in the header and the logo strips on the funding page contain Polish words; official English versions of these marks would have to come from the client.
+- The Polish text has points to confirm that were found while translating: TS-150 `bezchlorowcowymi HFC` (HFCs contain fluorine, a halogen; probably `bezchlorowymi`), `blisko 30 lat` although the company was founded in 1995, funding projects 1 and 3 still written as in progress, `A 2-6"`/`A 2-11"` spindle noses (normally `A2-6`, `A2-11`), and lathe `SL 2000M` on `/uslugi` but `SL2000BM` on `/dofinansowania`.
+- The Polish site search indexes the internal catalogue note `do dalszej rozbudowy` (three categories), so visitors can see it in results. The English index does not have it; decide whether to drop `note` from the Polish index.
 - Should the currently disabled `HomeProcess` section return to the homepage before a Studio schema is prepared for it?
+- Certificates (2026-12-22): the old site has a certificates page (`http://termospec.pl/certyfikaty-2/`, plain `http` only). All 18 scans are archived, unpublished, in `docs/certyfikaty-stara-strona/` with a README listing scope and validity. Only the ATEXQ notification (to 2027-08-09), the OBAC repair-shop assessment (to 2027-01-03) and the 2026 management-system policy are current; the ISO certificate expired on 2026-06-05 and the Carrier authorization in 2010; the 2005-2008 product certificates show no expiry date and cite superseded directives. Ask the client for the renewed ISO and OBAC documents and which product certificates still apply. Owner decision (2026-12-22): no certificates page until the client replies; the old address `/certyfikaty-2` redirects to `/koncesja` with a temporary 302.
 - Footer: certificates, a privacy policy and a sitemap page were removed from the footer because they do not exist. Does the client want any of them (certificate list/PDFs, a privacy policy covering cookies and e-mail contact)? Also: a company website of a sp. z o.o. should name the registry court (art. 206 KSH, e.g. `Sąd Rejonowy …, Wydział Gospodarczy KRS`); the court is not in `company.yml` — ask the client for the exact wording.
 - Which verified realizations, photos, or project references should be assigned to each product family in `/produkty`?
 - Should the final `/produkty` realization grid contain 9 photos in a strict 3x3 layout, or remain a 6-photo temporary grid arranged across three columns?

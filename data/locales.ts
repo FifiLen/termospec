@@ -1,0 +1,52 @@
+// Languages of the public site. Polish keeps the original addresses, English lives
+// under /en. Both versions of a page render the same component (see `pages:extend`
+// in nuxt.config.ts), so a new page needs one line here and its English content.
+export const locales = ["pl", "en"] as const;
+export type Locale = (typeof locales)[number];
+
+export const localizedRoutes = {
+  home: { pl: "/", en: "/en" },
+  products: { pl: "/produkty", en: "/en/products" },
+  services: { pl: "/uslugi", en: "/en/services" },
+  about: { pl: "/o-firmie", en: "/en/about" },
+  funding: { pl: "/dofinansowania", en: "/en/eu-funding" },
+  privacy: { pl: "/rodo", en: "/en/privacy" },
+  concession: { pl: "/koncesja", en: "/en/concession" },
+} as const satisfies Record<string, Record<Locale, string>>;
+
+export type PageKey = keyof typeof localizedRoutes;
+
+const pageKeys = Object.keys(localizedRoutes) as PageKey[];
+const withoutTrailingSlash = (path: string) => path.replace(/\/+$/, "") || "/";
+
+export const localeOfPath = (path: string): Locale => {
+  return /^\/en(?:\/|$)/.test(path) ? "en" : "pl";
+};
+
+export const pageOfPath = (path: string): PageKey | undefined => {
+  const normalized = withoutTrailingSlash(path);
+
+  return pageKeys.find((page) => {
+    return locales.some((locale) => localizedRoutes[page][locale] === normalized);
+  });
+};
+
+// The same page in the given language; an address without a counterpart leads home.
+export const pathInLocale = (path: string, locale: Locale): string => {
+  return localizedRoutes[pageOfPath(path) ?? "home"][locale];
+};
+
+const siteLinks = (locale: Locale) => ({
+  ...(Object.fromEntries(pageKeys.map((page) => {
+    return [page, localizedRoutes[page][locale]];
+  })) as Record<PageKey, string>),
+  contact: `${localizedRoutes.home[locale]}#${locale === "en" ? "contact" : "kontakt"}`,
+});
+
+export const localizedLinks = { pl: siteLinks("pl"), en: siteLinks("en") };
+
+// Values of the `hreflang`, `lang` and Open Graph attributes.
+export const openGraphLocales: Record<Locale, string> = { pl: "pl_PL", en: "en_GB" };
+
+// Visitors whose language is neither Polish nor English are better served in English.
+export const defaultHreflangLocale: Locale = "en";

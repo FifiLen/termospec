@@ -7,6 +7,7 @@ export const useProductCatalogue = (
   publishedProducts?: Ref<CatalogueProductRecord[] | null | undefined>,
 ) => {
   const config = useRuntimeConfig();
+  const { locale, typeset } = useSiteLocale();
   const studioProducts = useState<CatalogueProductRecord[]>(
     "studio-catalogue-products",
     () => [],
@@ -14,10 +15,10 @@ export const useProductCatalogue = (
   const isStudioPreview = useState("studio-catalogue-preview", () => false);
 
   return computed(() => {
-    const products = config.public.studioEnabled && isStudioPreview.value
+    const products = config.public.studioEnabled && locale.value === "pl" && isStudioPreview.value
       ? studioProducts.value
       : (publishedProducts?.value ?? []);
 
-    return withPolishTypography(mergeProductsIntoCatalogue(baseCategories.value, products));
+    return typeset(mergeProductsIntoCatalogue(baseCategories.value, products));
   });
 };

@@ -1,7 +1,5 @@
-import { queryCollection } from "@nuxt/content/server";
-
 export default defineEventHandler(async (event) => {
-  const company = await queryCollection(event, "company").first();
+  const company = await findCompany(event, contentLocale(event));
 
   if (!company) {
     throw createError({ statusCode: 404, statusMessage: "Brak danych firmy" });

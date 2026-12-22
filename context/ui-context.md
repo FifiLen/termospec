@@ -250,7 +250,7 @@ Motion should be subtle:
 
 ## Accessibility
 
-- High contrast between text and backgrounds. Informational text must reach 4.5:1: on light surfaces use `text-heading`, `text-ink` or `text-muted` (never `text-ink/<60` opacities); on navy use `text-white` down to `text-white/55`; on the brand-red catalogue index every label is full white (selection is shown by the background tint and `aria-current`). Red text on navy is for decoration (dashes, arrows) only. Disabled controls, such as the `EN` locale button until the English version exists, are exempt and are marked `disabled`.
+- High contrast between text and backgrounds. Informational text must reach 4.5:1: on light surfaces use `text-heading`, `text-ink` or `text-muted` (never `text-ink/<60` opacities); on navy use `text-white` down to `text-white/55`; on the brand-red catalogue index every label is full white (selection is shown by the background tint and `aria-current`). Red text on navy is for decoration (dashes, arrows) only. Disabled controls are exempt and are marked `disabled`.
 - Touch targets are at least 44 px below `xl` (footer and contact links, catalogue index rows below `lg`, hero carousel controls, form topic pills, locale buttons in the mobile menu, logo links). Desktop-only pointer targets may stay smaller (header PL/EN chip).
 - Form fields show a full brand-red ring on focus.
 - Buttons and links must be keyboard accessible.
@@ -260,6 +260,8 @@ Motion should be subtle:
 - With enlarged text the header switches to the compact bar and full-screen menu below 94rem (`Większy`) or 112.5rem (`Największy`), using `data-header-layout`.
 - High contrast: black on white, black instead of navy, darker red `#B0000C`, 2 px frames on cards and chips, darkened hero photos. Aim for 7:1; the active row of the red catalogue index is the known exception (6.1:1).
 - Use semantic headings and landmarks.
+- The PL/EN switch (`SiteLanguageSwitcher`) shows the open language as a filled chip and the other one as a link with its own `lang`/`hreflang`; it keeps the size of the earlier placeholder.
+- English labels in the desktop bar must stay as short as they are: at 1024 and 1280 px there are only about 10 px to spare, which is why the link reads `About`, not `About us`.
 
 ## Product Catalogue Current Decision
 

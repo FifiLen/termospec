@@ -1,0 +1,314 @@
+categories:
+  - number: "01"
+    label: Refrigeration units
+    slug: refrigeration-units
+    description:
+      - "Refrigeration units are intended for industrial refrigeration systems, for central and local air-conditioning systems in deep mines, and for systems that cool air and process media in tunnels. Their function is to provide cooling, either as cold air (working with air-cooling evaporators) or as cold water/glycol (working with water-chilling evaporators). They are supplied integrated with the evaporators or as separate modules that are easier to transport, e.g. in narrow mine roadways or tunnels. The heat removed is transferred to water-cooled condensers (shell-and-tube or plate) or to air-cooled condensers (microchannel or serpentine)."
+      - "TERMOSPEC refrigeration units can operate with a wide range of refrigerants, selected individually to suit the operating conditions and the customer’s requirements."
+      - "TERMOSPEC refrigeration units are available in standard or explosion-protected (ATEX) versions."
+    entries: []
+    groups:
+      - label: Reciprocating-compressor refrigeration units
+        slug: reciprocating-compressor-units
+        description:
+          - "We build refrigeration units with reciprocating compressors in cooling capacities from 100 kW to 800 kW. They usually have four- or two-step capacity control, which allows the operation of the unit to be matched flexibly to changing system loads, and they have an unloaded start system. The compressors are available in semi-hermetic versions, i.e. with an integral motor, and in open-type versions, in which an external motor is coupled to the compressor shaft. Control is based on intrinsically safe or industrial programmable logic controllers (PLCs) from Siemens, Wago or Schneider. Operating parameters can be viewed, recorded and transmitted to the user’s systems, e.g. SCADA. The units are available in both standard and explosion-protected (ATEX) versions."
+        specs:
+          - { label: "Cooling capacity", value: "100–800 kW" }
+          - { label: "Capacity control", value: "usually four- or two-step" }
+          - { label: "Compressors", value: "semi-hermetic or open-type" }
+          - { label: "Control", value: "Siemens, Wago or Schneider controllers, intrinsically safe or industrial" }
+          - { label: "Data transmission", value: "to the user’s systems, e.g. SCADA" }
+          - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+        render:
+          src: /images/products/catalogue-renders/agregaty-sprezarka-tlokowa.jpg
+          alt: Termospec reciprocating-compressor refrigeration unit
+        entries:
+          - { id: reciprocating-ts-150, label: TS-150, kind: model }
+          - { id: reciprocating-ts-200, label: TS-200, kind: model }
+          - { id: reciprocating-ts-250, label: TS-250, kind: model }
+          - { id: reciprocating-ts-300, label: TS-300, kind: model }
+          - { id: reciprocating-ts-350, label: TS-350, kind: model }
+          - { id: reciprocating-ts-400, label: TS-400, kind: model }
+      - label: Screw-compressor refrigeration units
+        slug: screw-compressor-units
+        description:
+          - "We build refrigeration units with screw compressors in cooling capacities from 100 kW to 3000 kW. They have stepped or stepless capacity control, which allows the operation of the unit to be matched flexibly to changing system loads, and they have an unloaded start system. The compressors are available in semi-hermetic versions, i.e. with an integral motor, and in open-type versions, in which an external motor is coupled to the compressor shaft. Control is based on intrinsically safe or industrial programmable logic controllers (PLCs) from Siemens, Wago or Schneider. Operating parameters can be viewed, recorded and transmitted to the user’s systems, e.g. SCADA. The units are available in both standard and explosion-protected (ATEX) versions."
+        specs:
+          - { label: "Cooling capacity", value: "100–3000 kW" }
+          - { label: "Capacity control", value: "stepped or stepless" }
+          - { label: "Compressors", value: "semi-hermetic or open-type" }
+          - { label: "Control", value: "Siemens, Wago or Schneider controllers, intrinsically safe or industrial" }
+          - { label: "Data transmission", value: "to the user’s systems, e.g. SCADA" }
+          - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+        render:
+          src: /images/products/catalogue-renders/agregaty-sprezarka-srubowa.jpg
+          alt: Termospec screw-compressor refrigeration unit
+        entries:
+          - { id: screw-ts-300, label: TS-300, kind: model }
+          - { id: screw-ts-350, label: TS-350, kind: model }
+          - { id: screw-ts-400, label: TS-400, kind: model }
+          - { id: screw-ts-450, label: TS-450, kind: model }
+          - { id: screw-ts-500, label: TS-500, kind: model }
+          - { id: screw-ts-550, label: TS-550, kind: model }
+          - { id: screw-ts-600, label: TS-600, kind: model }
+          - { id: screw-ts-650, label: TS-650, kind: model }
+          - { id: screw-ts-700, label: TS-700, kind: model }
+          - { id: screw-ts-750, label: TS-750, kind: model }
+          - { id: screw-ts-800, label: TS-800, kind: model }
+      - label: Twin-compressor refrigeration units
+        slug: twin-compressor-units
+        description:
+          - "Twin-compressor refrigeration units are intended for systems that require high capacity, flexible control of cooling capacity, high availability and the ability to adapt the operation of the equipment to changing service conditions. They are available with reciprocating or screw compressors, in semi-hermetic and open-type versions. They are suitable both as two independent (separate) cooling units and as units combined in a single circuit. The main feature of twin-compressor refrigeration units is the possibility of saving electricity and water compared with two individual units of the same total cooling capacity. The units are available in both standard and explosion-protected (ATEX) versions."
+        specs:
+          - { label: "Compressors", value: "reciprocating or screw, semi-hermetic or open-type" }
+          - { label: "Arrangement", value: "two independent units or one shared circuit" }
+          - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+        render:
+          src: /images/products/catalogue-renders/agregaty-dwu-sprezarkowe.jpg
+          alt: Termospec twin-compressor refrigeration unit
+        entries:
+          - { id: twin-compressor-ts-500, label: TS-500, kind: model }
+          - { id: twin-compressor-ts-600, label: TS-600, kind: model }
+          - { id: twin-compressor-ts-700, label: TS-700, kind: model }
+      - label: High-capacity refrigeration units
+        slug: high-capacity-units
+        description:
+          - "We design, manufacture and service high-capacity refrigeration units for extensive air-conditioning and air-cooling systems in tunnels and underground mines. The units are offered with cooling capacities of 990 kW, 1200 kW, 2000 kW and 3000 kW and are designed for indirect operation, i.e. with chilled-water air coolers. They are equipped with efficient screw compressors, which provide high cooling capacity, stable operation and the ability to match the output of the system to the current cooling demand. Control is based on intrinsically safe or industrial programmable logic controllers (PLCs) from Siemens, Wago or Schneider. Operating parameters can be viewed, recorded and transmitted to the user’s systems, e.g. SCADA. The units are available in both standard and explosion-protected (ATEX) versions."
+        specs:
+          - { label: "Compressors", value: "screw" }
+          - { label: "Operation", value: "indirect, with chilled-water air coolers" }
+          - { label: "Control", value: "Siemens, Wago or Schneider controllers, intrinsically safe or industrial" }
+          - { label: "Data transmission", value: "to the user’s systems, e.g. SCADA" }
+          - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+        render:
+          src: /images/products/catalogue-renders/agregaty-duzych-mocy.jpg
+          alt: Termospec high-capacity refrigeration unit
+        entries:
+          - { id: high-capacity-ts-990, label: TS-990, kind: model }
+          - { id: high-capacity-ts-1200, label: TS-1200, kind: model }
+          - { id: high-capacity-ts-2000, label: TS-2000, kind: model }
+          - { id: high-capacity-ts-2500, label: TS-2500, kind: model }
+          - { id: high-capacity-ts-3000, label: TS-3000, kind: model }
+      - label: Low-capacity air-conditioning units
+        slug: low-capacity-units
+        description:
+          - "We design, manufacture and service low-capacity air-conditioning units with cooling capacities from 1 to 60 kW. They are intended for local spot cooling of air, for example in underground mine chambers, in the operator cabs of mining machines and in operator cabins at industrial plants, but also in the food industry (storage rooms). Depending on needs and intended use, they are manufactured as stationary or mobile units. The units are available in both standard and explosion-protected (ATEX) versions."
+        specs:
+          - { label: "Cooling capacity", value: "1–60 kW" }
+          - { label: "Unit type", value: "stationary or mobile" }
+          - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+        render:
+          src: /images/products/catalogue-renders/agregaty-malych-mocy.jpg
+          alt: Termospec low-capacity air-conditioning unit
+        entries:
+          - { id: low-capacity-ts1-ts60, label: TS1–TS60 series, kind: series }
+      - label: Mobile refrigeration units
+        slug: mobile-refrigeration-units
+        description:
+          - "TERMOSPEC mobile refrigeration units are available in capacities from 4 to 120 kW. Their characteristic feature is that they are mounted on a wheeled chassis and can be powered either from the mains or independently, from batteries or energy storage units. The units can be supplied in both standard and explosion-protected (ATEX) versions."
+        specs:
+          - { label: "Cooling capacity", value: "4–120 kW" }
+          - { label: "Mounting", value: "on a wheeled chassis" }
+          - { label: "Power supply", value: "mains, batteries or energy storage units" }
+          - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+        render:
+          src: /images/products/catalogue-renders/mobilne-urzadzenia-chlodnicze.jpg
+          alt: Termospec mobile refrigeration unit
+        entries: []
+  - number: "02"
+    label: Air coolers
+    slug: air-coolers
+    description:
+      - "TERMOSPEC air coolers, with cooling capacities from 10 to 500 kW, are intended for cooling relatively large volumes of air (large spaces) in very demanding conditions such as high temperature and humidity and heavy dust. Such locations are most often underground mine workings and road and ventilation tunnels, as well as other spaces located underground or on the surface at mines and industrial plants."
+      - "Air coolers of the CP series (rectangular casing) and the CPO series (oval casing) can work with fans of any make and are designed for chilled-water, glycol and ice slurry (binary ice) systems. The cooling medium is supplied chilled from central or group air-conditioning systems or from indirect-cooling refrigeration units. Air flowing through the heat exchanger gives up heat to the water, which lowers the air temperature and improves climatic conditions at the workplace. The TERMOSPEC range of air coolers is very extensive, from the smallest portable units for small-volume spaces to very large units manufactured as stationary equipment (above 100 kW). All TERMOSPEC air coolers are available in standard and explosion-protected (ATEX) versions."
+    specs:
+      - { label: "Casing", value: "rectangular (CP) or oval (CPO)" }
+      - { label: "Cooling medium", value: "chilled water, glycol or ice slurry (binary ice)" }
+      - { label: "Fans", value: "any make" }
+      - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+    render:
+      src: /images/products/catalogue-renders/chlodnice-powietrza.jpg
+      alt: Termospec air cooler
+    entries:
+      - { id: air-coolers-cpo-30, label: CPO-30, kind: model }
+      - { id: air-coolers-cpo-50, label: CPO-50, kind: model }
+      - { id: air-coolers-cp-250, label: CP-250, kind: model }
+      - { id: air-coolers-cp-300, label: CP-300, kind: model }
+      - { id: air-coolers-cp-400, label: CP-400, kind: model }
+      - { id: air-coolers-cp-500, label: CP-500, kind: model }
+      - id: air-coolers-other-capacities
+        label: Other capacities in the 10–1000 kW range, to individual customer requirements
+        kind: description
+    groups: []
+  - number: "03"
+    label: Spray chambers
+    slug: spray-chambers
+    description:
+      - "Underground, wherever more space can be made available for cooling systems, we recommend specially designed TERMOSPEC spray chambers. Spray chambers work on the same principle as air coolers: warm air flowing through the chambers is cooled by a system that sprays cold water inside the chamber. The cooled air is then directed to the space being cooled, e.g. underground mine workings or other spaces where the temperature has to be lowered."
+      - "Spray chambers are an important alternative to conventional air coolers. In return for accepting a much larger chamber (compared with the largest air coolers available), you get a considerably more efficient cooling system and simpler access and servicing. Spray chambers are designed and manufactured to order, either making use of the existing shape of the mine working or as containerised chambers. The spray chambers we have completed so far have cooling capacities of 1 MW, 1.6 MW and 3 MW, and the solutions we use are covered by patent protection."
+    specs:
+      - { label: "Capacity of completed projects", value: "1 MW, 1.6 MW and 3 MW" }
+      - { label: "Cooling method", value: "cold-water spraying" }
+      - { label: "Configuration", value: "in an existing mine working or containerised" }
+      - { label: "Manufacture", value: "to order" }
+      - { label: "Protection", value: "solutions covered by patent protection" }
+    render:
+      src: /images/products/catalogue-renders/komory-zraszania.jpg
+      alt: Termospec spray chambers in an underground mine working with a cold-water system and refrigeration units
+    entries: []
+    groups: []
+  - number: "04"
+    label: Heat exchangers
+    slug: heat-exchangers
+    render:
+      src: /images/products/catalogue-renders/wymienniki-ciepla-rdzen-rurowy.jpg
+      alt: Termospec industrial heat exchanger with the tube bundle visible
+    entries: []
+    groups: []
+  - number: "05"
+    label: Evaporators
+    slug: evaporators
+    description:
+      - "TERMOSPEC manufactures and supplies evaporators for industrial air-conditioning systems used in industrial facilities and underground mines. Air-cooling evaporators (direct cooling) and water-chilling evaporators (indirect cooling) are the components in which the temperature of the incoming medium (air, water, glycol) is lowered. The medium is then directed to the areas where the temperature has to be reduced. Evaporators are an essential part of the cooling cycle and work directly with refrigeration units. All TERMOSPEC evaporators are available in both standard and explosion-protected (ATEX) versions."
+    entries: []
+    groups:
+      - number: 05A
+        label: Air-cooling evaporators
+        slug: air-cooling-evaporators
+        description:
+          - "Direct-cooling evaporators are intended for cooling air directly. Heat is exchanged between the air flowing through the evaporator and the refrigerant, which lowers the temperature of the air. The cooled air is then directed straight to the space being cooled, for example to underground mine workings or other spaces where the temperature has to be lowered."
+        specs:
+          - { label: "Operation", value: "direct" }
+          - { label: "Cooled medium", value: "air" }
+          - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+        render:
+          src: /images/products/catalogue-renders/parowniki-powietrza.jpg
+          alt: Termospec air-cooling evaporator for direct cooling
+        entries:
+          - { id: air-cooling-evaporators-ts-pb, label: TS-150/PB – TS/PB-900 series, kind: series }
+      - number: 05B
+        label: Water-chilling evaporators
+        slug: water-chilling-evaporators
+        description:
+          - "Indirect-cooling evaporators are intended for cooling water or glycol that flows through them. Heat is exchanged between the medium flowing through the evaporator, e.g. water, and the refrigerant, which lowers the temperature of the medium. The chilled water is then pumped to air coolers, where it cools the air flowing through them. The cooled air is directed to the space being cooled, e.g. to underground mine workings or other spaces where the temperature has to be lowered."
+          - "Water chilled in the evaporator makes it possible to “transport the cooling” over a much greater distance than in systems with direct-cooling evaporators, which in turn allows many points of use to be supplied from a single location."
+        specs:
+          - { label: "Operation", value: "indirect" }
+          - { label: "Cooled medium", value: "water or glycol" }
+          - { label: "Cooling distribution", value: "many points of use supplied from a single location" }
+          - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+        render:
+          src: /images/products/catalogue-renders/parowniki-wodne.jpg
+          alt: Termospec water-chilling evaporator
+        entries:
+          - { id: water-chilling-evaporators-ts-pp, label: TS-150/PP – TS/PP-900 series, kind: series }
+  - number: "06"
+    label: Evaporative water coolers
+    slug: evaporative-water-coolers
+    description:
+      - "TERMOSPEC also designs and manufactures evaporative water coolers, which are intended for removing the heat generated by the refrigeration process. This heat is taken from the condensers of refrigeration units operating in closed circuits. Evaporative water coolers are particularly useful in mine air-conditioning systems, in places where it is not possible to supply and use enough service water to cool the condensers directly."
+      - "Evaporative water coolers transfer heat from the water circuit to the air by making use of water evaporation. Recirculated water is sprayed over the heat exchanger through which the warm water flows, and the air flow forced by a fan intensifies the heat exchange. Some of the water evaporates, taking heat from the medium being cooled. The remaining heat is discharged to the atmosphere with the air stream. In mine applications, the heat is discharged into the return air stream, which the mine ventilation system removes from the underground workings. This makes evaporative water coolers an alternative to systems that use service water as the condenser cooling medium. All TERMOSPEC evaporative water coolers are available in both standard and explosion-protected (ATEX) versions."
+    specs:
+      - { label: "Purpose", value: "removing heat from refrigeration unit condensers" }
+      - { label: "Operating principle", value: "water evaporation with forced air flow" }
+      - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+    render:
+      src: /images/products/catalogue-renders/chlodnice-wyparne-wody.jpg
+      alt: Termospec evaporative water cooler
+    entries:
+      - { id: evaporative-water-coolers-cww-200, label: CWW-200, kind: model }
+      - { id: evaporative-water-coolers-cww-300, label: CWW-300, kind: model }
+      - { id: evaporative-water-coolers-cww-450, label: CWW-450, kind: model }
+      - id: evaporative-water-coolers-other-capacities
+        label: Other capacities in the 100–1000 kW range, to individual customer requirements
+        kind: description
+    groups: []
+  - number: "07"
+    label: Pressure reduction systems
+    slug: pressure-reduction-systems
+    description:
+      - "Drawing on 30 years of experience in designing and working with high-pressure systems up to 160 bar, TERMOSPEC offers comprehensive solutions for reducing water pressure in pipeline systems and networks. The systems we manufacture are intended for pipelines with diameters from DN50 to DN250 (350) and use pressure-reducing valves with a fixed or variable pressure reduction ratio of up to 4:1. The range is completed by a full set of equipment for pressure reduction points and stations, including safety valves, butterfly valves and continuously adjustable pressure regulators for the range from 4 to 25 bar. Thanks to many years of experience, we provide proven, reliable solutions matched to the requirements of the system, which guarantee safe and stable operation of water supply systems."
+    specs:
+      - { label: "Pressure", value: "up to 160 bar" }
+      - { label: "Pipeline diameters", value: "DN50–DN250 (350)" }
+      - { label: "Reduction ratio", value: "fixed or variable, up to 4:1" }
+      - { label: "Continuously adjustable pressure", value: "4–25 bar" }
+    render:
+      src: /images/products/catalogue-renders/systemy-redukcji-cisnienia.jpg
+      alt: Termospec water pressure reduction station in an underground mine working
+    entries:
+      - { id: pressure-reduction-systems-valves, label: Pressure-reducing valves for low and high pressure, kind: description }
+      - { id: pressure-reduction-systems-stations, label: Pressure reduction stations, kind: description }
+      - { id: pressure-reduction-systems-pipe-feeder, label: Three-chamber pipe feeder (6–35 MW), kind: description }
+    groups: []
+  - number: "08"
+    label: Pressure vessels
+    slug: pressure-vessels
+    description:
+      - "TERMOSPEC designs and manufactures pressure equipment for industrial refrigeration, air-conditioning and process systems. The range consists primarily of shell-and-tube condensers and shell-and-tube heat exchangers, made to suit individual technical requirements and the operating parameters of the system."
+      - "The equipment is used in refrigeration units and in various types of heat exchange systems in which heat has to be transferred between two media. The shell-and-tube design provides suitable heat exchange conditions and allows the equipment to be matched to the required capacity and working pressure."
+      - "Depending on its intended use, the equipment is designed to work with various refrigerants, water and other media (clean and contaminated) used in industrial systems. All TERMOSPEC pressure vessels are available in both standard and explosion-protected (ATEX) versions."
+    specs:
+      - { label: "Design", value: "shell-and-tube" }
+      - { label: "Media", value: "refrigerants, water and other media" }
+      - { label: "Applications", value: "refrigeration units and heat exchange systems" }
+      - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+    render:
+      src: /images/products/catalogue-renders/wymienniki-ciepla.jpg
+      alt: Termospec heat exchangers in the pressure vessels category
+    entries:
+      - { id: pressure-vessels-condensers, label: Condensers with capacities of 10–4000 kW, kind: description }
+      - id: pressure-vessels-evaporators
+        label: Evaporators – see category 05
+        kind: description
+        targetSlug: evaporators
+      - id: pressure-vessels-heat-exchangers
+        label: Heat exchangers – see category 04
+        kind: description
+        targetSlug: heat-exchangers
+    groups: []
+  - number: "09"
+    label: Control systems
+    slug: control-systems
+    description:
+      - "TERMOSPEC designs and implements control systems and control cabinets for refrigeration and air-conditioning equipment and for complete refrigeration systems used in underground mines and large industrial installations. The solutions offered cover both the control of individual devices and comprehensive automation systems that supervise the operation of extensive refrigeration systems: refrigeration units, pumps, frequency inverters, fans, solenoid valves, etc."
+      - "We build control systems in standard versions and in versions for potentially explosive atmospheres (ATEX). Standard systems are based on industrial programmable logic controllers (e.g. Siemens, Wago, Schneider), while explosion-protected systems are usually our own solutions, adapted to the particular area and the type of hazards present."
+      - "Depending on the user’s requirements, operating parameters can be monitored both underground and on the surface. The software provides system access control, recording and review of operating parameters, and generation of data printouts and charts showing how the equipment has been running."
+    specs:
+      - { label: "Scope", value: "individual devices or complete systems" }
+      - { label: "Controllers", value: "industrial, e.g. Siemens, Wago, Schneider" }
+      - { label: "Monitoring", value: "underground and on the surface" }
+      - { label: "Software", value: "access control, parameter recording, printouts and charts" }
+      - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+    render:
+      src: /images/products/catalogue-renders/systemy-sterownicze.jpg
+      alt: Termospec control system
+    entries: []
+    groups: []
+  - number: "10"
+    label: Fans
+    slug: fans
+    description:
+      - "TERMOSPEC offers axial fans for forcing air flow in refrigeration and ventilation systems. The fans we manufacture are used in industrial plants and in surface and underground mines. The range covers fans with diameters from 250 to 800 mm and a variety of air flow and total pressure ratings. Depending on the model, the fans achieve an air flow from 0.7 to 9 m³/s and a total pressure from 140 to 900 Pa. Our fans are fitted with electric motors rated from 0.75 to 11 kW. The available supply voltages are 400, 500, 660, 1000 or 1140 V, and the fans can be adapted for operation at 50 or 60 Hz."
+      - "The wide range of sizes and technical parameters makes it possible to select a fan for the required air flow and system resistance. The design of the fans and their specification can also be adapted to individual customer requirements. All TERMOSPEC fans are available in both standard and explosion-protected (ATEX) versions."
+    specs:
+      - { label: "Type", value: "axial" }
+      - { label: "Diameters", value: "250–800 mm" }
+      - { label: "Air flow", value: "0.7–9 m³/s" }
+      - { label: "Total pressure", value: "140–900 Pa" }
+      - { label: "Motor power", value: "0.75–11 kW" }
+      - { label: "Power supply", value: "400, 500, 660, 1000 or 1140 V, 50 or 60 Hz" }
+      - { label: "Version", value: "standard or explosion-protected (ATEX)" }
+    render:
+      src: /images/products/catalogue-renders/wentylatory.jpg
+      alt: Termospec industrial fan
+    entries: []
+    groups: []
+  - number: "11"
+    label: Other
+    slug: other
+    entries:
+      - { id: other-air-conditioning-points, label: Air-conditioning points / chilled-water manifolds, kind: description }
+      - { id: other-ventilation-stoppings, label: Ventilation stoppings, kind: description }
+      - { id: other-hydrogen-sulphide-reduction, label: Hydrogen sulphide reduction systems, kind: description }
+    groups: []

@@ -4,19 +4,19 @@
   "sourceLocale": "pl",
   "locale": "en",
   "sourceRevision": "v1-a25f9368",
-  "status": "draft",
+  "status": "published",
   "content": {
     "title": "TS-150",
-    "category": "Refrigeration units with reciprocating compressor",
-    "lead": "Local refrigeration unit for air conditioning of development headings, roadways, crosscuts and longwall faces.",
-    "shortDescription": "Unit designed for direct air cooling in underground mine workings.",
+    "category": "Reciprocating-compressor refrigeration units",
+    "lead": "Local refrigeration unit for the air conditioning of development headings, roadways, crosscuts and longwall faces.",
+    "shortDescription": "Unit designed for direct cooling of air in underground mine workings.",
     "seo": {
       "title": "TS-150 | Termospec",
       "description": "TS-150 refrigeration unit for cooling air in underground mine workings."
     },
     "specs": [
       {
-        "label": "Power range",
+        "label": "Capacity range",
         "value": "150–450 kW"
       },
       {
@@ -37,41 +37,41 @@
       "Underground hard coal mines"
     ],
     "components": [
-      "Machinery unit with compressor, motor and condenser",
-      "Evaporator serving as an air cooler",
+      "Condensing unit with compressor, motor and condenser",
+      "Evaporator acting as an air cooler",
       "Condenser cooling water circuit"
     ],
     "features": [
-      "Direct air cooling at the evaporator",
+      "Direct cooling of air at the evaporator",
       "Operation with chlorine-free HFC refrigerants",
-      "Option to operate with an open or closed condenser cooling system",
-      "Suitable for use in explosion-hazardous mine workings"
+      "Can operate with an open or closed condenser cooling circuit",
+      "For use in mine workings with a potentially explosive atmosphere"
     ],
     "relatedProducts": [],
     "serviceScope": [
-      "Selection of cooling capacity and unit configuration according to mine working conditions",
-      "Manufacturing and preparation of the unit for operation in demanding mining environments",
-      "Commissioning support and integration with the condenser cooling circuit",
-      "Service, inspections and upgrades of refrigeration system components"
+      "Selection of cooling capacity and unit configuration to suit the conditions in the mine working",
+      "Manufacture and preparation of the unit for operation in a demanding mining environment",
+      "Support with commissioning and integration with the condenser cooling circuit",
+      "Servicing, technical inspections and upgrades of refrigeration system components"
     ],
     "sections": [
       {
-        "title": "Application",
-        "body": "In underground hard coal mines, local refrigeration units are used for air conditioning of development headings, driven roadways, crosscuts and longwall faces.",
+        "title": "Applications",
+        "body": "In underground hard coal mines, local refrigeration units are used for the air conditioning of development headings, roadways being driven, crosscuts and longwall faces.",
         "items": []
       },
       {
         "title": "Operating principle",
-        "body": "The evaporator is used for direct air cooling as an air cooler. Air flowing through the evaporator at a temperature above 26 °C is cooled by 10–14 °C.",
+        "body": "The evaporator is used to cool the air directly, acting as an air cooler. Air at a temperature above 26 °C flowing through the evaporator is cooled by 10–14 °C.",
         "items": []
       },
       {
         "title": "Cooling circuit",
-        "body": "Warm water from the condenser cooling circuit is cooled in evaporative water coolers. A system for direct condenser cooling with process water may also be used.",
+        "body": "Warm water from the condenser cooling circuit is cooled in evaporative water coolers. A system in which the condenser is cooled directly with service water can also be used.",
         "items": []
       }
     ],
-    "imageAlt": "Illustrative render of a Termospec refrigeration unit with a reciprocating compressor",
+    "imageAlt": "Illustrative render of a Termospec reciprocating-compressor refrigeration unit",
     "headerSketch": {
       "alt": "Illustrative line diagram of the refrigeration unit"
     },

@@ -287,6 +287,9 @@ export const validateProductTranslationPackage = (
 export const mergeProductTranslation = (
   sourceInput: unknown,
   recordInput: unknown,
+  // The public site accepts a Polish record edited after the translation, as long as
+  // its structure and figures still match.
+  { allowNewerSource = false } = {},
 ): ProductData => {
   const sourceProduct = productSchema.parse(sourceInput);
   const record = productTranslationRecordSchema.parse(recordInput);
@@ -296,7 +299,7 @@ export const mergeProductTranslation = (
     errors.push("Tłumaczenie nie odpowiada wybranemu produktowi źródłowemu.");
   }
 
-  if (record.sourceRevision !== createProductSourceRevision(sourceProduct)) {
+  if (!allowNewerSource && record.sourceRevision !== createProductSourceRevision(sourceProduct)) {
     errors.push("Tłumaczenie powstało dla innej wersji polskiego produktu.");
   }
 

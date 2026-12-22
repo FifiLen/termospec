@@ -1,5 +1,1 @@
-import { queryCollection } from "@nuxt/content/server";
-
-export default defineEventHandler(async (event) => {
-  return queryCollection(event, "catalogue").first();
-});
+export default defineEventHandler((event) => findCatalogue(event, contentLocale(event)));

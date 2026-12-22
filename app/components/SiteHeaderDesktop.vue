@@ -23,6 +23,7 @@ const emit = defineEmits<{
 }>();
 
 const route = useRoute();
+const { t, links } = useSiteLocale();
 const { open: isSearchOpen } = useContentSearch();
 // The pointer closes the panel on every other item of the bar. Focus does not: the panel
 // follows the whole bar in tab order, so closing it there would cut off keyboard users.
@@ -52,22 +53,22 @@ watch(() => route.fullPath, () => {
   >
     <div class="grid min-h-[var(--site-header-bar)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-full bg-white px-[clamp(1rem,1.6vw,1.9rem)] xl:gap-7 shadow-[0_16px_50px_rgb(10_24_71_/_0.08)]">
       <!-- Not draggable: a slight mouse move during the click would start a drag and lose the click. -->
-      <NuxtLink to="/" aria-label="Termospec, strona główna" draggable="false" class="inline-flex min-h-11 items-center xl:pe-2" @mouseenter="openMenu = null">
+      <NuxtLink :to="links.home" :aria-label="t.common.homeLink" draggable="false" class="inline-flex min-h-11 items-center xl:pe-2" @mouseenter="openMenu = null">
         <img src="/images/brand/termospec-logo.svg" draggable="false" alt="Termospec" width="275" height="40" class="h-auto w-[clamp(8.5rem,12vw,14.5rem)]">
       </NuxtLink>
 
-      <nav class="flex items-center gap-[clamp(0rem,4vw-2.25rem,0.9rem)] xl:gap-[clamp(0rem,1.1vw,1.4rem)] xl:ps-[clamp(0rem,30vw-23.25rem,1rem)]" aria-label="Główna nawigacja">
+      <nav class="flex items-center gap-[clamp(0rem,4vw-2.25rem,0.9rem)] xl:gap-[clamp(0rem,1.1vw,1.4rem)] xl:ps-[clamp(0rem,30vw-23.25rem,1rem)]" :aria-label="t.header.navigation">
         <NuxtLink
-          to="/o-firmie"
-          :class="[navLinkClass, route.path === '/o-firmie' ? 'text-brand' : 'text-heading hover:text-brand']"
+          :to="links.about"
+          :class="[navLinkClass, route.path === links.about ? 'text-brand' : 'text-heading hover:text-brand']"
           @mouseenter="openMenu = null"
         >
-          O&nbsp;firmie
+          {{ t.header.about }}
         </NuxtLink>
 
         <NuxtLink
-          to="/produkty"
-          :class="[navLinkClass, openMenu === 'products' || route.path.startsWith('/produkty') ? 'text-brand' : 'text-heading hover:text-brand']"
+          :to="links.products"
+          :class="[navLinkClass, openMenu === 'products' || route.path.startsWith(links.products) ? 'text-brand' : 'text-heading hover:text-brand']"
           :aria-expanded="openMenu === 'products'"
           aria-haspopup="true"
           aria-controls="desktop-products-menu"
@@ -76,12 +77,12 @@ watch(() => route.fullPath, () => {
           @focus="openMenu = 'products'"
           @click="openMenu = null"
         >
-          Produkty
+          {{ t.header.products }}
         </NuxtLink>
 
         <NuxtLink
-          to="/uslugi"
-          :class="[navLinkClass, openMenu === 'services' || route.path.startsWith('/uslugi') ? 'text-brand' : 'text-heading hover:text-brand']"
+          :to="links.services"
+          :class="[navLinkClass, openMenu === 'services' || route.path.startsWith(links.services) ? 'text-brand' : 'text-heading hover:text-brand']"
           :aria-expanded="openMenu === 'services'"
           aria-haspopup="true"
           aria-controls="desktop-services-menu"
@@ -89,23 +90,23 @@ watch(() => route.fullPath, () => {
           @focus="openMenu = 'services'"
           @click="openMenu = null"
         >
-          Usługi
+          {{ t.header.services }}
         </NuxtLink>
 
         <NuxtLink
-          to="/#kontakt"
+          :to="links.contact"
           :class="[navLinkClass, 'text-heading hover:text-brand']"
           @mouseenter="openMenu = null"
         >
-          Kontakt
+          {{ t.header.contact }}
         </NuxtLink>
 
         <NuxtLink
-          to="/koncesja"
-          :class="[navLinkClass, route.path === '/koncesja' ? 'text-brand' : 'text-heading hover:text-brand']"
+          :to="links.concession"
+          :class="[navLinkClass, route.path === links.concession ? 'text-brand' : 'text-heading hover:text-brand']"
           @mouseenter="openMenu = null"
         >
-          Koncesja
+          {{ t.header.concession }}
         </NuxtLink>
       </nav>
 
@@ -128,24 +129,21 @@ watch(() => route.fullPath, () => {
             <circle cx="11" cy="11" r="7" />
             <path d="m20 20-4-4" />
           </svg>
-          <span class="sr-only xl:not-sr-only">szukaj</span>
+          <span class="sr-only xl:not-sr-only">{{ t.header.search }}</span>
         </button>
 
-        <div class="flex min-h-11 items-center rounded-full bg-chip p-1 text-xs font-medium">
-          <button type="button" class="grid min-h-9 min-w-10 place-items-center rounded-full bg-ink px-3 text-white" aria-pressed="true">PL</button>
-          <button type="button" class="grid min-h-9 min-w-10 cursor-not-allowed place-items-center rounded-full px-3 text-ink/42" aria-pressed="false" disabled title="Wersja angielska w przygotowaniu">EN</button>
-        </div>
+        <SiteLanguageSwitcher />
 
         <button
           type="button"
           data-accessibility-trigger
           class="grid size-11 shrink-0 place-items-center rounded-full transition-colors"
           :class="props.accessibilityOpen ? 'bg-ink text-white' : 'bg-chip text-ink hover:bg-field hover:text-brand'"
-          aria-label="Ustawienia dostępności"
+          :aria-label="t.common.accessibilitySettings"
           aria-haspopup="dialog"
           aria-controls="accessibility-panel"
           :aria-expanded="props.accessibilityOpen"
-          title="Ustawienia dostępności"
+          :title="t.common.accessibilitySettings"
           @click="emit('toggleAccessibility')"
         >
           <svg
@@ -165,11 +163,11 @@ watch(() => route.fullPath, () => {
         </button>
 
         <NuxtLink
-          to="/dofinansowania"
-          aria-label="Dofinansowanie ze środków Unii Europejskiej"
+          :to="links.funding"
+          :aria-label="t.common.fundingLink"
           class="ms-1 inline-flex min-h-11 shrink-0 items-center transition-opacity hover:opacity-75 xl:ms-2"
         >
-          <NuxtImg src="/images/brand/dofinansowane-przez-ue.png" alt="Dofinansowane przez Unię Europejską" width="423" height="93" class="h-auto w-[clamp(8.25rem,13vw,13.5rem)]" />
+          <NuxtImg src="/images/brand/dofinansowane-przez-ue.png" :alt="t.common.fundingLogoAlt" width="423" height="93" class="h-auto w-[clamp(8.25rem,13vw,13.5rem)]" />
         </NuxtLink>
       </div>
     </div>

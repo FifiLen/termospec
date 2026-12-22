@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { accessibilityPreferencesEvent } from "~/composables/useAccessibilityPreferences";
 import type { HomeHeroFact, HomeHeroSlide } from "~~/types/home";
 
+const { t } = useSiteLocale();
 const props = withDefaults(defineProps<{
   slides: HomeHeroSlide[];
   // Fallback facts for slides without their own (the first three company figures).
@@ -467,8 +468,8 @@ onUnmounted(() => {
 <template>
   <section
     ref="heroRoot"
-    aria-label="Najważniejsze obszary działalności Termospec"
-    aria-roledescription="karuzela"
+    :aria-label="t.home.hero.label"
+    :aria-roledescription="t.home.hero.role"
     class="relative isolate overflow-hidden bg-ink text-white"
     @mouseenter="pauseAutoplay"
     @mouseleave="resumeAutoplay"
@@ -641,12 +642,12 @@ onUnmounted(() => {
               {{ String(activeIndex + 1).padStart(2, '0') }}<span class="text-white/55"> / {{ String(props.slides.length).padStart(2, '0') }}</span>
             </span>
 
-            <div class="hidden items-center gap-[clamp(0rem,0.4vw,0.5rem)] sm:flex" aria-label="Wybierz slajd">
+            <div class="hidden items-center gap-[clamp(0rem,0.4vw,0.5rem)] sm:flex" :aria-label="t.home.hero.choose">
               <button
                 v-for="(_slide, index) in props.slides"
                 :key="`selector-${index}`"
                 type="button"
-                :aria-label="`Pokaż slajd ${index + 1}`"
+                :aria-label="t.home.hero.show(index + 1)"
                 :aria-current="activeIndex === index ? 'true' : undefined"
                 class="grid size-[clamp(2.75rem,2.75vw,3.3rem)] place-items-center rounded-full text-[clamp(0.8rem,0.85vw,1rem)] font-medium tabular-nums transition-colors"
                 :class="
@@ -665,7 +666,7 @@ onUnmounted(() => {
             <div class="flex items-center gap-[clamp(0.5rem,1vw,1.2rem)]">
               <button
                 type="button"
-                aria-label="Poprzedni slajd"
+                :aria-label="t.home.hero.previous"
                 class="grid size-[clamp(2.75rem,2.65vw,3.2rem)] place-items-center rounded-full text-lg text-white transition-colors hover:bg-white hover:text-ink"
                 @click="showPreviousSlide"
               >
@@ -673,7 +674,7 @@ onUnmounted(() => {
               </button>
               <button
                 type="button"
-                aria-label="Następny slajd"
+                :aria-label="t.home.hero.next"
                 class="grid size-[clamp(2.75rem,2.65vw,3.2rem)] place-items-center rounded-full bg-brand text-lg text-white transition-colors hover:bg-white hover:text-brand"
                 @click="showNextSlide"
               >
@@ -686,7 +687,7 @@ onUnmounted(() => {
     </div>
 
     <p class="sr-only" aria-live="polite">
-      Slajd {{ activeIndex + 1 }} z {{ props.slides.length }}:
+      {{ t.home.hero.status(activeIndex + 1, props.slides.length) }}
       {{ props.slides[activeIndex]?.title }}
     </p>
   </section>

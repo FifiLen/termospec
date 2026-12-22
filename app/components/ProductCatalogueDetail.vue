@@ -9,57 +9,10 @@ const props = defineProps<{
   locale?: "pl" | "en";
 }>();
 
-const labels = computed(() => {
-  if (props.locale === "en") {
-    return {
-      applications: "Applications",
-      features: "Product features",
-      components: "Product components",
-      relatedProducts: "Related products",
-      serviceScope: "Support scope",
-      draft: "Draft",
-      specs: "Parameters",
-      technicalData: "Technical data",
-      parameter: "Parameter",
-      value: "Value",
-      unit: "Unit",
-      technicalNotes: "Technical data notes",
-      documents: "Downloads",
-      applicationAreas: "Application areas",
-      technicalDescription: "How the product works",
-      productScope: "Product scope",
-      gallery: "Product in its working environment",
-      projects: "Related applications",
-      inquiryTitle: "Ask about",
-      inquiryBody: "Describe the site and operating conditions in an e-mail or give us a call.",
-      inquiry: "Send an inquiry",
-    };
-  }
-
-  return withPolishTypography({
-    applications: "Zastosowanie",
-    features: "Cechy urządzenia",
-    components: "Elementy urządzenia",
-    relatedProducts: "Urządzenia powiązane",
-    serviceScope: "Zakres wsparcia",
-    draft: "Szkic",
-    specs: "Parametry",
-    technicalData: "Dane techniczne",
-    parameter: "Parametr",
-    value: "Wartość",
-    unit: "Jednostka",
-    technicalNotes: "Uwagi do danych technicznych",
-    documents: "Dokumenty do pobrania",
-    applicationAreas: "Obszary zastosowania",
-    technicalDescription: "Jak działa urządzenie",
-    productScope: "Zakres produktu",
-    gallery: "Urządzenie w środowisku pracy",
-    projects: "Powiązane zastosowania",
-    inquiryTitle: "Zapytaj o",
-    inquiryBody: "Opisz obiekt i warunki pracy urządzenia w wiadomości e-mail lub zadzwoń do nas.",
-    inquiry: "wyślij zapytanie",
-  });
-});
+const { locale, links } = useSiteLocale();
+// The Studio translation preview shows an English sheet on a Polish page.
+const activeLocale = computed(() => props.locale ?? locale.value);
+const labels = computed(() => siteMessages[activeLocale.value].product);
 
 const intro = computed(() => {
   return props.product.shortDescription || props.product.lead;
@@ -419,18 +372,18 @@ const hasProductScope = computed(() => {
 
       <section
         class="mt-12 flex flex-col gap-6 rounded-box bg-ink px-6 py-8 text-white md:flex-row md:items-center md:justify-between md:px-8 lg:mt-16 lg:px-10"
-        :aria-label="`${labels.inquiryTitle} ${props.product.title}`"
+        :aria-label="`${labels.enquiryTitle} ${props.product.title}`"
       >
         <div>
           <h4 class="design-subheading text-white">
-            {{ labels.inquiryTitle }}&nbsp;{{ props.product.title }}
+            {{ labels.enquiryTitle }}&nbsp;{{ props.product.title }}
           </h4>
           <p class="mt-2 text-base leading-7 text-white/80">
-            {{ labels.inquiryBody }}
+            {{ labels.enquiryBody }}
           </p>
         </div>
-        <NuxtLink to="/#kontakt" class="design-button shrink-0 self-start bg-brand text-white hover:bg-white hover:text-brand md:self-auto">
-          {{ labels.inquiry }} <span aria-hidden="true">→</span>
+        <NuxtLink :to="links.contact" class="design-button shrink-0 self-start bg-brand text-white hover:bg-white hover:text-brand md:self-auto">
+          {{ siteMessages[activeLocale].common.sendEnquiry }} <span aria-hidden="true">→</span>
         </NuxtLink>
       </section>
     </div>

@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { pl } from '@nuxt/ui/locale'
+import { en_gb, pl } from '@nuxt/ui/locale'
 
-const locale = shallowRef(pl)
+const { locale } = useSiteLocale()
+const uiLocale = computed(() => locale.value === 'en' ? en_gb : pl)
 
-provide(Symbol.for('nuxt-ui.locale-context'), locale)
+provide(Symbol.for('nuxt-ui.locale-context'), uiLocale)
 </script>
 
 <template>
