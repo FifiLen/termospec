@@ -25,9 +25,6 @@ const repairFeatures = computed(() => repairService.value?.sections.slice(1) ?? 
 const metalPoints = computed(() => metalService.value?.sections[0]?.points ?? []);
 
 const serviceNumber = (index: number) => String(index + 1).padStart(2, "0");
-const sectionNumber = (slug: string) => {
-  return serviceNumber(services.value.findIndex((service) => service.slug === slug));
-};
 
 await usePageSeo("uslugi");
 </script>
@@ -39,15 +36,12 @@ await usePageSeo("uslugi");
       class="pb-[clamp(3rem,3.4vw,4.1rem)] pt-[calc(var(--site-header-height)+clamp(3rem,5vw,6rem))]"
     >
       <div class="design-shell">
-        <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-end lg:gap-0">
-          <div>
-            <SectionEyebrow label="Zakres usług" />
-            <h1 id="services-title" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)]">
-              Usługi
-            </h1>
-          </div>
+        <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-start lg:gap-0">
+          <h1 id="services-title" class="design-heading">
+            Usługi
+          </h1>
 
-          <p class="design-lead max-w-[44rem] lg:pb-[clamp(0.25rem,0.6vw,0.75rem)]">
+          <p class="design-lead max-w-[44rem] lg:pt-[clamp(0.5rem,0.9vw,1.1rem)]">
             Poza działalnością stricte produkcyjną oferujemy szeroki zakres usług – od projektowania i&nbsp;modernizacji instalacji, poprzez montaż i&nbsp;uruchomienie urządzeń, aż po ich regularny serwis, konserwację oraz remonty.
           </p>
         </div>
@@ -57,7 +51,7 @@ await usePageSeo("uslugi");
             <li v-for="(service, index) in services" :key="service.slug">
               <a
                 :href="`#${service.slug}`"
-                class="group flex h-full min-h-[clamp(11rem,13vw,15.5rem)] flex-col rounded-[clamp(1.5rem,2.1vw,2.5rem)] p-[clamp(1.5rem,2vw,2.4rem)] transition-colors"
+                class="group flex h-full min-h-[clamp(11rem,13vw,15.5rem)] flex-col rounded-box p-[clamp(1.5rem,2vw,2.4rem)] transition-colors"
                 :class="service.slug === 'serwis-24-7' ? 'bg-ink text-white hover:bg-brand' : 'bg-white text-heading hover:bg-ink hover:text-white'"
               >
                 <span class="text-[clamp(1rem,1.15vw,1.38rem)] font-semibold leading-none" :class="service.slug === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">
@@ -82,8 +76,7 @@ await usePageSeo("uslugi");
       :aria-labelledby="`${designService.slug}-title`"
     >
       <div class="design-shell">
-        <SectionEyebrow :label="sectionNumber(designService.slug)" />
-        <h2 :id="`${designService.slug}-title`" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)] max-w-[22ch]">
+        <h2 :id="`${designService.slug}-title`" class="design-heading max-w-[22ch]">
           {{ designService.label }}
         </h2>
 
@@ -109,7 +102,7 @@ await usePageSeo("uslugi");
               height="900"
               loading="lazy"
               decoding="async"
-              class="mt-[clamp(2.5rem,3.5vw,4.2rem)] aspect-[1.85/1] w-full rounded-[clamp(1.25rem,2.35vw,2.8rem)] object-cover"
+              class="mt-[clamp(2.5rem,3.5vw,4.2rem)] aspect-[1.85/1] w-full rounded-card object-cover"
             />
           </div>
 
@@ -117,7 +110,7 @@ await usePageSeo("uslugi");
             <article
               v-for="feature in designFeatures"
               :key="feature.title"
-              class="rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-surface p-[clamp(1.75rem,3vw,3.6rem)]"
+              class="rounded-card bg-surface p-[clamp(1.75rem,3vw,3.6rem)]"
             >
               <h3 class="design-subheading">{{ feature.title }}</h3>
               <div class="my-[clamp(1.25rem,1.6vw,1.9rem)] h-0.5 bg-line" />
@@ -126,7 +119,7 @@ await usePageSeo("uslugi");
               </p>
             </article>
 
-            <article v-if="designService.cta" class="rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-ink p-[clamp(1.75rem,3vw,3.6rem)] text-white">
+            <article v-if="designService.cta" class="rounded-card bg-ink p-[clamp(1.75rem,3vw,3.6rem)] text-white">
               <p class="text-[clamp(1.05rem,1.31vw,1.57rem)] font-semibold leading-[1.5]">
                 {{ designService.cta }}
               </p>
@@ -147,12 +140,8 @@ await usePageSeo("uslugi");
       :aria-labelledby="`${emergencyService.slug}-title`"
     >
       <div class="design-shell">
-        <div class="rounded-[clamp(1.75rem,3.1vw,3.75rem)] bg-ink px-[clamp(1.5rem,3.85vw,4.6rem)] py-[clamp(2.5rem,4.6vw,5.5rem)] text-white">
-          <p class="flex items-center gap-5 text-[clamp(0.8rem,0.92vw,1.1rem)] font-medium uppercase leading-none tracking-[0.24em] text-white/70">
-            <span aria-hidden="true" class="h-0.5 w-16 shrink-0 bg-brand lg:w-24" />
-            {{ sectionNumber(emergencyService.slug) }}
-          </p>
-          <h2 :id="`${emergencyService.slug}-title`" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)] text-white">
+        <div class="rounded-card bg-ink px-[clamp(1.5rem,3.85vw,4.6rem)] py-[clamp(2.5rem,4.6vw,5.5rem)] text-white">
+          <h2 :id="`${emergencyService.slug}-title`" class="design-heading text-white">
             {{ emergencyService.label }}
           </h2>
 
@@ -213,8 +202,7 @@ await usePageSeo("uslugi");
       :aria-labelledby="`${repairService.slug}-title`"
     >
       <div class="design-shell">
-        <SectionEyebrow :label="sectionNumber(repairService.slug)" />
-        <h2 :id="`${repairService.slug}-title`" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)] max-w-[22ch]">
+        <h2 :id="`${repairService.slug}-title`" class="design-heading max-w-[22ch]">
           {{ repairService.label }}
         </h2>
 
@@ -226,7 +214,7 @@ await usePageSeo("uslugi");
               </p>
             </div>
 
-            <article class="mt-[clamp(2rem,3vw,3.6rem)] rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-surface p-[clamp(1.75rem,3vw,3.6rem)]">
+            <article class="mt-[clamp(2rem,3vw,3.6rem)] rounded-card bg-surface p-[clamp(1.75rem,3vw,3.6rem)]">
               <h3 class="design-subheading">{{ repairPrimary?.title }}</h3>
               <p class="design-body mt-2">W&nbsp;ramach usług wykonujemy m.in.:</p>
               <div class="my-[clamp(1.25rem,1.6vw,1.9rem)] h-0.5 bg-line" />
@@ -238,7 +226,7 @@ await usePageSeo("uslugi");
               </ul>
             </article>
 
-            <article v-if="repairService.cta" class="mt-[clamp(1rem,1.6vw,1.9rem)] rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-ink p-[clamp(1.75rem,3vw,3.6rem)] text-white">
+            <article v-if="repairService.cta" class="mt-[clamp(1rem,1.6vw,1.9rem)] rounded-card bg-ink p-[clamp(1.75rem,3vw,3.6rem)] text-white">
               <p class="text-[clamp(1.05rem,1.31vw,1.57rem)] font-semibold leading-[1.5]">{{ repairService.cta }}</p>
               <NuxtLink to="/#kontakt" class="design-button mt-[clamp(1.5rem,2.1vw,2.5rem)] bg-brand text-white hover:bg-white hover:text-brand">
                 wyślij zapytanie <span aria-hidden="true">→</span>
@@ -256,10 +244,10 @@ await usePageSeo("uslugi");
               height="900"
               loading="lazy"
               decoding="async"
-              class="aspect-[4/3] w-full rounded-[clamp(1.25rem,2.35vw,2.8rem)] object-cover"
+              class="aspect-[4/3] w-full rounded-card object-cover"
             />
 
-            <article v-for="feature in repairFeatures" :key="feature.title" class="rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-surface p-[clamp(1.75rem,3vw,3.6rem)]">
+            <article v-for="feature in repairFeatures" :key="feature.title" class="rounded-card bg-surface p-[clamp(1.75rem,3vw,3.6rem)]">
               <h3 class="design-subheading">{{ feature.title }}</h3>
               <p v-for="paragraph in feature.paragraphs" :key="paragraph" class="design-body mt-4">
                 {{ paragraph }}
@@ -278,8 +266,7 @@ await usePageSeo("uslugi");
       :aria-labelledby="`${metalService.slug}-title`"
     >
       <div class="design-shell">
-        <SectionEyebrow :label="sectionNumber(metalService.slug)" />
-        <h2 :id="`${metalService.slug}-title`" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)]">
+        <h2 :id="`${metalService.slug}-title`" class="design-heading">
           {{ metalService.label }}
         </h2>
 
@@ -294,7 +281,7 @@ await usePageSeo("uslugi");
             <li
               v-for="point in metalPoints"
               :key="point"
-              class="design-body flex gap-2 rounded-[clamp(1rem,1.3vw,1.55rem)] bg-white px-[clamp(1.25rem,1.6vw,1.9rem)] py-[clamp(1rem,1.15vw,1.4rem)] text-heading"
+              class="design-body flex gap-2 rounded-box bg-white px-[clamp(1.25rem,1.6vw,1.9rem)] py-[clamp(1rem,1.15vw,1.4rem)] text-heading"
             >
               <span aria-hidden="true" class="text-brand">–</span>
               {{ point }}
@@ -303,15 +290,17 @@ await usePageSeo("uslugi");
         </div>
 
         <div class="mt-[clamp(3.5rem,5vw,6rem)]">
-          <SectionEyebrow label="Park maszynowy naszej firmy" />
+          <h3 class="text-[clamp(1.5rem,2.1vw,2.5rem)] font-bold leading-[1.2] tracking-[-0.01em] text-heading">
+            Park maszynowy naszej firmy
+          </h3>
 
           <div class="mt-[clamp(2rem,2.6vw,3.1rem)] grid gap-5 lg:grid-cols-2 lg:gap-[clamp(1.5rem,2.4vw,2.9rem)]">
             <article
               v-for="machine in metalService.machines"
               :key="machine.title"
-              class="flex flex-col rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-white p-[clamp(1.75rem,3vw,3.6rem)]"
+              class="flex flex-col rounded-card bg-white p-[clamp(1.75rem,3vw,3.6rem)]"
             >
-              <h3 class="design-subheading">{{ machine.title }}</h3>
+              <h4 class="design-subheading">{{ machine.title }}</h4>
               <p class="design-body mt-4">{{ machine.description }}</p>
 
               <dl class="mt-[clamp(1.5rem,2.1vw,2.5rem)] border-t-2 border-line">
@@ -342,8 +331,7 @@ await usePageSeo("uslugi");
       :aria-labelledby="`${weldingService.slug}-title`"
     >
       <div class="design-shell">
-        <SectionEyebrow :label="sectionNumber(weldingService.slug)" />
-        <h2 :id="`${weldingService.slug}-title`" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)] max-w-[22ch]">
+        <h2 :id="`${weldingService.slug}-title`" class="design-heading max-w-[22ch]">
           {{ weldingService.label }}
         </h2>
 
@@ -362,7 +350,7 @@ await usePageSeo("uslugi");
             height="1241"
             loading="lazy"
             decoding="async"
-            class="aspect-[1.4/1] w-full rounded-[clamp(1.25rem,2.35vw,2.8rem)] object-cover"
+            class="aspect-[1.4/1] w-full rounded-card object-cover"
           />
         </div>
       </div>
@@ -370,7 +358,7 @@ await usePageSeo("uslugi");
 
     <section aria-labelledby="services-contact-title" class="py-[clamp(3.5rem,3.75vw,4.5rem)]">
       <div class="design-shell">
-        <div class="grid gap-10 rounded-[clamp(1.75rem,3.1vw,3.75rem)] bg-ink px-[clamp(1.5rem,3.85vw,4.6rem)] py-[clamp(2.5rem,4.6vw,5.5rem)] text-white lg:grid-cols-[58fr_42fr] lg:items-center lg:gap-[clamp(2rem,4vw,4.8rem)]">
+        <div class="grid gap-10 rounded-card bg-ink px-[clamp(1.5rem,3.85vw,4.6rem)] py-[clamp(2.5rem,4.6vw,5.5rem)] text-white lg:grid-cols-[58fr_42fr] lg:items-center lg:gap-[clamp(2rem,4vw,4.8rem)]">
           <div>
             <h2 id="services-contact-title" class="max-w-[24ch] text-[clamp(1.75rem,2.3vw,2.75rem)] font-bold leading-[1.2] tracking-[-0.015em] text-white">
               Skontaktuj się z&nbsp;nami, aby omówić zakres prac i&nbsp;przygotować ofertę dopasowaną do Twoich potrzeb!

@@ -55,7 +55,7 @@ const goTo = (to: string) => clearError({ redirect: to });
     <main class="design-shell flex flex-1 items-center py-[clamp(3rem,6vw,7rem)]">
       <section
         aria-labelledby="error-title"
-        class="w-full rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-white p-[clamp(1.5rem,3.85vw,4.6rem)]"
+        class="w-full rounded-card bg-white p-[clamp(1.5rem,3.85vw,4.6rem)]"
       >
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand">
           {{ copy.eyebrow }}

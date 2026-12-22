@@ -6,6 +6,11 @@ const enableStudio = studioMode === '1'
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   buildDir: '.nuxt',
+  // The dev server stores `_payload.json` of prerendered pages in `.nuxt/cache` and never
+  // refreshes it, so links between pages would load months-old content and break.
+  $development: {
+    experimental: { payloadExtraction: false },
+  },
   modules: [
     '@nuxt/ui',
     '@nuxt/content',

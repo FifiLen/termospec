@@ -1,6 +1,5 @@
 <script setup lang="ts">
 defineProps<{
-  eyebrow: string;
   title: string;
   titleId?: string;
 }>();
@@ -14,8 +13,7 @@ defineProps<{
     <div class="design-shell">
       <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-end lg:gap-0">
         <div>
-          <SectionEyebrow :label="eyebrow" />
-          <h1 :id="titleId" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)] max-w-[24ch] text-balance">
+          <h1 :id="titleId" class="design-heading max-w-[24ch] text-balance">
             {{ title }}
           </h1>
         </div>

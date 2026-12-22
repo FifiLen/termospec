@@ -9,7 +9,6 @@ await usePageSeo("dofinansowania");
   <main v-if="funding" class="bg-surface text-ink">
     <PageIntro
       v-bind="studioEditable(funding.id)"
-      eyebrow="Dofinansowania"
       :title="funding.title"
       title-id="funding-title"
     />
@@ -19,7 +18,7 @@ await usePageSeo("dofinansowania");
         v-for="(project, projectIndex) in funding.projects"
         :key="projectIndex"
         v-bind="studioEditable(funding.id)"
-        class="rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-white p-[clamp(1.5rem,3.85vw,4.6rem)]"
+        class="rounded-card bg-white p-[clamp(1.5rem,3.85vw,4.6rem)]"
       >
         <p
           v-if="project.eyebrow"

@@ -87,7 +87,7 @@ watch(filteredCategories, (categories) => {
 
 <template>
   <section
-    class="grid h-[min(42rem,calc(100dvh-7.25rem))] min-h-0 w-full grid-cols-[20rem_minmax(0,1fr)] gap-5 overflow-hidden rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-white p-4 shadow-[0_20px_60px_rgb(10_24_71_/_0.12)]"
+    class="grid h-[min(42rem,calc(100dvh-7.25rem))] min-h-0 w-full grid-cols-[20rem_minmax(0,1fr)] gap-5 overflow-hidden rounded-card bg-white p-4 shadow-[0_20px_60px_rgb(10_24_71_/_0.12)]"
     aria-label="Katalog produktów – podgląd"
     data-lenis-prevent
   >
@@ -99,7 +99,7 @@ watch(filteredCategories, (categories) => {
       :active-entry-id="selection.entryId"
       :expanded-category-slug="expandedCategorySlug"
       :expanded-group-slug="expandedGroupSlug"
-      class="min-h-0 rounded-[1.25rem]"
+      class="min-h-0 rounded-nested-4"
       @category-expanded="setCategoryExpanded"
       @group-expanded="setGroupExpanded"
       @select-entry="selectBranch"
@@ -109,14 +109,11 @@ watch(filteredCategories, (categories) => {
       <NuxtLink
         v-if="previewCategory"
         :to="previewTarget"
-        class="group flex h-full min-h-64 flex-col rounded-[1.25rem] p-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand xl:p-7"
+        class="group flex h-full min-h-64 flex-col rounded-nested-4 p-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand xl:p-7"
         @click.stop="emit('navigate')"
       >
         <div class="shrink-0">
-          <p v-if="activeGroup" class="text-xs font-bold uppercase tracking-[0.12em] text-brand">
-            {{ previewCategory.label }}
-          </p>
-          <h2 class="mt-3 max-w-[28ch] text-2xl font-bold leading-tight tracking-[-0.01em] text-ink 2xl:text-3xl">
+          <h2 class="max-w-[28ch] text-2xl font-bold leading-tight tracking-[-0.01em] text-ink 2xl:text-3xl">
             {{ previewLabel }}
           </h2>
           <p v-if="activeEntry" class="mt-3 text-base font-medium text-muted">

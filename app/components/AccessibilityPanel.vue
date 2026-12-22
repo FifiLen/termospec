@@ -100,15 +100,14 @@ onBeforeUnmount(() => {
       v-if="props.open"
       id="accessibility-panel"
       ref="panel"
-      class="absolute end-0 top-[calc(100%+0.75rem)] z-[60] max-h-[calc(100dvh-var(--site-header-height)-1.5rem)] w-[min(23rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-[1.5rem] bg-white shadow-[0_24px_70px_rgb(18_11_56_/_0.18)]"
+      class="absolute end-0 top-[calc(100%+0.75rem)] z-[60] max-h-[calc(100dvh-var(--site-header-height)-1.5rem)] w-[min(23rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain rounded-card bg-white shadow-[0_24px_70px_rgb(18_11_56_/_0.18)]"
       role="dialog"
       aria-modal="false"
       aria-labelledby="accessibility-panel-title"
     >
-      <div class="flex items-start justify-between gap-5 bg-ink px-6 py-5 text-white">
+      <div class="flex items-center justify-between gap-5 bg-ink px-6 py-5 text-white">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/52">Dostępność</p>
-          <h2 id="accessibility-panel-title" class="mt-1 text-lg font-semibold tracking-[-0.03em] text-white">Dostosuj widok</h2>
+          <h2 id="accessibility-panel-title" class="text-lg font-semibold tracking-[-0.03em] text-white">Dostosuj widok</h2>
         </div>
         <button
           ref="closeButton"
@@ -129,12 +128,12 @@ onBeforeUnmount(() => {
             <p class="text-sm font-semibold">Rozmiar tekstu</p>
             <span class="text-xs text-muted">Wybierz wygodny poziom</span>
           </div>
-          <div class="mt-3 grid grid-cols-3 rounded-xl bg-panel-soft p-1" role="group" aria-label="Rozmiar tekstu">
+          <div class="mt-3 grid grid-cols-3 rounded-detail bg-panel-soft p-1" role="group" aria-label="Rozmiar tekstu">
             <button
               v-for="size in textSizes"
               :key="size.value"
               type="button"
-              class="flex min-h-11 items-center justify-center rounded-lg font-semibold transition-colors"
+              class="flex min-h-11 items-center justify-center rounded-[calc(var(--radius-detail)-0.25rem)] font-semibold transition-colors"
               :class="preferences.textSize === size.value ? 'bg-ink text-white shadow-sm' : 'text-muted hover:text-ink'"
               :aria-pressed="preferences.textSize === size.value"
               :aria-label="size.label"

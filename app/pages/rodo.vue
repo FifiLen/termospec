@@ -9,13 +9,12 @@ await usePageSeo("rodo");
   <main v-if="rodo" class="bg-surface text-ink">
     <PageIntro
       v-bind="studioEditable(rodo.id)"
-      eyebrow="Ochrona danych"
       :title="rodo.title"
       title-id="rodo-title"
     />
 
     <div class="design-shell pb-[clamp(3.5rem,4.1vw,5rem)]">
-      <article v-bind="studioEditable(rodo.id)" class="rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-white p-[clamp(1.5rem,3.85vw,4.6rem)]">
+      <article v-bind="studioEditable(rodo.id)" class="rounded-card bg-white p-[clamp(1.5rem,3.85vw,4.6rem)]">
         <p class="design-lead max-w-[64rem]">
           {{ rodo.intro }}
         </p>

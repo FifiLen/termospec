@@ -63,7 +63,7 @@ Nuxt UI's `primary` colour is the brand red: `app/app.config.ts` sets `ui.colors
 
 ## Typography
 
-Host Grotesk (variable weights 300–800, self-hosted through `@nuxt/fonts`) is the single family for UI, body and headings, replacing DM Sans per the PSD. Homepage type is specified against the 1920 px artboard and scales with viewport through `clamp(…, vw, …)`; shared helpers `.design-shell` (111 rem max, `--design-gutter` ≈ 73 px at 1920), `.design-heading` (bold ~73 px, 1.19 line height), `.design-lead` (~25 px), `.design-subheading` (~29 px bold), `.design-body` (~22 px) and `.design-button` (pill CTA) live in `main.css`. Section eyebrows use `SectionEyebrow` (96 px red rule + uppercase 0.24em tracked label).
+Host Grotesk (variable weights 300–800, self-hosted through `@nuxt/fonts`) is the single family for UI, body and headings, replacing DM Sans per the PSD. Homepage type is specified against the 1920 px artboard and scales with viewport through `clamp(…, vw, …)`; shared helpers `.design-shell` (111 rem max, `--design-gutter` ≈ 73 px at 1920), `.design-heading` (bold ~73 px, 1.19 line height), `.design-lead` (~25 px), `.design-subheading` (~29 px bold), `.design-body` (~22 px) and `.design-button` (pill CTA) live in `main.css`. Pages and sections open directly with their heading: the PSD labels above headings (red rule + uppercase tracked text) were removed on every page (owner decision, 2026-12-21). Do not reintroduce them.
 
 Cross-browser rules (client report of text shifting between Edge and Chrome): the page scrollbar has a fixed styled width (12 px `::-webkit-scrollbar` in Chromium/Safari, `scrollbar-width: thin` in Firefox) so every browser gets the same content width; do not add `scrollbar-width`/`scrollbar-color` for Chromium, as that switches the styled bar off. Do not set `text-rendering: geometricPrecision` (it changes glyph widths per engine). Text whose font size depends on the window height (`svh`) must get its width in `em`, as the hero title does (`lg:max-w-[9.5em]`), so line breaks do not depend on the browser's toolbar height.
 
@@ -73,7 +73,7 @@ Typography direction:
 
 - Big, confident headings.
 - Short paragraphs.
-- Technical labels and eyebrow text in uppercase/small caps only when useful.
+- Technical labels in uppercase only when useful; no labels above headings.
 - Avoid long, dense homepage paragraphs.
 - Use Polish copy by default.
 
@@ -112,7 +112,7 @@ Current navigation and sheet layout (index: owner-approved variant A, 2026-11-16
 - Authored sheets use `.design-subheading` section titles, `text-heading`/`text-muted` copy, a smaller model title than the family name, and end with a navy `Zapytaj o <model>` inquiry block.
 - Below `lg` the index is hidden behind a full-width red `Wybierz produkt` button showing the current family; it opens the index in place and closes after a family or category is chosen, scrolling to the content.
 
-- `/produkty` opens with a low page heading (`SectionEyebrow` + `h1` `Katalog produktów`, tighter than `PageIntro`; owner decision, 2026-12-21, for consistency with the other subpages), followed directly by the catalogue workspace. Do not add a hero, live counters, catalogue stats panel, or marketing preface above the index/content grid.
+- `/produkty` opens with a low page heading (`h1` `Katalog produktów`, tighter than `PageIntro`; owner decision, 2026-12-21, for consistency with the other subpages), followed directly by the catalogue workspace. Do not add a hero, live counters, catalogue stats panel, or marketing preface above the index/content grid.
 - Treat `/produkty` as one complete catalogue surface: a narrow technical left-side product index from the `sm` breakpoint, local search, expandable category controls, product/family quick navigation, full product-family sheets, service/support scope, and related realization context.
 - On mobile, the left catalogue index collapses behind a full-width `Wybierz produkt` selector above the product sheets; it must not become a cramped app-style sidebar.
 - Product-family entries should use the available page width to show a business-readable product overview, product media, parameters, applications, features, components, service/support scope, source-based technical descriptions, and related realizations without sending users to product detail routes.
@@ -126,14 +126,18 @@ Current navigation and sheet layout (index: owner-approved variant A, 2026-11-16
 
 ## Border Radius
 
-Use restrained radius.
+One scale for the whole site (owner decision, 2026-12-22), defined in `app/assets/css/main.css`. Do not write radii by hand (`rounded-[…]`, `rounded-2xl`).
 
-| Context                | Class                                                     |
-| ---------------------- | --------------------------------------------------------- |
-| Small buttons / tags   | `rounded-full` or `rounded-xl`                            |
-| Cards / panels         | `rounded-2xl`                                             |
-| Large feature blocks   | `rounded-3xl`                                             |
-| Industrial image masks | mostly square or subtle `rounded-2xl`, not overly playful |
+| Class | Value | At 1520 px | Use |
+| --- | --- | --- | --- |
+| `rounded-card` | `clamp(1.5rem, 2.6vw, 3.1rem)` | 40 px | Large cards, panels, menu panels, photos |
+| `rounded-box` | card × 0.618 | 24 px | Small cards, boxes inside cards, mobile menu rows |
+| `rounded-detail` | card × 0.382 | 15 px | Small elements: search results, table rows, segmented control |
+| `rounded-full` | height / 2 | – | Buttons, chips, badges, the header bar |
+| `rounded-nested-<n>` | card − `n` spacing steps, at least `detail` | – | An element in the corner of a `rounded-card` with padding `p-<n>` |
+
+- Nesting rule: inner radius = outer radius − gap, so both arcs share one centre. It applies only when the gap is smaller than the outer radius; otherwise use the scale. The header bar is a pill for the same reason: 22 px button + 14 px gap = 36 px, half of its height.
+- The headquarters composite uses `.headquarters-cutout`: the file has square photo corners and the mask rounds them with the card radius at every width. A different photo chosen in Studio gets `rounded-card`.
 
 ## Buttons
 
@@ -178,14 +182,14 @@ The owner-confirmed `koncesja` link ends the list of page links after `kontakt` 
 
 Current product mega menu implementation:
 
-- The global header keeps the client-requested floating rounded format (not the PSD's full-width bar): a white `rounded-[1.75rem]` bar with a soft shadow, inset by `--site-header-gap` from the top and aligned to `.design-shell`. Inside it uses the new styles: vector logo `/images/brand/termospec-logo.svg`, bold capitalised navy links with red active/hover state, and grey utility chips for search, PL/EN, accessibility (navy when open) and the EU funding mark. Mega-menu panels open below it on the same axis. Mobile uses the same floating rounded bar (`rounded-[1.5rem]`). `--site-header-height` = gap + bar height and drives hero centring, page top offsets, anchor scroll margins and the sticky catalogue index.
+- The global header keeps the client-requested floating rounded format (not the PSD's full-width bar): a white `rounded-full` bar with a soft shadow, inset by `--site-header-gap` from the top and aligned to `.design-shell`. Inside it uses the new styles: vector logo `/images/brand/termospec-logo.svg`, bold capitalised navy links with red active/hover state, and grey utility chips for search, PL/EN, accessibility (navy when open) and the EU funding mark. Mega-menu panels open below it on the same axis. Mobile uses the same floating rounded bar (`rounded-[1.5rem]`). `--site-header-height` = gap + bar height and drives hero centring, page top offsets, anchor scroll margins and the sticky catalogue index.
 - Desktop product and service controls open a separate rounded white panel below the bar. The product panel mirrors the catalogue: a burgundy searchable accordion index on the left and the selected family/category render with model label and a catalogue link on the right. Its height is capped at `min(42rem, 100dvh - 7.25rem)`; the index scrolls independently and the image fits the remaining preview height. Categories containing models directly use the same hierarchy as grouped series: a dark group heading followed by compact, light model links in a wrapping row; service shortcuts remain sourced from `data/services.ts`.
 - The accessibility-settings control is part of the desktop navigation action cluster directly after the PL/EN switch. It uses the same warm neutral circular treatment and 44 px height as search and language controls; there is no separate floating accessibility button outside the navigation.
 - The accessibility control opens a compact panel aligned under the navigation bar rather than a separate page or floating widget. Its deep-ink header and white control surface use the same rounded geometry as the menu panels; high contrast, text size and motion preferences remain functional on both desktop and mobile.
 - The desktop service mega-menu renders the five confirmed service categories as five equal numbered surface tiles (red number, bold label, red arrow; hover turns navy). `Serwis 24/7` appears only once in that list; there is no separate emergency-service aside duplicating it.
-- Simple content pages (`/dofinansowania`, `/rodo`) open with the shared `PageIntro` (eyebrow + `.design-heading` title + optional lead) on the surface background, followed by one white rounded content card with `.design-body` copy, red-dash bullets and divider-led fact/clause lists. `/koncesja` intentionally stays visually empty (owner decision) with only the header offset.
-- `/o-firmie` uses the same PSD system (surface/white alternation, `SectionEyebrow`, `.design-heading`, numbered navy/white value cards, red-year timeline on a thin axis); no beige surfaces remain.
-- `/uslugi` uses the homepage PSD system: surface intro with `SectionEyebrow` + `Usługi` heading/lead and five numbered white index cards (`Serwis 24/7` navy), then alternating white/surface service sections with numbered eyebrows, `.design-heading` titles, `.design-lead`/`.design-body` copy, rounded images, surface or white cards, a navy `Serwis 24/7` panel, white machine specification cards with divider rows, and a closing navy contact panel. The red `Serwis 24/7` phone box is the shared `ServiceHotline` component (also used on the homepage).
+- Simple content pages (`/dofinansowania`, `/rodo`) open with the shared `PageIntro` (`.design-heading` title + optional lead) on the surface background, followed by one white rounded content card with `.design-body` copy, red-dash bullets and divider-led fact/clause lists. `/koncesja` intentionally stays visually empty (owner decision) with only the header offset.
+- `/o-firmie` uses the same PSD system on one continuous surface background with white cards (no white section bands; owner decision, 2026-12-22), with `.design-heading`, numbered navy/white value cards, red-year timeline on a thin axis); no beige surfaces remain.
+- `/uslugi` uses the homepage PSD system: surface intro with the `Usługi` heading/lead and five numbered white index cards (`Serwis 24/7` navy), then alternating white/surface service sections with `.design-heading` titles, `.design-lead`/`.design-body` copy, rounded images, surface or white cards, a navy `Serwis 24/7` panel, white machine specification cards with divider rows, and a closing navy contact panel. The red `Serwis 24/7` phone box is the shared `ServiceHotline` component (also used on the homepage).
 - Below `xl`, the header collapses to a rounded white logo bar with circular search (the same magnifier icon as the desktop search chip) and menu controls. The open state is a deep-navy full-screen panel opening with the white vector logo (`/images/brand/termospec-logo-white.svg`, as in the footer), large primary navigation, compact product/service accordions, the 24-hour service number, locale controls, and the EU funding mark in its original colours on a white plaque (never recoloured with filters).
 
 - Desktop navigation follows the confirmed order `O firmie`, `Produkty`, `Usługi`, `Kontakt`, `Szukaj`; `Aktualności` is removed and the logo remains the home link.
@@ -209,11 +213,11 @@ Current product mega menu implementation:
 
 ## Footer
 
-- Deep-navy `SiteFooter` from the PSD: white vector logo, positioning paragraph, contact lines, registry line (`KRS • NIP • REGON • Kapitał zakładowy`, wrapping only between entries); `Firma` and `Informacje` link columns (only existing pages: `Informacje` = `dofinansowania`, `koncesja`, `RODO`) with white tracked headings led by a red dash (same pattern as the utility cards; red text on navy is only 3.4:1); a red `Porozmawiajmy o Twoim projekcie` card with the service photo and navy `wyślij zapytanie` button; two darker `Kariera` / `Serwis 24/7` utility cards (`Zgłoś awarię` dials the service hotline); rule and copyright with the current year. The previous yellow footer and certificate pills are retired.
+- Deep-navy `SiteFooter` from the PSD: white vector logo, positioning paragraph, contact lines, registry line (`KRS • NIP • REGON • Kapitał zakładowy`, wrapping only between entries); `Firma` and `Informacje` link columns (only existing pages: `Informacje` = `dofinansowania`, `koncesja`, `RODO`) with white bold uppercase headings, `tracking-tight` and without a red dash (one shared `labelClass` with the utility cards); a red `Porozmawiajmy o Twoim projekcie` card with the service photo and navy `wyślij zapytanie` button; two darker `Kariera` / `Serwis 24/7` utility cards (`Zgłoś awarię` dials the service hotline); rule and copyright with the current year. The previous yellow footer and certificate pills are retired.
 
 ## Contact Section
 
-- `HomeContactForm`: navy rounded panel (heading, lead, `Adres`/`Kontakt` columns, red `Serwis 24/7` phone box anchored to the bottom; the two columns stack between `lg` and `xl`, phone numbers never break and a fax extension may wrap) beside a white rounded `Napisz do nas` card: topic pills as mailto links (`bg-field`, ink text, navy on hover), red `napisz e-mail` and light `zadzwoń` pill buttons, the e-mail address with a red `skopiuj adres` text button (Clipboard API with a selection fallback, polite live region), the reply-time note, and a click-to-load map panel (`bg-ink-deep`, address with a red pin, white `pokaż mapę` and outlined `otwórz w Mapach Google` buttons, a note that the map loads from Google after the click).
+- `HomeContactForm`: navy rounded panel (heading, lead, `Adres`/`Kontakt` columns, red `Serwis 24/7` phone box anchored to the bottom; the two columns stack between `lg` and `xl`, phone numbers never break and a fax extension may wrap) beside a white rounded `Napisz do nas` card: topic pills as mailto links (`bg-field`, ink text, navy on hover), red `napisz e-mail` and light `zadzwoń` pill buttons, the e-mail address with a red `skopiuj adres` text button (Clipboard API with a selection fallback, polite live region), the reply-time note, and a click-to-load map panel (`bg-ink-deep`, address with a red pin, white `pokaż mapę` and outlined `otwórz w Mapach Google` buttons).
 
 ## Error Page
 
@@ -221,7 +225,7 @@ Current product mega menu implementation:
 
 ## Homepage Sections
 
-- Order: hero → scope (surface) → realizations (white) → contact (surface) → partners (white) → footer. Each section opens with `SectionEyebrow`, a three-line `.design-heading` on the left 58 % and a bottom-aligned `.design-lead` on the right.
+- Order: hero → scope (surface) → realizations (white) → contact (surface) → partners (white) → footer. Each section opens with a three-line `.design-heading` on the left 58 % and a bottom-aligned `.design-lead` on the right.
 - Scope cards are equal white cards with red numbers, red masked PSD icons (`/images/home/ikona-*.png`), dividers, red-dash lists and red pill actions; no card is colour-emphasised. The headquarters image is the PSD roof-cutout composite as one static transparent WebP — this supersedes the earlier owner request to drop the cutout, because the client's new design reintroduces it.
 - The yellow scope/partners background motif and the deep-navy partners panel are retired.
 
@@ -270,7 +274,7 @@ Desktop layout:
 - `clamp(18rem, 19vw, 23rem)` catalogue index panel,
 - flexible confirmed category-taxonomy panel,
 - controlled active state in the left nine-category index,
-- a `clamp(1.25rem, 1.6vw, 1.9rem)` gap between panels; both panels and the mega-menu use the homepage card radius `clamp(1.5rem, 2.6vw, 3.1rem)`,
+- a `clamp(1.25rem, 1.6vw, 1.9rem)` gap between panels; both panels and the mega-menu use `rounded-card`,
 - catalogue, model and mega-menu headings use bold Host Grotesk with the homepage `-0.015em` tracking; model codes and table values are set in the regular sans (tabular numerals), not monospace,
 - no decorative shadows.
 

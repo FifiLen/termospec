@@ -50,6 +50,9 @@ const utilityCards = computed(() => [
 ]);
 
 const currentYear = new Date().getFullYear();
+
+// Shared by the link columns and the utility cards, so all footer labels match.
+const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leading-none tracking-tight text-white";
 </script>
 
 <template>
@@ -91,8 +94,7 @@ const currentYear = new Date().getFullYear();
 
         <nav aria-label="Nawigacja w stopce" class="grid grid-cols-2 gap-8 xl:grid-cols-[minmax(0,170fr)_minmax(0,300fr)] xl:gap-0 xl:ps-[0.6vw]">
           <div v-for="group in linkGroups" :key="group.title">
-            <h2 class="flex items-center gap-2 text-[clamp(0.8rem,0.78vw,0.95rem)] font-bold uppercase leading-none tracking-[0.44em] text-white">
-              <span aria-hidden="true" class="tracking-normal text-brand">–</span>
+            <h2 :class="labelClass">
               {{ group.title }}
             </h2>
             <ul class="mt-[clamp(1rem,1.1vw,1.3rem)] text-[clamp(0.95rem,0.92vw,1.1rem)] leading-[2.5] text-white/65">
@@ -106,7 +108,7 @@ const currentYear = new Date().getFullYear();
         </nav>
 
         <div class="lg:col-span-2 xl:col-span-1 xl:ps-[0.15vw]">
-          <article class="grid overflow-hidden rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-brand sm:grid-cols-[202fr_446fr]">
+          <article class="grid overflow-hidden rounded-card bg-brand sm:grid-cols-[202fr_446fr]">
             <NuxtImg
               src="/stopka-img.webp"
               sizes="sm:100vw md:31vw xl:12vw"
@@ -139,13 +141,12 @@ const currentYear = new Date().getFullYear();
               v-for="card in utilityCards"
               :key="card.title"
               :to="card.to"
-              class="group rounded-[clamp(1.25rem,1.6vw,1.9rem)] bg-ink-deep px-[clamp(1.5rem,2vw,2.4rem)] py-[clamp(1.25rem,1.6vw,1.9rem)] transition-colors hover:bg-white/10"
+              class="group rounded-box bg-ink-deep px-[clamp(1.5rem,2vw,2.4rem)] py-[clamp(1.25rem,1.6vw,1.9rem)] transition-colors hover:bg-white/10"
             >
-              <span class="flex items-center gap-2 text-[clamp(0.75rem,0.72vw,0.86rem)] font-bold uppercase tracking-[0.1em] text-white">
-                <span aria-hidden="true" class="text-brand">–</span>
+              <span class="block" :class="labelClass">
                 {{ card.eyebrow }}
               </span>
-              <span class="mt-2 flex items-center gap-2 text-[clamp(1.1rem,1.15vw,1.38rem)] font-bold text-white">
+              <span class="mt-3 flex items-center gap-2 text-[clamp(1.1rem,1.15vw,1.38rem)] font-bold text-white">
                 {{ card.title }}
                 <span aria-hidden="true" class="text-brand transition-transform group-hover:translate-x-1">→</span>
               </span>

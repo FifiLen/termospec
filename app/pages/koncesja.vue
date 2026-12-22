@@ -9,13 +9,12 @@ await usePageSeo("koncesja");
   <main v-if="koncesja" class="bg-surface text-ink">
     <PageIntro
       v-bind="studioEditable(koncesja.id)"
-      eyebrow="Informacja"
       :title="koncesja.title"
       title-id="koncesja-title"
     />
 
     <div class="design-shell pb-[clamp(3.5rem,4.1vw,5rem)]">
-      <article v-bind="studioEditable(koncesja.id)" class="rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-white p-[clamp(1.5rem,3.85vw,4.6rem)]">
+      <article v-bind="studioEditable(koncesja.id)" class="rounded-card bg-white p-[clamp(1.5rem,3.85vw,4.6rem)]">
         <div class="grid gap-[clamp(1rem,1.3vw,1.55rem)]">
           <p
             v-for="paragraph in koncesja.paragraphs"
@@ -47,7 +46,7 @@ await usePageSeo("koncesja");
                 type="application/pdf"
                 class="group flex min-h-12 items-center gap-4 py-[clamp(1rem,1.3vw,1.55rem)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
               >
-                <span class="shrink-0 rounded-md border border-brand px-2 py-0.5 text-sm font-semibold leading-[1.4] text-brand">
+                <span class="shrink-0 rounded-full border border-brand px-2 py-0.5 text-sm font-semibold leading-[1.4] text-brand">
                   PDF
                 </span>
                 <span class="design-body flex-1 text-heading group-hover:text-brand">

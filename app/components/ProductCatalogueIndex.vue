@@ -24,7 +24,7 @@ const emit = defineEmits<{
 
 <template>
   <aside
-    class="overflow-y-auto overscroll-contain rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-brand text-white"
+    class="overflow-y-auto overscroll-contain bg-brand text-white"
     data-lenis-prevent
     aria-label="Indeks katalogu produktów"
   >
@@ -42,7 +42,7 @@ const emit = defineEmits<{
           :id="searchId"
           v-model="searchQuery"
           type="search"
-          class="h-12 w-full rounded-xl border border-white/20 bg-black/10 pl-10 pr-3 text-sm font-medium text-white outline-none transition placeholder:text-white/85 focus:border-white focus:ring-2 focus:ring-white/60"
+          class="h-12 w-full rounded-nested-5 border border-white/20 bg-black/10 pl-10 pr-3 text-sm font-medium text-white outline-none transition placeholder:text-white/85 focus:border-white focus:ring-2 focus:ring-white/60"
           placeholder="Szukaj typu lub kategorii"
           autocomplete="off"
         />

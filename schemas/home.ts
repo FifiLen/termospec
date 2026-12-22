@@ -111,19 +111,6 @@ const heroSlideSchema = homeField(z.object({
     label: "Zdjęcia",
     description: "Osobne, przygotowane kadry dla dużego i małego ekranu.",
   }),
-  caption: homeField(z.object({
-    label: homeField(z.string().default(""), {
-      label: "Etykieta",
-      description: "Krótka etykieta pomocnicza, np. obszar. Używana w układzie nakładkowym.",
-    }),
-    text: homeField(z.string().default(""), {
-      label: "Treść",
-      description: "Krótka treść podpisu, np. górnictwo / przemysł.",
-    }),
-  }).default({ label: "", text: "" }), {
-    label: "Podpis zdjęcia",
-    description: "Krótka etykieta nad tytułem slajdu, np. górnictwo / przemysł.",
-  }),
   facts: homeField(z.array(homeField(z.object({
     value: homeField(z.string().trim().min(1, "Podaj wartość"), {
       label: "Wartość",

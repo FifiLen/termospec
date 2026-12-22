@@ -83,7 +83,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
     <div class="design-shell grid gap-5 lg:grid-cols-[812fr_925fr] lg:gap-[clamp(1.5rem,2.15vw,2.6rem)]">
       <div
         v-bind="studioEditable(props.company.id)"
-        class="flex flex-col rounded-[clamp(1.75rem,3.1vw,3.75rem)] bg-ink px-[clamp(1.5rem,3.85vw,4.6rem)] py-[clamp(2rem,3.85vw,4.6rem)] text-white"
+        class="flex flex-col rounded-card bg-ink px-[clamp(1.5rem,3.85vw,4.6rem)] py-[clamp(2rem,3.85vw,4.6rem)] text-white"
       >
         <h2
           id="contact-title"
@@ -127,7 +127,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
 
       <div
         aria-labelledby="contact-write-title"
-        class="flex flex-col rounded-[clamp(1.75rem,3.1vw,3.75rem)] bg-white px-[clamp(1.5rem,3.3vw,4rem)] py-[clamp(2rem,2.85vw,3.4rem)]"
+        class="flex flex-col rounded-card bg-white px-[clamp(1.5rem,3.3vw,4rem)] py-[clamp(2rem,2.85vw,3.4rem)]"
         role="region"
       >
         <h3
@@ -189,7 +189,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
           </p>
         </div>
 
-        <div class="relative mt-[clamp(1.75rem,2.3vw,2.75rem)] min-h-64 flex-1 lg:min-h-[clamp(10rem,11vw,13rem)] overflow-hidden rounded-[clamp(1.25rem,1.6vw,1.9rem)] bg-ink-deep">
+        <div class="relative mt-[clamp(1.75rem,2.3vw,2.75rem)] min-h-64 flex-1 lg:min-h-[clamp(10rem,11vw,13rem)] overflow-hidden rounded-box bg-ink-deep">
           <iframe
             v-if="mapVisible"
             :src="companyMapUrl(props.company, true)"
@@ -234,9 +234,6 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
                 otwórz w&nbsp;Mapach Google
               </a>
             </div>
-            <p class="text-xs leading-relaxed text-white/60">
-              Mapa wczytuje się z&nbsp;serwisu Google dopiero po kliknięciu.
-            </p>
           </div>
           <a
             v-if="mapVisible"

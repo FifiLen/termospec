@@ -24,7 +24,11 @@
   --color-placeholder: #e2e2e2;
   --color-muted: #424971;
   --color-line: #dee2f4;
-  --radius-brand: 8px;
+  /* Corner scale: each step is the previous one divided by 1.618.
+     A corner nested close to another one uses `rounded-nested-*` instead. */
+  --radius-card: clamp(1.5rem, 2.6vw, 3.1rem);
+  --radius-box: calc(var(--radius-card) * 0.618);
+  --radius-detail: calc(var(--radius-card) * 0.382);
   --shadow-soft: 0 18px 48px rgb(10 24 71 / 0.1);
   --shadow-lift: 0 24px 70px rgb(10 24 71 / 0.14);
 }
@@ -33,6 +37,16 @@
    shadows `--color-muted`; resolve the utility to our token at build time. */
 @theme inline {
   --text-color-muted: var(--color-muted);
+}
+
+/* Inner corner of a `rounded-card`, concentric with it: outer radius minus the
+   gap between both edges. The number is that gap on the spacing scale, so an
+   element inside `p-4` takes `rounded-nested-4`. */
+@utility rounded-nested-* {
+  border-radius: max(
+    var(--radius-detail),
+    calc(var(--radius-card) - var(--spacing) * --value(integer))
+  );
 }
 
 /* Brand shades for Nuxt UI's `primary` (app.config.ts); 500 is the brand red.
@@ -281,6 +295,30 @@
     color: var(--color-muted);
     font-size: clamp(1rem, 1.15vw, 1.38rem);
     line-height: 1.6;
+  }
+
+  /* Headquarters composite (`zakres-siedziba-termospec.webp`, 1775 x 570): the
+     photo starts 105 px below the top of the file and only the roof rises above
+     it. The mask rounds the photo with the card radius at every width: a centre
+     column, a middle band and one quarter circle per corner. */
+  .headquarters-cutout {
+    --r: var(--radius-card);
+    --photo-top: 0.183;
+    --corner-y: calc(100% * var(--photo-top) + var(--r) * var(--photo-top));
+
+    mask:
+      linear-gradient(#000 0 0) center / calc(100% - var(--r) * 2 + 2px) 100%,
+      linear-gradient(#000 0 0) left bottom calc(var(--r) - 1px) / 100%
+        calc(100% * (1 - var(--photo-top)) - var(--r) * 2 + 2px),
+      radial-gradient(circle at 100% 100%, #000 var(--r), transparent calc(var(--r) + 0.5px))
+        left var(--corner-y) / var(--r) var(--r),
+      radial-gradient(circle at 0 100%, #000 var(--r), transparent calc(var(--r) + 0.5px))
+        right var(--corner-y) / var(--r) var(--r),
+      radial-gradient(circle at 100% 0, #000 var(--r), transparent calc(var(--r) + 0.5px))
+        left bottom / var(--r) var(--r),
+      radial-gradient(circle at 0 0, #000 var(--r), transparent calc(var(--r) + 0.5px))
+        right bottom / var(--r) var(--r);
+    mask-repeat: no-repeat;
   }
 
   .design-button {

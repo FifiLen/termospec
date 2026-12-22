@@ -5,6 +5,11 @@ const props = defineProps<{
   scope: HomeData["scope"];
 }>();
 
+// The mask matches this one file; a photo replaced in Studio gets plain rounded corners.
+const imageShape = computed(() =>
+  props.scope.image.src.endsWith("/zakres-siedziba-termospec.webp") ? "headquarters-cutout" : "rounded-card",
+);
+
 const cardNumber = (index: number) => String(index + 1).padStart(2, "0");
 </script>
 
@@ -12,14 +17,12 @@ const cardNumber = (index: number) => String(index + 1).padStart(2, "0");
   <section
     id="zakres"
     aria-labelledby="scope-title"
-    class="bg-surface pb-[clamp(3.5rem,3.4vw,4.1rem)] pt-[clamp(3.5rem,3.4vw,4.1rem)]"
+    class="scroll-mt-[var(--site-header-height)] bg-surface pb-[clamp(3.5rem,3.4vw,4.1rem)] pt-[clamp(3.5rem,3.4vw,4.1rem)]"
   >
     <div class="design-shell">
       <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-end lg:gap-0">
         <div>
-          <SectionEyebrow label="Zakres działalności" />
-
-          <h2 id="scope-title" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)]">
+          <h2 id="scope-title" class="design-heading">
             Rozwiązania techniczne<br class="hidden lg:inline">
             dla wymagających<br class="hidden lg:inline">
             instalacji.
@@ -43,13 +46,14 @@ const cardNumber = (index: number) => String(index + 1).padStart(2, "0");
         loading="lazy"
         decoding="async"
         class="mt-6 h-auto w-full lg:mt-[clamp(0.5rem,1.25vw,1.5rem)]"
+        :class="imageShape"
       />
 
       <div class="mt-[clamp(2rem,4.15vw,5rem)] grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-[clamp(1.5rem,3.1vw,3.75rem)]">
         <article
           v-for="(item, index) in props.scope.items"
           :key="`${index}-${item.title}`"
-          class="relative flex flex-col rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-white px-[clamp(1.75rem,3.4vw,4.1rem)] pb-[clamp(2rem,2.85vw,3.4rem)] pt-[clamp(2rem,3.45vw,4.1rem)]"
+          class="relative flex flex-col rounded-card bg-white px-[clamp(1.75rem,3.4vw,4.1rem)] pb-[clamp(2rem,2.85vw,3.4rem)] pt-[clamp(2rem,3.45vw,4.1rem)]"
         >
           <span
             aria-hidden="true"

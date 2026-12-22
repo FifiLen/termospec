@@ -71,7 +71,7 @@ const contentSearchUi = {
   viewport: 'scroll-py-2 divide-y divide-ink/10',
   group: 'px-3 py-4',
   label: 'px-3 pb-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted',
-  item: 'min-h-12 rounded-xl px-3 py-2.5',
+  item: 'min-h-12 rounded-detail px-3 py-2.5',
   itemLeadingIcon: 'text-muted',
   // Below `sm` the breadcrumb, title and matched text stack on separate lines,
   // so a long breadcrumb no longer truncates the title away.

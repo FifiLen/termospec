@@ -22,9 +22,7 @@ function scrollPartners(direction: 1 | -1) {
     <div class="design-shell">
       <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-end lg:gap-0">
         <div>
-          <SectionEyebrow label="Partnerzy i klienci" />
-
-          <h2 id="partners-title" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)]">
+          <h2 id="partners-title" class="design-heading">
             Zaufali nam producenci,<br class="hidden lg:inline">
             kopalnie i&nbsp;operatorzy<br class="hidden lg:inline">
             infrastruktury.
@@ -38,7 +36,7 @@ function scrollPartners(direction: 1 | -1) {
       </div>
 
       <div
-        class="mt-[clamp(2.5rem,3.55vw,4.25rem)] flex min-h-[clamp(7rem,11.2vw,13.45rem)] items-center gap-2 rounded-[clamp(1.5rem,3.1vw,3.75rem)] bg-surface px-[clamp(0.5rem,1.4vw,1.7rem)]"
+        class="mt-[clamp(2.5rem,3.55vw,4.25rem)] flex min-h-[clamp(7rem,11.2vw,13.45rem)] items-center gap-2 rounded-card bg-surface px-[clamp(0.5rem,1.4vw,1.7rem)]"
       >
         <button
           type="button"

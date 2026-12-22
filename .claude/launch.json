@@ -1,0 +1,40 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "nuxt-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "3001"
+      ],
+      "port": 3001
+    },
+    {
+      "name": "nuxt-prod-preview",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        ".output/server/index.mjs"
+      ],
+      "env": {
+        "PORT": "3917"
+      },
+      "port": 3917
+    },
+    {
+      "name": "nuxt-studio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:studio",
+        "--",
+        "--port",
+        "3002"
+      ],
+      "port": 3002
+    }
+  ]
+}

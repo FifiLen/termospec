@@ -20,10 +20,10 @@ const intro = computed(() => {
       class="grid cursor-pointer list-none gap-5 px-6 py-6 marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:px-8 lg:px-10 [&::-webkit-details-marker]:hidden"
     >
       <div class="min-w-0">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <p class="text-xs font-bold uppercase tracking-wide text-brand">
-            Karta produktu
-          </p>
+        <div
+          v-if="props.product.powerRange || props.isDraft"
+          class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1"
+        >
           <span
             v-if="props.product.powerRange"
             class="text-xs font-bold text-muted"
@@ -38,7 +38,7 @@ const intro = computed(() => {
           </span>
         </div>
 
-        <h3 class="mt-2 text-xl font-bold leading-tight text-heading md:text-2xl">
+        <h3 class="text-xl font-bold leading-tight text-heading md:text-2xl">
           {{ props.product.title }}
         </h3>
         <p v-if="intro" class="mt-2 max-w-4xl text-sm leading-6 text-muted">

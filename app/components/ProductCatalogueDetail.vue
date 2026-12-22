@@ -25,7 +25,6 @@ const labels = computed(() => {
       unit: "Unit",
       technicalNotes: "Technical data notes",
       documents: "Downloads",
-      purpose: "Product purpose",
       applicationAreas: "Application areas",
       technicalDescription: "How the product works",
       productScope: "Product scope",
@@ -51,7 +50,6 @@ const labels = computed(() => {
     unit: "Jednostka",
     technicalNotes: "Uwagi do danych technicznych",
     documents: "Dokumenty do pobrania",
-    purpose: "Przeznaczenie urządzenia",
     applicationAreas: "Obszary zastosowania",
     technicalDescription: "Jak działa urządzenie",
     productScope: "Zakres produktu",
@@ -76,18 +74,6 @@ const primaryMedia = computed<ProductMedia | undefined>(() => {
   }
 
   return props.product.gallery[0];
-});
-
-const sketchBackgroundStyle = computed(() => {
-  if (!props.product.headerSketch) {
-    return undefined;
-  }
-
-  const source = props.product.headerSketch.src.replaceAll('"', '\\"');
-
-  return {
-    backgroundImage: `url("${source}")`,
-  };
 });
 
 const overviewSection = computed(() => {
@@ -127,15 +113,8 @@ const hasProductScope = computed(() => {
 </script>
 
 <template>
-  <article class="relative isolate scroll-mt-28 overflow-hidden bg-white">
-    <div
-      v-if="props.product.headerSketch"
-      aria-hidden="true"
-      :style="sketchBackgroundStyle"
-      class="pointer-events-none absolute inset-0 z-0 bg-center bg-no-repeat opacity-[0.11] mix-blend-multiply [background-size:auto_24rem] sm:[background-size:auto_34rem] lg:[background-size:100%_auto]"
-    />
-
-    <div class="relative z-10 w-full px-6 py-10 md:px-8 md:py-12 lg:px-10 lg:py-14">
+  <article class="scroll-mt-28 overflow-hidden bg-white">
+    <div class="w-full px-6 py-10 md:px-8 md:py-12 lg:px-10 lg:py-14">
       <div
         v-if="!props.hideHeader || primaryMedia"
         class="grid items-center gap-10 lg:gap-14"
@@ -145,10 +124,10 @@ const hasProductScope = computed(() => {
           v-if="!props.hideHeader"
           class="w-full"
         >
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">
-              Wybrany model
-            </p>
+          <div
+            v-if="props.isDraft || (props.product.powerRange && !props.product.specs.length)"
+            class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2"
+          >
             <span
               v-if="props.product.powerRange && !props.product.specs.length"
               class="text-xs font-semibold text-muted"
@@ -163,7 +142,7 @@ const hasProductScope = computed(() => {
             </span>
           </div>
 
-          <div class="mt-4 flex flex-wrap items-end gap-x-5 gap-y-2">
+          <div class="flex flex-wrap items-end gap-x-5 gap-y-2">
             <h3 class="text-[clamp(1.5rem,2.7cqw,2.25rem)] font-bold leading-[1.08] tracking-[-0.015em] text-heading">
               {{ props.product.title }}
             </h3>
@@ -215,13 +194,10 @@ const hasProductScope = computed(() => {
 
       <section
         v-if="hasPurpose"
-        class="mt-12 grid overflow-hidden rounded-2xl bg-surface lg:mt-16 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]"
+        class="mt-12 grid overflow-hidden rounded-box bg-surface lg:mt-16 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]"
       >
         <div class="bg-ink px-6 py-8 text-white md:px-8 md:py-10 lg:px-10 lg:py-12">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-white/55">
-            {{ labels.purpose }}
-          </p>
-          <h4 class="design-subheading mt-4 max-w-lg text-white">
+          <h4 class="design-subheading max-w-lg text-white">
             {{ overviewSection?.title || labels.applications }}
           </h4>
           <p v-if="overviewSection?.body" class="mt-5 max-w-xl text-base leading-7 text-white/80">
@@ -230,10 +206,10 @@ const hasProductScope = computed(() => {
         </div>
 
         <div v-if="purposeItems.length" class="px-6 py-8 md:px-8 md:py-10 lg:px-10 lg:py-12">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">
+          <h4 class="design-subheading">
             {{ labels.applicationAreas }}
-          </p>
-          <ul class="mt-7 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          </h4>
+          <ul class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
             <li
               v-for="item in purposeItems"
               :key="item"
@@ -257,7 +233,7 @@ const hasProductScope = computed(() => {
           <figure
             v-for="media in props.product.gallery"
             :key="media.src"
-            class="overflow-hidden rounded-2xl bg-surface"
+            class="overflow-hidden rounded-box bg-surface"
             :class="props.product.gallery.length === 1 ? 'sm:col-span-2' : ''"
           >
             <NuxtImg
@@ -328,9 +304,9 @@ const hasProductScope = computed(() => {
                 :key="`${row.label}-${row.value}-${row.unit}`"
                 class="text-base leading-6 text-ink odd:bg-surface"
               >
-                <th scope="row" class="rounded-s-xl px-4 py-3 text-start font-semibold">{{ row.label }}</th>
+                <th scope="row" class="rounded-s-detail px-4 py-3 text-start font-semibold">{{ row.label }}</th>
                 <td class="px-4 py-3 font-semibold tabular-nums">{{ row.value }}</td>
-                <td class="rounded-e-xl px-4 py-3 text-muted">{{ row.unit || "–" }}</td>
+                <td class="rounded-e-detail px-4 py-3 text-muted">{{ row.unit || "–" }}</td>
               </tr>
             </tbody>
           </table>
@@ -393,16 +369,16 @@ const hasProductScope = computed(() => {
 
       <section v-if="props.product.relatedProjects.length" class="mt-12 lg:mt-16">
         <div class="mb-6">
-          <p class="text-xs font-bold uppercase tracking-[0.16em] text-brand">
+          <h4 class="design-subheading">
             {{ labels.projects }}
-          </p>
+          </h4>
         </div>
 
         <div class="grid gap-4 lg:grid-cols-2">
           <article
             v-for="project in props.product.relatedProjects"
             :key="`${project.number}-${project.title}`"
-            class="grid overflow-hidden rounded-2xl bg-surface sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
+            class="grid overflow-hidden rounded-box bg-surface sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
             :class="props.product.relatedProjects.length === 1 ? 'lg:col-span-2 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]' : ''"
           >
             <NuxtImg
@@ -442,7 +418,7 @@ const hasProductScope = computed(() => {
       </section>
 
       <section
-        class="mt-12 flex flex-col gap-6 rounded-2xl bg-ink px-6 py-8 text-white md:flex-row md:items-center md:justify-between md:px-8 lg:mt-16 lg:px-10"
+        class="mt-12 flex flex-col gap-6 rounded-box bg-ink px-6 py-8 text-white md:flex-row md:items-center md:justify-between md:px-8 lg:mt-16 lg:px-10"
         :aria-label="`${labels.inquiryTitle} ${props.product.title}`"
       >
         <div>

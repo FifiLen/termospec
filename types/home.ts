@@ -22,10 +22,6 @@ export interface HomeHeroSlide {
     desktop: HomeHeroImageSource;
     mobile: HomeHeroImageSource;
   };
-  caption: {
-    label: string;
-    text: string;
-  };
   facts?: HomeHeroFact[];
   primaryLink: HomeHeroLink;
   secondaryLink: HomeHeroLink;

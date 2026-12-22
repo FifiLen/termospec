@@ -38,8 +38,8 @@ defineExpose({
   <div id="mobile-navigation-panel" ref="panel" class="pointer-events-auto fixed inset-0 overflow-y-auto overscroll-contain bg-ink text-white lg:hidden">
     <div class="mx-auto flex min-h-full w-full max-w-xl flex-col px-5 py-5 sm:px-7">
       <div class="flex items-center justify-between">
-        <NuxtLink to="/" class="inline-flex min-h-11 items-center" aria-label="Termospec, strona główna" @click="emit('navigate')">
-          <img src="/images/brand/termospec-logo-white.svg" alt="Termospec" width="229" height="33" class="h-auto w-32 sm:w-36">
+        <NuxtLink to="/" class="inline-flex min-h-11 items-center" draggable="false" aria-label="Termospec, strona główna" @click="emit('navigate')">
+          <img src="/images/brand/termospec-logo-white.svg" draggable="false" alt="Termospec" width="229" height="33" class="h-auto w-32 sm:w-36">
         </NuxtLink>
 
         <button type="button" class="grid size-11 place-items-center rounded-full bg-white/10 text-xl text-white transition-colors hover:bg-white/[0.16]" aria-label="Zamknij menu" @click="emit('navigate')">
@@ -51,7 +51,7 @@ defineExpose({
         <NuxtLink
           data-mobile-menu-focus
           to="/o-firmie"
-          class="flex min-h-16 items-center justify-between rounded-[1.25rem] px-5 text-[1.7rem] font-medium tracking-[-0.035em] transition-colors"
+          class="flex min-h-16 items-center justify-between rounded-box px-5 text-[1.7rem] font-medium tracking-[-0.035em] transition-colors"
           :class="route.path === '/o-firmie' ? 'bg-white/10 text-white' : 'text-white/[0.86] hover:bg-white/[0.06]'"
           @click="emit('navigate')"
         >
@@ -61,7 +61,7 @@ defineExpose({
         <div>
           <button
             type="button"
-            class="flex min-h-16 w-full items-center justify-between rounded-[1.25rem] px-5 text-left text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
+            class="flex min-h-16 w-full items-center justify-between rounded-box px-5 text-left text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
             :aria-expanded="isProductsOpen"
             aria-controls="mobile-products-list"
             @click="isProductsOpen = !isProductsOpen"
@@ -70,7 +70,7 @@ defineExpose({
           </button>
           <div id="mobile-products-list" class="grid transition-[grid-template-rows] duration-300" :class="isProductsOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'" :inert="!isProductsOpen">
             <div class="overflow-hidden">
-              <div class="mx-5 mb-4 rounded-[1.25rem] bg-white/[0.06] px-5 py-2">
+              <div class="mx-5 mb-4 rounded-box bg-white/[0.06] px-5 py-2">
                 <NuxtLink to="/produkty" class="flex min-h-11 items-center justify-between border-b border-white/10 text-sm font-semibold text-white" @click="emit('navigate')">
                   pełny katalog <span class="text-brand" aria-hidden="true">→</span>
                 </NuxtLink>
@@ -91,7 +91,7 @@ defineExpose({
         <div>
           <button
             type="button"
-            class="flex min-h-16 w-full items-center justify-between rounded-[1.25rem] px-5 text-left text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
+            class="flex min-h-16 w-full items-center justify-between rounded-box px-5 text-left text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
             :aria-expanded="isServicesOpen"
             aria-controls="mobile-services-list"
             @click="isServicesOpen = !isServicesOpen"
@@ -100,7 +100,7 @@ defineExpose({
           </button>
           <div id="mobile-services-list" class="grid transition-[grid-template-rows] duration-300" :class="isServicesOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'" :inert="!isServicesOpen">
             <div class="overflow-hidden">
-              <div class="mx-5 mb-4 rounded-[1.25rem] bg-white/[0.06] px-5 py-2">
+              <div class="mx-5 mb-4 rounded-box bg-white/[0.06] px-5 py-2">
                 <NuxtLink v-for="service in props.services" :key="service.slug" :to="service.href" class="block border-b border-white/[0.08] py-3 text-sm text-white/62 last:border-b-0 hover:text-white" @click="emit('navigate')">
                   {{ service.label }}
                 </NuxtLink>
@@ -109,13 +109,13 @@ defineExpose({
           </div>
         </div>
 
-        <NuxtLink to="/#kontakt" class="flex min-h-16 items-center justify-between rounded-[1.25rem] px-5 text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]" @click="emit('navigate')">
+        <NuxtLink to="/#kontakt" class="flex min-h-16 items-center justify-between rounded-box px-5 text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]" @click="emit('navigate')">
           <span>kontakt</span><span class="text-base text-white/38" aria-hidden="true">→</span>
         </NuxtLink>
 
         <NuxtLink
           to="/koncesja"
-          class="flex min-h-16 items-center justify-between rounded-[1.25rem] px-5 text-[1.7rem] font-medium tracking-[-0.035em] transition-colors"
+          class="flex min-h-16 items-center justify-between rounded-box px-5 text-[1.7rem] font-medium tracking-[-0.035em] transition-colors"
           :class="route.path === '/koncesja' ? 'bg-white/10 text-white' : 'text-white/[0.86] hover:bg-white/[0.06]'"
           @click="emit('navigate')"
         >
@@ -125,7 +125,7 @@ defineExpose({
         <button
           type="button"
           data-accessibility-trigger
-          class="flex min-h-16 w-full items-center justify-between rounded-[1.25rem] px-5 text-left text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
+          class="flex min-h-16 w-full items-center justify-between rounded-box px-5 text-left text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
           aria-controls="accessibility-panel"
           aria-haspopup="dialog"
           aria-expanded="false"
@@ -138,7 +138,7 @@ defineExpose({
       <a
         v-if="props.serviceHotline"
         :href="telephoneHref(props.serviceHotline.phone)"
-        class="mt-8 rounded-[1.5rem] bg-white/10 p-5 transition-colors hover:bg-white/[0.14]"
+        class="mt-8 rounded-box bg-white/10 p-5 transition-colors hover:bg-white/[0.14]"
       >
         <span class="block text-xs text-white/65">{{ props.serviceHotline.label }}</span>
         <span class="mt-2 block text-2xl font-medium tracking-[-0.025em] text-white">{{ props.serviceHotline.phone }}</span>
@@ -149,8 +149,8 @@ defineExpose({
           <button type="button" class="grid min-h-11 min-w-11 place-items-center rounded-full bg-white px-3 font-semibold text-ink" aria-pressed="true">PL</button>
           <button type="button" class="grid min-h-11 min-w-11 cursor-not-allowed place-items-center rounded-full px-3 text-white/45" aria-pressed="false" disabled title="Wersja angielska w przygotowaniu">EN</button>
         </div>
-        <NuxtLink to="/dofinansowania" class="grid min-h-12 place-items-center overflow-hidden rounded-2xl bg-white px-4 transition-colors hover:bg-chip" aria-label="Dofinansowanie ze środków Unii Europejskiej" @click="emit('navigate')">
-          <NuxtImg src="/panel-dofinansowanie.png" alt="Unia Europejska" width="150" class="max-h-10 w-auto object-contain" />
+        <NuxtLink to="/dofinansowania" class="grid min-h-14 place-items-center overflow-hidden rounded-box bg-white px-4 transition-colors hover:bg-chip" aria-label="Dofinansowanie ze środków Unii Europejskiej" @click="emit('navigate')">
+          <NuxtImg src="/images/brand/dofinansowane-przez-ue.png" alt="Dofinansowane przez Unię Europejską" width="423" height="93" class="h-auto w-40" />
         </NuxtLink>
       </div>
     </div>

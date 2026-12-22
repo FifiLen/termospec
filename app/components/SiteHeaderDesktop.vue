@@ -24,6 +24,8 @@ const emit = defineEmits<{
 
 const route = useRoute();
 const { open: isSearchOpen } = useContentSearch();
+// The pointer closes the panel on every other item of the bar. Focus does not: the panel
+// follows the whole bar in tab order, so closing it there would cut off keyboard users.
 const openMenu = ref<"products" | "services" | null>(null);
 
 // Between lg and xl (14" laptops with Windows scaling) the bar runs in a compact mode.
@@ -47,15 +49,17 @@ watch(() => route.fullPath, () => {
     @mouseleave="openMenu = null"
     @keydown.esc="openMenu = null"
   >
-    <div class="grid min-h-[var(--site-header-bar)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-[1.75rem] bg-white px-[clamp(1rem,1.6vw,1.9rem)] xl:gap-7 shadow-[0_16px_50px_rgb(10_24_71_/_0.08)]">
-      <NuxtLink to="/" aria-label="Termospec, strona główna" class="inline-flex min-h-11 items-center xl:pe-2">
-        <img src="/images/brand/termospec-logo.svg" alt="Termospec" width="275" height="40" class="h-auto w-[clamp(8.5rem,12vw,14.5rem)]">
+    <div class="grid min-h-[var(--site-header-bar)] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-full bg-white px-[clamp(1rem,1.6vw,1.9rem)] xl:gap-7 shadow-[0_16px_50px_rgb(10_24_71_/_0.08)]">
+      <!-- Not draggable: a slight mouse move during the click would start a drag and lose the click. -->
+      <NuxtLink to="/" aria-label="Termospec, strona główna" draggable="false" class="inline-flex min-h-11 items-center xl:pe-2" @mouseenter="openMenu = null">
+        <img src="/images/brand/termospec-logo.svg" draggable="false" alt="Termospec" width="275" height="40" class="h-auto w-[clamp(8.5rem,12vw,14.5rem)]">
       </NuxtLink>
 
-      <nav class="flex items-center gap-[clamp(0rem,1.1vw,1.4rem)] xl:ps-[clamp(1rem,5vw,6.5rem)]" aria-label="Główna nawigacja">
+      <nav class="flex items-center gap-[clamp(0rem,4vw-2.25rem,0.9rem)] xl:gap-[clamp(0rem,1.1vw,1.4rem)] xl:ps-[clamp(0rem,30vw-23.25rem,1rem)]" aria-label="Główna nawigacja">
         <NuxtLink
           to="/o-firmie"
           :class="[navLinkClass, route.path === '/o-firmie' ? 'text-brand' : 'text-heading hover:text-brand']"
+          @mouseenter="openMenu = null"
         >
           O&nbsp;firmie
         </NuxtLink>
@@ -87,19 +91,24 @@ watch(() => route.fullPath, () => {
           Usługi
         </NuxtLink>
 
-        <NuxtLink to="/#kontakt" :class="[navLinkClass, 'text-heading hover:text-brand']">
+        <NuxtLink
+          to="/#kontakt"
+          :class="[navLinkClass, 'text-heading hover:text-brand']"
+          @mouseenter="openMenu = null"
+        >
           Kontakt
         </NuxtLink>
 
         <NuxtLink
           to="/koncesja"
           :class="[navLinkClass, route.path === '/koncesja' ? 'text-brand' : 'text-heading hover:text-brand']"
+          @mouseenter="openMenu = null"
         >
           Koncesja
         </NuxtLink>
       </nav>
 
-      <div class="flex items-center gap-2 xl:gap-3">
+      <div class="flex items-center gap-2 xl:gap-3" @mouseenter="openMenu = null">
         <button
           type="button"
           class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2.5 rounded-full bg-chip px-3 text-sm text-muted transition-colors hover:text-ink xl:px-4"
@@ -157,9 +166,9 @@ watch(() => route.fullPath, () => {
         <NuxtLink
           to="/dofinansowania"
           aria-label="Dofinansowanie ze środków Unii Europejskiej"
-          class="grid h-11 w-24 place-items-center overflow-hidden rounded-full bg-chip px-3 transition-colors hover:bg-field xl:w-32"
+          class="ms-1 inline-flex min-h-11 shrink-0 items-center transition-opacity hover:opacity-75 xl:ms-2"
         >
-          <NuxtImg src="/panel-dofinansowanie.png" alt="Unia Europejska" width="150" class="max-h-9 w-auto object-contain" />
+          <NuxtImg src="/images/brand/dofinansowane-przez-ue.png" alt="Dofinansowane przez Unię Europejską" width="423" height="93" class="h-auto w-[clamp(8.25rem,13vw,13.5rem)]" />
         </NuxtLink>
       </div>
     </div>

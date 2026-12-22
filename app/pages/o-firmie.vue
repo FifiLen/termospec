@@ -18,9 +18,7 @@ await usePageSeo("oFirmie");
       class="pb-[clamp(3.5rem,4.1vw,5rem)] pt-[calc(var(--site-header-height)+clamp(3rem,5vw,6rem))]"
     >
       <div class="design-shell">
-        <SectionEyebrow label="O firmie" />
-
-        <h1 id="about-title" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)] max-w-[28ch] text-balance">
+        <h1 id="about-title" class="design-heading max-w-[28ch] text-balance">
           {{ profile.title }}
         </h1>
 
@@ -31,31 +29,30 @@ await usePageSeo("oFirmie");
         </div>
 
         <NuxtImg
-          src="/budynek-termospec.webp"
+          src="/images/home/zakres-siedziba-termospec.webp"
           sizes="sm:100vw md:100vw lg:100vw xl:100vw 2xl:1776px"
           format="webp"
           preload
           fetchpriority="high"
-          alt="Siedziba i zakład Termospec w Żorach"
-          width="1672"
-          height="941"
+          alt="Siedziba i zakład produkcyjny Termospec w Żorach"
+          width="1775"
+          height="570"
           loading="eager"
           decoding="async"
-          class="mt-[clamp(2.5rem,4vw,4.8rem)] aspect-[2.45/1] min-h-64 w-full rounded-[clamp(1.5rem,4.95vw,5.95rem)] object-cover"
+          class="headquarters-cutout mt-6 h-auto w-full lg:mt-[clamp(1.25rem,2vw,2.4rem)]"
         />
       </div>
     </section>
 
-    <section v-if="profile" v-bind="studioEditable(about?.id)" aria-label="Profil firmy" class="bg-white py-[clamp(3.5rem,4.1vw,5rem)]">
+    <section v-if="profile" v-bind="studioEditable(about?.id)" aria-label="Profil firmy" class="pb-[clamp(3.5rem,4.1vw,5rem)]">
       <div class="design-shell grid gap-10 lg:grid-cols-[58fr_42fr] lg:gap-[clamp(2rem,4vw,4.8rem)]">
         <div>
-          <SectionEyebrow label="Profil" />
-          <p class="mt-[clamp(1.75rem,2.5vw,3rem)] text-[clamp(1.5rem,2.1vw,2.5rem)] font-bold leading-[1.35] tracking-[-0.01em] text-heading">
+          <p class="text-[clamp(1.5rem,2.1vw,2.5rem)] font-bold leading-[1.35] tracking-[-0.01em] text-heading">
             {{ profile.intro }}
           </p>
         </div>
 
-        <article class="rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-surface p-[clamp(1.75rem,3vw,3.6rem)]">
+        <article class="rounded-card bg-white p-[clamp(1.75rem,3vw,3.6rem)]">
           <p class="design-body">
             {{ profile.servicesIntro }}
           </p>
@@ -77,12 +74,12 @@ await usePageSeo("oFirmie");
       </div>
     </section>
 
-    <section v-if="profile?.sections.length" v-bind="studioEditable(about?.id)" aria-label="Podejście do współpracy" class="py-[clamp(3.5rem,4.1vw,5rem)]">
+    <section v-if="profile?.sections.length" v-bind="studioEditable(about?.id)" aria-label="Podejście do współpracy" class="pb-[clamp(3.5rem,4.1vw,5rem)]">
       <div class="design-shell grid gap-5 lg:grid-cols-2 lg:gap-[clamp(1.5rem,3.1vw,3.75rem)]">
         <article
           v-for="(item, index) in profile.sections"
           :key="item.title"
-          class="flex flex-col rounded-[clamp(1.75rem,3.1vw,3.75rem)] p-[clamp(1.75rem,3.85vw,4.6rem)]"
+          class="flex flex-col rounded-card p-[clamp(1.75rem,3.85vw,4.6rem)]"
           :class="index === 0 ? 'bg-ink text-white' : 'bg-white text-heading'"
         >
           <p class="text-[clamp(1.05rem,1.31vw,1.57rem)] font-semibold leading-none" :class="index === 0 ? 'text-white' : 'text-brand'">
@@ -99,10 +96,9 @@ await usePageSeo("oFirmie");
       </div>
     </section>
 
-    <section v-if="milestones.length" v-bind="studioEditable(about?.id)" id="historia" aria-labelledby="history-title" class="bg-white py-[clamp(3.5rem,4.1vw,5rem)]">
+    <section v-if="milestones.length" v-bind="studioEditable(about?.id)" id="historia" aria-labelledby="history-title" class="scroll-mt-[var(--site-header-height)] pt-[clamp(1.5rem,2vw,2.4rem)] pb-[clamp(3.5rem,4.1vw,5rem)]">
       <div class="design-shell">
-        <SectionEyebrow label="Historia firmy" />
-        <h2 id="history-title" class="design-heading mt-[clamp(1.75rem,2.5vw,3rem)]">
+        <h2 id="history-title" class="design-heading">
           Trzy dekady<br class="hidden lg:inline">
           konsekwentnego rozwoju.
         </h2>
@@ -118,10 +114,10 @@ await usePageSeo("oFirmie");
               {{ milestone.year }}
             </p>
             <div aria-hidden="true" class="relative my-[clamp(1.25rem,1.6vw,1.9rem)] hidden h-0.5 bg-line lg:block lg:-me-[clamp(1rem,1.6vw,1.9rem)] lg:group-last:me-0">
-              <span class="absolute start-0 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-brand ring-8 ring-white" />
+              <span class="absolute start-0 top-1/2 size-3.5 -translate-y-1/2 rounded-full bg-brand ring-8 ring-surface" />
             </div>
-            <span aria-hidden="true" class="absolute start-0 top-[0.35em] size-3.5 rounded-full bg-brand ring-4 ring-white lg:hidden" />
-            <article class="mt-4 flex-1 rounded-[clamp(1.5rem,2.1vw,2.5rem)] bg-surface p-[clamp(1.5rem,2vw,2.4rem)] lg:mt-0">
+            <span aria-hidden="true" class="absolute start-0 top-[0.35em] size-3.5 rounded-full bg-brand ring-4 ring-surface lg:hidden" />
+            <article class="mt-4 flex-1 rounded-box bg-white p-[clamp(1.5rem,2vw,2.4rem)] lg:mt-0">
               <h3 class="design-subheading text-[clamp(1.2rem,1.3vw,1.55rem)]">
                 {{ milestone.title }}
               </h3>

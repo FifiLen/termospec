@@ -237,7 +237,7 @@ export const productSchema = z.object({
   }),
   headerSketch: productField(mediaSchema.nullable().default(null), {
     label: "Schemat lub rysunek techniczny",
-    description: "Opcjonalny schemat systemu, rysunek urządzenia albo wizualizacja techniczna.",
+    description: "Obecnie niewidoczny na stronie. Rysunek, który ma być widoczny, dodaj do galerii produktu.",
   }),
   gallery: productField(z.array(mediaSchema).default([]), {
     label: "Galeria produktu",

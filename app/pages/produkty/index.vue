@@ -70,10 +70,17 @@ const firstEntryId = (
   return entries[0]?.id ?? "";
 };
 
+// Keeps the router's own history entry and updates its address: on leaving the page
+// the router writes `current` back, so "back" returns to the selected product.
 const replaceHash = (slug: string) => {
-  if (import.meta.client) {
-    window.history.replaceState(null, "", `#${slug}`);
+  if (!import.meta.client) {
+    return;
   }
+
+  const { history, location } = window;
+  const current = `${location.pathname}${location.search}#${slug}`;
+
+  history.replaceState({ ...history.state, current }, "", current);
 };
 
 const focusCatalogue = async () => {
@@ -296,8 +303,7 @@ await usePageSeo("produkty");
   <main class="min-h-[100svh] bg-surface pb-[clamp(3.5rem,4.1vw,5rem)] pt-[calc(var(--site-header-height)+clamp(2rem,3vw,3.6rem))] text-ink">
     <!-- Lower than PageIntro, so the catalogue stays in the first screen. -->
     <header class="design-shell pb-[clamp(1.5rem,2.1vw,2.5rem)]">
-      <SectionEyebrow label="Produkty" />
-      <h1 id="catalogue-title" class="design-heading mt-[clamp(1rem,1.5vw,1.8rem)]">
+      <h1 id="catalogue-title" class="design-heading">
         Katalog produktów
       </h1>
     </header>
@@ -308,7 +314,7 @@ await usePageSeo("produkty");
     >
       <button
         type="button"
-        class="flex min-h-14 w-full items-center justify-between gap-4 rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-brand px-5 py-3 text-left text-white lg:hidden"
+        class="flex min-h-14 w-full items-center justify-between gap-4 rounded-card bg-brand px-5 py-3 text-left text-white lg:hidden"
         :aria-expanded="isIndexOpen"
         :aria-controls="indexId"
         @click="isIndexOpen = !isIndexOpen"
@@ -337,14 +343,14 @@ await usePageSeo("produkty");
         :expanded-category-slug="expandedCategorySlug"
         :expanded-group-slug="expandedGroupSlug"
         depth="families"
-        class="lg:sticky lg:top-[calc(var(--site-header-height)+1.5rem)] lg:max-h-[calc(100svh-var(--site-header-height)-3rem)]"
+        class="rounded-card lg:sticky lg:top-[calc(var(--site-header-height)+1.5rem)] lg:max-h-[calc(100svh-var(--site-header-height)-3rem)]"
         :class="isIndexOpen ? '' : 'max-lg:hidden'"
         @category-expanded="setCategoryExpanded"
         @group-expanded="setGroupExpanded"
         @select-entry="activateEntry"
       />
 
-      <div class="min-w-0 overflow-clip rounded-[clamp(1.5rem,2.6vw,3.1rem)] bg-white">
+      <div class="min-w-0 overflow-clip rounded-card bg-white">
         <ProductCatalogueCategory
           v-if="activeCategory"
           :key="`${activeCategory.slug}-${activeGroup?.slug || 'category'}`"

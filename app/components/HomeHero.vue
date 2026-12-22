@@ -17,10 +17,6 @@ function slideFacts(slide: HomeHeroSlide) {
   return slide.facts?.length ? slide.facts : props.defaultFacts;
 }
 
-function slideCaption(slide: HomeHeroSlide) {
-  return [slide.caption.label, slide.caption.text].filter(Boolean).join(" / ");
-}
-
 // Art-directed <picture> sources need explicit srcsets, so build them with useImage
 // instead of NuxtImg. The blurred backdrop only needs a small rendition.
 const image = useImage();
@@ -558,22 +554,13 @@ onUnmounted(() => {
             class="hero-stage design-shell flex h-full flex-col justify-end pb-32 pt-28 lg:justify-center lg:pb-[var(--hero-gap)] lg:pt-[calc(var(--site-header-height)+var(--hero-gap))]"
           >
             <div class="max-w-[clamp(20rem,46vw,55rem)]">
-              <p
-                v-if="slideCaption(slide)"
-                data-hero-reveal
-                class="flex items-center gap-5 text-[clamp(0.75rem,0.92vw,1.1rem)] uppercase leading-none tracking-[0.14em] text-white/80"
-              >
-                <span aria-hidden="true" class="h-0.5 w-[clamp(2.5rem,3.65vw,4.4rem)] shrink-0 bg-brand" />
-                <span>{{ slideCaption(slide) }}</span>
-              </p>
-
               <!-- From lg up the title size also follows the window height (browser
                    toolbars differ between Edge, Chrome and Safari), so its width is in em:
                    the line breaks stay the same in every browser, screen and zoom level. -->
               <h2
                 data-hero-reveal
                 :aria-label="slide.title.replace('\n', ' ')"
-                class="mt-[clamp(1.25rem,2.2vw,2.65rem)] max-w-[clamp(17rem,46vw,55rem)] lg:max-w-[9.5em] text-[clamp(2.4rem,min(4.84vw,8.6svh),5.8rem)] font-bold leading-[0.99] tracking-[-0.018em] text-white"
+                class="max-w-[clamp(17rem,46vw,55rem)] lg:max-w-[9.5em] text-[clamp(2.4rem,min(4.84vw,8.6svh),5.8rem)] font-bold leading-[0.99] tracking-[-0.018em] text-white"
               >
                 <span
                   v-for="(line, lineIndex) in slide.title.split('\n')"
