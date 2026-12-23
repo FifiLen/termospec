@@ -9,7 +9,7 @@ const props = defineProps<{ onDark?: boolean }>();
 const route = useRoute();
 const { locale, t } = useSiteLocale();
 
-// The catalogue changes the address without the router, so the selected product or
+// Opening a model sheet changes the address without the router, so the selected model or
 // section is read when the visitor uses the link, not when it is rendered.
 const keepAnchor = (event: Event, target: Locale) => {
   const link = event.currentTarget as HTMLAnchorElement;

@@ -200,6 +200,7 @@ export const pl = {
     breadcrumb: "Ścieżka w katalogu",
     products: "Produkty",
     inPreparation: "Szczegółową ofertę w\u00a0tej grupie przygotowujemy. Opisz obiekt i\u00a0warunki pracy w\u00a0wiadomości e-mail lub zadzwoń do nas.",
+    families: "Rodziny produktów",
     keyParameters: "Najważniejsze parametry",
     description: "Opis",
     aboutCategory: "O\u00a0kategorii:",

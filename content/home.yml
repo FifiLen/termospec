@@ -68,7 +68,7 @@ hero:
           label: obszary zastosowań
       primaryLink:
         label: zobacz produkty
-        href: /produkty#wymienniki-ciepla
+        href: /produkty/wymienniki-ciepla
     - title: |-
         Profesjonalna
         obróbka stali.

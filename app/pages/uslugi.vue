@@ -32,6 +32,7 @@ const metalProcesses = computed(() => {
 
 const serviceNumber = (index: number) => String(index + 1).padStart(2, "0");
 
+useServicesSeo(services, company);
 await usePageSeo("uslugi");
 </script>
 

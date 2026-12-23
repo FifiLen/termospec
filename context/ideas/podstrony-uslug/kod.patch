@@ -1,0 +1,1475 @@
+diff --git a/app/app.vue b/app/app.vue
+index e6e8feb..52a7af9 100644
+--- a/app/app.vue
++++ b/app/app.vue
+@@ -10,7 +10,7 @@ const { locale, t, links } = useSiteLocale()
+ 
+ const company = await useCompany()
+ const services = await useServices()
+-const serviceNavigation = computed(() => toServiceNavigation(services.value, links.value.services))
++const serviceNavigation = computed(() => toServiceNavigation(services.value, locale.value))
+ useSiteSeo(company)
+ useHead({ script: [{ innerHTML: accessibilityBootScript, tagPosition: "head", tagPriority: "critical" }] })
+ 
+diff --git a/app/components/ServiceCards.vue b/app/components/ServiceCards.vue
+new file mode 100644
+index 0000000..7b519cc
+--- /dev/null
++++ b/app/components/ServiceCards.vue
+@@ -0,0 +1,33 @@
++<script setup lang="ts">
++import { servicePath } from "~~/data/locales";
++import type { ServiceContent } from "~~/schemas/service";
++
++// Numbered links to the other service pages; `current` is the open one.
++const props = defineProps<{ services: ServiceContent[]; current: string }>();
++
++const { locale } = useSiteLocale();
++const cards = computed(() => props.services
++  .map((service, index) => ({ service, number: String(index + 1).padStart(2, "0") }))
++  .filter(({ service }) => service.key !== props.current));
++</script>
++
++<template>
++  <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[clamp(1rem,1.6vw,1.9rem)]">
++    <li v-for="{ service, number } in cards" :key="service.slug">
++      <NuxtLink
++        :to="servicePath(locale, service.slug)"
++        prefetch-on="interaction"
++        class="group flex h-full min-h-[clamp(11rem,13vw,15.5rem)] flex-col rounded-box p-[clamp(1.5rem,2vw,2.4rem)] transition-colors"
++        :class="service.key === 'serwis-24-7' ? 'bg-ink text-white hover:bg-brand' : 'bg-white text-heading hover:bg-ink hover:text-white'"
++      >
++        <span class="type-body font-semibold leading-none" :class="service.key === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">
++          {{ number }}
++        </span>
++        <span class="mt-auto pt-8 type-body font-bold leading-[1.25]">
++          {{ service.label }}
++        </span>
++        <span aria-hidden="true" class="mt-4 transition-transform group-hover:translate-x-1" :class="service.key === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">→</span>
++      </NuxtLink>
++    </li>
++  </ul>
++</template>
+diff --git a/app/components/ServiceContact.vue b/app/components/ServiceContact.vue
+new file mode 100644
+index 0000000..f6759cf
+--- /dev/null
++++ b/app/components/ServiceContact.vue
+@@ -0,0 +1,35 @@
++<script setup lang="ts">
++import type { CompanyContent } from "~/composables/useCompany";
++
++const props = defineProps<{ company: CompanyContent | null }>();
++
++const { t, links } = useSiteLocale();
++const studioEditable = useStudioEditable();
++</script>
++
++<template>
++  <section aria-labelledby="services-contact-title" class="py-[clamp(3.5rem,3.75vw,4.5rem)]">
++    <div class="design-shell">
++      <div class="grid gap-10 rounded-card bg-ink p-[clamp(1.75rem,3.85vw,4.6rem)] text-white lg:grid-cols-[58fr_42fr] lg:items-center lg:gap-[clamp(2rem,4vw,4.8rem)]">
++        <div>
++          <h2 id="services-contact-title" class="max-w-[24ch] type-subtitle font-bold leading-tight tracking-[-0.015em] text-white">
++            {{ t.services.contactTitle }}
++          </h2>
++          <p
++            v-if="props.company"
++            v-bind="studioEditable(props.company.id)"
++            class="mt-[clamp(1.5rem,2.1vw,2.5rem)] type-lead leading-[1.6] text-white/90"
++          >
++            <a :href="telephoneHref(props.company.phone)" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ t.common.phonePrefix }} {{ props.company.phone }}</a><br>
++            <a :href="`mailto:${props.company.email}`" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ props.company.email }}</a>
++          </p>
++          <NuxtLink :to="links.contact" class="design-button mt-[clamp(1.5rem,2.1vw,2.5rem)] bg-brand text-white hover:bg-white hover:text-brand">
++            {{ t.common.sendEnquiry }} <span aria-hidden="true">→</span>
++          </NuxtLink>
++        </div>
++
++        <ServiceHotline v-if="props.company" v-bind="studioEditable(props.company.id)" :hotline="props.company.serviceHotline" />
++      </div>
++    </div>
++  </section>
++</template>
+diff --git a/app/components/ServiceDetails.vue b/app/components/ServiceDetails.vue
+index b0d63f4..398f5c3 100644
+--- a/app/components/ServiceDetails.vue
++++ b/app/components/ServiceDetails.vue
+@@ -8,7 +8,7 @@ const props = defineProps<{ sections: ServiceContent["sections"] }>();
+ <template>
+   <div class="mt-[clamp(2rem,3vw,3.6rem)] grid gap-x-[clamp(2rem,4vw,4.8rem)] gap-y-8 lg:grid-cols-2">
+     <div v-for="(section, index) in props.sections" :key="section.title ?? index">
+-      <h3 v-if="section.title" class="design-subheading">{{ section.title }}</h3>
++      <h2 v-if="section.title" class="design-subheading">{{ section.title }}</h2>
+       <p v-for="paragraph in section.paragraphs" :key="paragraph" class="design-body mt-3">
+         {{ paragraph }}
+       </p>
+diff --git a/app/components/ServiceEmergency.vue b/app/components/ServiceEmergency.vue
+new file mode 100644
+index 0000000..9a76d96
+--- /dev/null
++++ b/app/components/ServiceEmergency.vue
+@@ -0,0 +1,70 @@
++<script setup lang="ts">
++import type { CompanyData } from "~~/schemas/company";
++import type { ServiceContent } from "~~/schemas/service";
++
++// `Serwis 24/7`: an emergency visitor needs the number first, so it takes the place of the
++// photo.
++const props = defineProps<{
++  service: ServiceContent;
++  hotline?: CompanyData["serviceHotline"];
++}>();
++
++const studioEditable = useStudioEditable();
++const primary = computed(() => props.service.sections[0]);
++const closing = computed(() => props.service.sections.slice(1).flatMap((section) => section.paragraphs));
++</script>
++
++<template>
++  <section
++    v-bind="studioEditable(props.service.id)"
++    class="py-[clamp(3.5rem,3.75vw,4.5rem)]"
++    :aria-labelledby="`${props.service.slug}-title`"
++  >
++    <div class="design-shell">
++      <div class="rounded-card bg-ink p-[clamp(1.75rem,3.85vw,4.6rem)] text-white">
++        <div class="grid gap-x-[clamp(2rem,4vw,4.8rem)] gap-y-8 lg:grid-cols-2">
++          <div>
++            <h1 :id="`${props.service.slug}-title`" class="design-heading type-title leading-[1.12] tracking-[-0.015em] text-white">
++              {{ props.service.label }}
++            </h1>
++            <div class="mt-[clamp(1.25rem,1.8vw,2.2rem)] space-y-4">
++              <p
++                v-for="(paragraph, index) in props.service.intro"
++                :key="paragraph"
++                :class="index === 0 ? 'design-lead text-white' : 'design-body text-white/75'"
++              >
++                {{ paragraph }}
++              </p>
++            </div>
++          </div>
++
++          <div class="flex flex-col justify-center">
++            <ServiceHotline v-if="props.hotline" :hotline="props.hotline" />
++            <p v-if="props.service.cta" class="design-body mt-[clamp(1.25rem,1.6vw,1.9rem)] font-semibold text-white">
++              {{ props.service.cta }}
++            </p>
++          </div>
++        </div>
++
++        <div class="mt-[clamp(2.5rem,4vw,4.8rem)]">
++          <h2 class="design-subheading text-white">{{ primary?.title }}</h2>
++          <p v-for="paragraph in primary?.paragraphs" :key="paragraph" class="design-body mt-3 max-w-[58rem] text-white/75">
++            {{ paragraph }}
++          </p>
++          <ul class="mt-[clamp(1.25rem,1.8vw,2.2rem)] grid gap-x-[clamp(2rem,3vw,3.6rem)] gap-y-[clamp(0.75rem,1vw,1.2rem)] md:grid-cols-2 xl:grid-cols-3">
++            <li v-for="point in primary?.points" :key="point" class="design-body flex gap-2 text-white">
++              <span aria-hidden="true" class="text-brand">–</span>
++              <span>{{ point }}</span>
++            </li>
++          </ul>
++        </div>
++
++        <div class="mt-[clamp(2.5rem,4vw,4.8rem)] grid gap-x-[clamp(2rem,4vw,4.8rem)] gap-y-5 lg:grid-cols-2">
++          <p v-for="paragraph in closing" :key="paragraph" class="design-body text-white/75">
++            {{ paragraph }}
++          </p>
++        </div>
++      </div>
++    </div>
++  </section>
++</template>
+diff --git a/app/components/ServiceHotline.vue b/app/components/ServiceHotline.vue
+index cd8524d..982a89f 100644
+--- a/app/components/ServiceHotline.vue
++++ b/app/components/ServiceHotline.vue
+@@ -3,13 +3,18 @@ import type { CompanyData } from "~~/schemas/company";
+ 
+ const props = defineProps<{
+   hotline: CompanyData["serviceHotline"];
++  /** Tighter sides for a card narrower than half of the page. */
++  compact?: boolean;
+ }>();
+ </script>
+ 
+ <template>
+   <a
+     :href="telephoneHref(props.hotline.phone)"
+-    class="flex flex-wrap items-center gap-x-[clamp(0.75rem,2.6vw,3.1rem)] gap-y-4 rounded-box bg-brand px-[clamp(1.25rem,3.3vw,4rem)] sm:flex-nowrap py-[clamp(1.25rem,2vw,2.4rem)] text-white transition-colors hover:bg-white hover:text-brand"
++    class="flex flex-wrap items-center gap-y-4 rounded-box bg-brand sm:flex-nowrap py-[clamp(1.25rem,2vw,2.4rem)] text-white transition-colors hover:bg-white hover:text-brand"
++    :class="props.compact
++      ? 'gap-x-[clamp(0.5rem,1.4vw,1.7rem)] px-[clamp(1rem,1.8vw,2.2rem)]'
++      : 'gap-x-[clamp(0.75rem,2.6vw,3.1rem)] px-[clamp(1.25rem,3.3vw,4rem)]'"
+   >
+     <svg
+       class="size-[clamp(2.25rem,4.1vw,4.95rem)] shrink-0"
+@@ -29,7 +34,10 @@ const props = defineProps<{
+       <span class="block type-small font-semibold uppercase leading-none tracking-[0.2em]">
+         {{ props.hotline.label }}
+       </span>
+-      <span class="mt-2 block whitespace-nowrap type-subheading sm:type-subtitle font-bold leading-tight">
++      <span
++        class="mt-2 block whitespace-nowrap type-subheading sm:type-subtitle font-bold leading-tight"
++        :class="props.compact ? 'lg:max-xl:type-subheading' : ''"
++      >
+         {{ props.hotline.phone }}
+       </span>
+     </span>
+diff --git a/app/components/ServiceMachines.vue b/app/components/ServiceMachines.vue
+index 779f770..9d90ad5 100644
+--- a/app/components/ServiceMachines.vue
++++ b/app/components/ServiceMachines.vue
+@@ -14,7 +14,7 @@ const props = defineProps<{ machines: ServiceContent["machines"] }>();
+       class="group rounded-card bg-white"
+     >
+       <summary class="flex cursor-pointer list-none items-center justify-between gap-6 rounded-card px-[clamp(1.75rem,3vw,3.6rem)] py-[clamp(1.1rem,1.5vw,1.8rem)] text-heading transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+-        <h4 class="design-subheading type-lead text-inherit">{{ machine.title }}</h4>
++        <h3 class="design-subheading type-lead text-inherit">{{ machine.title }}</h3>
+         <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-full bg-chip text-ink transition-colors group-open:bg-ink group-open:text-white">
+           <svg class="size-5 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+             <path d="m6 9 6 6 6-6" />
+diff --git a/app/components/ServiceMegaMenu.vue b/app/components/ServiceMegaMenu.vue
+index e8b92b4..8bc5b08 100644
+--- a/app/components/ServiceMegaMenu.vue
++++ b/app/components/ServiceMegaMenu.vue
+@@ -16,6 +16,7 @@ const serviceNumber = (index: number) => String(index + 1).padStart(2, "0");
+         v-for="(service, index) in props.services"
+         :key="service.slug"
+         :to="service.href"
++        prefetch-on="interaction"
+         class="group flex min-h-56 flex-col rounded-nested-6 p-6 transition-colors"
+         :class="service.key === 'serwis-24-7'
+           ? 'bg-ink text-white hover:bg-brand'
+diff --git a/app/components/ServiceOverviewCard.vue b/app/components/ServiceOverviewCard.vue
+new file mode 100644
+index 0000000..d82dc9b
+--- /dev/null
++++ b/app/components/ServiceOverviewCard.vue
+@@ -0,0 +1,135 @@
++<script setup lang="ts">
++import type { CompanyData } from "~~/schemas/company";
++import type { ServiceContent } from "~~/schemas/service";
++
++// One service in the /uslugi overview: photo, the beginning of its intro, a selection of
++// its scope and a link to its page. `Serwis 24/7` shows the phone number in place of a photo.
++const props = defineProps<{
++  service: ServiceContent;
++  number: string;
++  to: string;
++  hotline?: CompanyData["serviceHotline"];
++  /** Narrower card of a desktop row: its list stays in one column. */
++  narrow?: boolean;
++}>();
++
++const VISIBLE_POINTS = 6;
++
++const studioEditable = useStudioEditable();
++const { t } = useSiteLocale();
++const image = useServiceImage(() => props.service.key);
++const isEmergency = computed(() => props.service.key === "serwis-24-7");
++const isMetalworking = computed(() => props.service.key === "obrobka-metali-skrawaniem-i-laserem");
++// Without a photo there is room for the whole scope.
++const scope = computed(() => {
++  return (props.service.sections[0]?.points ?? []).slice(0, image.value ? VISIBLE_POINTS : undefined);
++});
++// A service with nothing but an intro shows all of it, beside its name.
++const isIntroOnly = computed(() => !scope.value.length);
++
++const lists = computed(() => {
++  if (isIntroOnly.value) return [];
++
++  if (isMetalworking.value) {
++    return [
++      // „frezowanie – proces usuwania…”: the explanation is on the service page.
++      { lead: props.service.intro[1], points: scope.value.map((point) => point.split(" – ")[0]!) },
++      { lead: t.value.services.machinesTitle, points: props.service.machines.map((machine) => machine.title) },
++    ];
++  }
++
++  // The points of these two services continue the sentence „wykonujemy m.in.: diagnostykę…”.
++  const isContinued = isEmergency.value || props.service.key === "remonty-urzadzen-chlodniczych";
++
++  return [{
++    lead: isContinued ? t.value.services.repairScopeLead : props.service.sections[0]?.title,
++    points: scope.value,
++  }];
++});
++</script>
++
++<template>
++  <article
++    v-bind="studioEditable(props.service.id)"
++    :aria-labelledby="`${props.service.slug}-title`"
++    class="flex flex-col overflow-hidden rounded-card"
++    :class="isEmergency ? 'bg-ink text-white' : 'bg-white'"
++  >
++    <NuxtImg
++      v-if="image"
++      :src="image.src"
++      sizes="sm:100vw md:100vw lg:60vw xl:60vw 2xl:1040px"
++      format="webp"
++      :alt="image.alt"
++      :width="image.width"
++      :height="image.height"
++      loading="lazy"
++      decoding="async"
++      class="h-[clamp(13rem,22vw,26rem)] w-full object-cover"
++    />
++
++    <div
++      class="flex-1 p-[clamp(1.75rem,3vw,3.6rem)]"
++      :class="isIntroOnly ? 'grid gap-x-[clamp(2rem,4vw,4.8rem)] gap-y-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr]' : 'flex flex-col'"
++    >
++      <div>
++        <p class="type-lead font-semibold leading-none" :class="isEmergency ? 'text-white' : 'text-brand'">
++          {{ props.number }}
++        </p>
++        <h2
++          :id="`${props.service.slug}-title`"
++          class="mt-[clamp(1rem,1.4vw,1.7rem)] max-w-none text-balance type-subtitle font-bold leading-[1.15] tracking-[-0.012em]"
++          :class="isEmergency ? 'text-white' : 'text-heading'"
++        >
++          {{ props.service.label }}
++        </h2>
++      </div>
++
++      <div :class="isIntroOnly ? 'contents' : 'flex flex-1 flex-col'">
++        <div v-if="isIntroOnly" class="space-y-4 lg:col-start-2 lg:row-span-2 lg:row-start-1">
++          <p v-for="paragraph in props.service.intro" :key="paragraph" class="design-body">{{ paragraph }}</p>
++        </div>
++        <p v-else class="design-body mt-[clamp(0.75rem,1vw,1.2rem)] max-w-[46rem]" :class="isEmergency ? 'text-white/80' : ''">
++          {{ summarize(props.service.intro.slice(0, 1)) }}
++        </p>
++
++        <div
++          v-if="lists.length"
++          class="mt-[clamp(1.5rem,2vw,2.4rem)] grid gap-x-[clamp(1.5rem,2.4vw,2.9rem)] gap-y-6"
++          :class="lists.length > 1 ? 'sm:grid-cols-2' : ''"
++        >
++          <div v-for="list in lists" :key="list.lead">
++            <p v-if="list.lead" class="design-body font-semibold" :class="isEmergency ? 'text-white' : 'text-heading'">
++              {{ list.lead }}
++            </p>
++            <ul
++              class="mt-3 grid gap-x-[clamp(1.5rem,2.4vw,2.9rem)] gap-y-[clamp(0.4rem,0.55vw,0.65rem)]"
++              :class="lists.length === 1 ? ['sm:grid-cols-2', props.narrow && 'lg:grid-cols-1'] : ''"
++            >
++              <li v-for="point in list.points" :key="point" class="design-body flex gap-2 leading-[1.42]" :class="isEmergency ? 'text-white' : ''">
++                <span aria-hidden="true" class="text-brand">–</span>
++                <span>{{ point }}</span>
++              </li>
++            </ul>
++          </div>
++        </div>
++
++        <div v-if="!isIntroOnly" aria-hidden="true" class="min-h-[clamp(1.5rem,2vw,2.4rem)] flex-1" />
++
++        <ServiceHotline v-if="isEmergency && props.hotline" compact :hotline="props.hotline" class="mb-[clamp(1rem,1.4vw,1.7rem)]" />
++        <NuxtLink
++          :to="props.to"
++          prefetch-on="interaction"
++          :aria-label="`${t.services.view}: ${props.service.label}`"
++          class="design-button"
++          :class="[
++            isEmergency ? 'bg-white text-ink hover:bg-brand hover:text-white' : 'bg-brand text-white hover:bg-ink',
++            isIntroOnly ? 'justify-self-start lg:col-start-1 lg:row-start-2 lg:self-end' : 'self-start',
++          ]"
++        >
++          {{ t.services.view }} <span aria-hidden="true">→</span>
++        </NuxtLink>
++      </div>
++    </div>
++  </article>
++</template>
+diff --git a/app/components/ServiceScope.vue b/app/components/ServiceScope.vue
+index ecf5d59..7bcbf0f 100644
+--- a/app/components/ServiceScope.vue
++++ b/app/components/ServiceScope.vue
+@@ -5,7 +5,7 @@ const props = defineProps<{ title?: string; lead?: string; points: string[] }>()
+ 
+ <template>
+   <div class="mt-[clamp(1.5rem,2.4vw,2.9rem)] rounded-card bg-white p-[clamp(1.75rem,3vw,3.6rem)]">
+-    <h3 v-if="props.title" class="design-subheading">{{ props.title }}</h3>
++    <h2 v-if="props.title" class="design-subheading">{{ props.title }}</h2>
+     <p v-if="props.lead" class="design-body mt-2">{{ props.lead }}</p>
+     <ul class="mt-[clamp(1.25rem,1.8vw,2.2rem)] grid gap-x-[clamp(2rem,3vw,3.6rem)] gap-y-[clamp(0.75rem,1vw,1.2rem)] md:grid-cols-2 xl:grid-cols-3">
+       <li v-for="point in props.points" :key="point" class="design-body flex gap-2">
+diff --git a/app/components/ServiceSection.vue b/app/components/ServiceSection.vue
+index a9a1f77..13046c8 100644
+--- a/app/components/ServiceSection.vue
++++ b/app/components/ServiceSection.vue
+@@ -1,11 +1,10 @@
+ <script setup lang="ts">
+ import type { ServiceContent } from "~~/schemas/service";
+ 
+-// Shared frame of every service on /uslugi: name, intro and enquiry on the left,
+-// photo on the right, then the service's own blocks from the default slot.
++// Shared frame of a service: name, intro and enquiry on the left, photo on the right,
++// then the service's own blocks from the default slot.
+ const props = defineProps<{
+   service: ServiceContent;
+-  image?: { src: string; alt: string; width: number; height: number };
+   /** Intro paragraphs shown next to the photo; the whole intro by default. */
+   intro?: string[];
+ }>();
+@@ -13,30 +12,30 @@ const props = defineProps<{
+ const studioEditable = useStudioEditable();
+ const { t, links } = useSiteLocale();
+ const intro = computed(() => props.intro ?? props.service.intro);
++const image = useServiceImage(() => props.service.key);
+ </script>
+ 
+ <template>
+   <section
+     v-bind="studioEditable(props.service.id)"
+-    :id="props.service.slug"
+-    class="scroll-mt-[var(--site-header-height)] py-[clamp(3.5rem,3.75vw,4.5rem)]"
++    class="py-[clamp(3.5rem,3.75vw,4.5rem)]"
+     :aria-labelledby="`${props.service.slug}-title`"
+   >
+     <div class="design-shell">
+       <div class="grid gap-x-[clamp(2rem,4vw,4.8rem)] gap-y-8 lg:grid-cols-2">
+-        <div class="lg:py-[clamp(0.5rem,1vw,1.2rem)]" :class="props.image ? '' : 'lg:contents'">
+-          <h2 :id="`${props.service.slug}-title`" class="design-heading type-title leading-[1.12] tracking-[-0.015em]">
++        <div class="lg:py-[clamp(0.5rem,1vw,1.2rem)]" :class="image ? '' : 'lg:contents'">
++          <h1 :id="`${props.service.slug}-title`" class="design-heading type-title leading-[1.12] tracking-[-0.015em]">
+             {{ props.service.label }}
+-          </h2>
++          </h1>
+ 
+-          <div :class="props.image ? 'mt-[clamp(1.25rem,1.8vw,2.2rem)]' : 'max-lg:mt-[clamp(1.25rem,1.8vw,2.2rem)]'">
++          <div :class="image ? 'mt-[clamp(1.25rem,1.8vw,2.2rem)]' : 'max-lg:mt-[clamp(1.25rem,1.8vw,2.2rem)]'">
+             <div class="space-y-4">
+               <p v-for="(paragraph, index) in intro" :key="paragraph" :class="index === 0 ? 'design-lead' : 'design-body'">
+                 {{ paragraph }}
+               </p>
+             </div>
+ 
+-            <template v-if="props.image">
++            <template v-if="image">
+               <p v-if="props.service.cta" class="design-body mt-[clamp(1.25rem,1.8vw,2.2rem)] font-semibold text-heading">
+                 {{ props.service.cta }}
+               </p>
+@@ -48,15 +47,15 @@ const intro = computed(() => props.intro ?? props.service.intro);
+         </div>
+ 
+         <!-- From lg up the photo takes the height of the text, so both columns end together. -->
+-        <div v-if="props.image" class="relative aspect-[4/3] overflow-hidden rounded-card lg:aspect-auto lg:min-h-[clamp(20rem,28vw,34rem)]">
++        <div v-if="image" class="relative aspect-[4/3] overflow-hidden rounded-card lg:aspect-auto lg:min-h-[clamp(20rem,28vw,34rem)]">
+           <NuxtImg
+-            :src="props.image.src"
++            :src="image.src"
+             sizes="sm:100vw md:100vw lg:50vw xl:50vw 2xl:888px"
+             format="webp"
+-            :alt="props.image.alt"
+-            :width="props.image.width"
+-            :height="props.image.height"
+-            loading="lazy"
++            :alt="image.alt"
++            :width="image.width"
++            :height="image.height"
++            loading="eager"
+             decoding="async"
+             class="absolute inset-0 h-full w-full object-cover"
+           />
+diff --git a/app/components/SiteHeaderMobileMenu.vue b/app/components/SiteHeaderMobileMenu.vue
+index ecd29f1..a79c962 100644
+--- a/app/components/SiteHeaderMobileMenu.vue
++++ b/app/components/SiteHeaderMobileMenu.vue
+@@ -27,7 +27,7 @@ const route = useRoute();
+ const { locale, t, links } = useSiteLocale();
+ const panel = ref<HTMLElement | null>(null);
+ const isProductsOpen = ref(route.path.startsWith(links.value.products));
+-const isServicesOpen = ref(route.path === links.value.services);
++const isServicesOpen = ref(route.path.startsWith(links.value.services));
+ 
+ defineExpose({
+   focusFirstItem: () => {
+@@ -104,7 +104,7 @@ defineExpose({
+           <div id="mobile-services-list" class="grid transition-[grid-template-rows] duration-300" :class="isServicesOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'" :inert="!isServicesOpen">
+             <div class="overflow-hidden">
+               <div class="mx-5 mb-4 rounded-box bg-white/[0.06] px-5 py-2">
+-                <NuxtLink v-for="service in props.services" :key="service.slug" :to="service.href" class="block py-3 type-small text-white/62 hover:text-white" @click="emit('navigate')">
++                <NuxtLink v-for="service in props.services" :key="service.slug" :to="service.href" prefetch-on="interaction" class="block py-3 type-small text-white/62 hover:text-white" @click="emit('navigate')">
+                   {{ service.label }}
+                 </NuxtLink>
+               </div>
+diff --git a/app/composables/useServiceImage.ts b/app/composables/useServiceImage.ts
+new file mode 100644
+index 0000000..d519aaa
+--- /dev/null
++++ b/app/composables/useServiceImage.ts
+@@ -0,0 +1,12 @@
++import { serviceImages } from "~~/data/services";
++
++// Photo of a service with its description in the page language; none for services without one.
++export const useServiceImage = (key: () => string) => {
++  const { t } = useSiteLocale();
++
++  return computed(() => {
++    const photo = Object.entries(serviceImages).find(([service]) => service === key())?.[1];
++
++    return photo && { ...photo, alt: t.value.services[photo.alt] };
++  });
++};
+diff --git a/app/composables/useServicesSeo.ts b/app/composables/useServicesSeo.ts
+deleted file mode 100644
+index 97e4b21..0000000
+--- a/app/composables/useServicesSeo.ts
++++ /dev/null
+@@ -1,47 +0,0 @@
+-import type { ServiceContent } from "~~/schemas/service";
+-import type { CompanyContent } from "~/composables/useCompany";
+-
+-// The whole intro; one that ends with a colon continues with the list it announces.
+-const describe = ({ intro, sections }: ServiceContent) => {
+-  const text = intro.join(" ");
+-
+-  return plainSpaces(text.endsWith(":") ? `${text} ${sections[0]?.points.join("; ") ?? ""}.` : text);
+-};
+-
+-// All services share one page, so structured data names each of them for search engines,
+-// with its description and the address of its section.
+-export function useServicesSeo(
+-  services: Ref<ServiceContent[]>,
+-  company: Ref<CompanyContent | null>,
+-) {
+-  const { links } = useSiteLocale();
+-  const siteUrl = useRuntimeConfig().public.siteUrl.replace(/\/+$/, "");
+-
+-  useHead({
+-    script: () => [{
+-      type: "application/ld+json",
+-      key: "services-jsonld",
+-      innerHTML: JSON.stringify({
+-        "@context": "https://schema.org",
+-        "@graph": services.value.map((service) => {
+-          const url = `${siteUrl}${links.value.services}#${service.slug}`;
+-
+-          return {
+-            "@type": "Service",
+-            "@id": url,
+-            url,
+-            name: plainSpaces(service.label),
+-            description: describe(service),
+-            provider: { "@id": `${siteUrl}/#organization` },
+-            ...(service.key === "serwis-24-7" && company.value && {
+-              availableChannel: {
+-                "@type": "ServiceChannel",
+-                servicePhone: { "@type": "ContactPoint", telephone: company.value.serviceHotline.phone },
+-              },
+-            }),
+-          };
+-        }),
+-      }),
+-    }],
+-  });
+-}
+diff --git a/app/pages/uslugi.vue b/app/pages/uslugi.vue
+deleted file mode 100644
+index bee33c1..0000000
+--- a/app/pages/uslugi.vue
++++ /dev/null
+@@ -1,224 +0,0 @@
+-<script setup lang="ts">
+-import type { ServiceLayoutSlug } from "~~/data/services";
+-
+-const company = await useCompany();
+-const services = await useServices();
+-const { t, links } = useSiteLocale();
+-const studioEditable = useStudioEditable();
+-
+-// Each section below is a dedicated layout for one service (see `serviceLayoutSlugs`).
+-const serviceBySlug = (slug: ServiceLayoutSlug) => computed(() => {
+-  return services.value.find((service) => service.key === slug);
+-});
+-
+-const designService = serviceBySlug("projektowanie-systemow-klimatyzacji-i-wentylacji");
+-const emergencyService = serviceBySlug("serwis-24-7");
+-const repairService = serviceBySlug("remonty-urzadzen-chlodniczych");
+-const metalService = serviceBySlug("obrobka-metali-skrawaniem-i-laserem");
+-const weldingService = serviceBySlug("uslugi-spawalnicze-i-konstrukcje-stalowe");
+-
+-const emergencyPrimary = computed(() => emergencyService.value?.sections[0]);
+-const emergencySummary = computed(() => {
+-  return emergencyService.value?.sections.slice(1).flatMap((section) => section.paragraphs) ?? [];
+-});
+-
+-// „frezowanie – proces usuwania…” becomes a name and its explanation.
+-const metalProcesses = computed(() => {
+-  return (metalService.value?.sections[0]?.points ?? []).map((point) => {
+-    const [name = point, ...description] = point.split(" – ");
+-    return { name, description: description.join(" – ") };
+-  });
+-});
+-
+-const serviceNumber = (index: number) => String(index + 1).padStart(2, "0");
+-
+-useServicesSeo(services, company);
+-await usePageSeo("uslugi");
+-</script>
+-
+-<template>
+-  <main :aria-label="t.services.title" class="bg-surface text-ink">
+-    <section
+-      aria-labelledby="services-title"
+-      class="pb-[clamp(3rem,3.4vw,4.1rem)] pt-[calc(var(--site-header-height)+clamp(3rem,5vw,6rem))]"
+-    >
+-      <div class="design-shell">
+-        <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-start lg:gap-0">
+-          <h1 id="services-title" class="design-heading">
+-            {{ t.services.title }}
+-          </h1>
+-
+-          <p class="design-lead max-w-[44rem] lg:pt-[clamp(0.5rem,0.9vw,1.1rem)]">
+-            {{ t.services.lead }}
+-          </p>
+-        </div>
+-
+-        <nav :aria-label="t.services.navigation" class="mt-[clamp(2.5rem,4.15vw,5rem)]">
+-          <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-[clamp(1rem,1.6vw,1.9rem)]">
+-            <li v-for="(service, index) in services" :key="service.slug">
+-              <a
+-                :href="`#${service.slug}`"
+-                class="group flex h-full min-h-[clamp(11rem,13vw,15.5rem)] flex-col rounded-box p-[clamp(1.5rem,2vw,2.4rem)] transition-colors"
+-                :class="service.key === 'serwis-24-7' ? 'bg-ink text-white hover:bg-brand' : 'bg-white text-heading hover:bg-ink hover:text-white'"
+-              >
+-                <span class="type-body font-semibold leading-none" :class="service.key === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">
+-                  {{ serviceNumber(index) }}
+-                </span>
+-                <span class="mt-auto pt-8 type-body font-bold leading-[1.25]">
+-                  {{ service.label }}
+-                </span>
+-                <span aria-hidden="true" class="mt-4 transition-transform group-hover:translate-x-1" :class="service.key === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">→</span>
+-              </a>
+-            </li>
+-          </ul>
+-        </nav>
+-      </div>
+-    </section>
+-
+-    <ServiceSection
+-      v-if="designService"
+-      :service="designService"
+-      :image="{
+-        src: '/images/realizations/uklad-chlodzenia-instalacja-przemyslowa.webp',
+-        alt: t.services.designImageAlt,
+-        width: 1672,
+-        height: 941,
+-      }"
+-    >
+-      <ServiceScope :title="designService.sections[0]?.title" :points="designService.sections[0]?.points ?? []" />
+-      <ServiceDetails :sections="designService.sections.slice(1)" />
+-    </ServiceSection>
+-
+-    <!-- An emergency visitor needs the number first, so it takes the place of the photo. -->
+-    <section
+-      v-if="emergencyService"
+-      v-bind="studioEditable(emergencyService.id)"
+-      :id="emergencyService.slug"
+-      class="scroll-mt-[var(--site-header-height)] py-[clamp(3.5rem,3.75vw,4.5rem)]"
+-      :aria-labelledby="`${emergencyService.slug}-title`"
+-    >
+-      <div class="design-shell">
+-        <div class="rounded-card bg-ink p-[clamp(1.75rem,3.85vw,4.6rem)] text-white">
+-          <div class="grid gap-x-[clamp(2rem,4vw,4.8rem)] gap-y-8 lg:grid-cols-2">
+-            <div>
+-              <h2 :id="`${emergencyService.slug}-title`" class="design-heading type-title leading-[1.12] tracking-[-0.015em] text-white">
+-                {{ emergencyService.label }}
+-              </h2>
+-              <div class="mt-[clamp(1.25rem,1.8vw,2.2rem)] space-y-4">
+-                <p
+-                  v-for="(paragraph, index) in emergencyService.intro"
+-                  :key="paragraph"
+-                  :class="index === 0 ? 'design-lead text-white' : 'design-body text-white/75'"
+-                >
+-                  {{ paragraph }}
+-                </p>
+-              </div>
+-            </div>
+-
+-            <div class="flex flex-col justify-center">
+-              <ServiceHotline v-if="company" :hotline="company.serviceHotline" />
+-              <p v-if="emergencyService.cta" class="design-body mt-[clamp(1.25rem,1.6vw,1.9rem)] font-semibold text-white">
+-                {{ emergencyService.cta }}
+-              </p>
+-            </div>
+-          </div>
+-
+-          <div class="mt-[clamp(2.5rem,4vw,4.8rem)]">
+-            <h3 class="design-subheading text-white">{{ emergencyPrimary?.title }}</h3>
+-            <p v-for="paragraph in emergencyPrimary?.paragraphs" :key="paragraph" class="design-body mt-3 max-w-[58rem] text-white/75">
+-              {{ paragraph }}
+-            </p>
+-            <ul class="mt-[clamp(1.25rem,1.8vw,2.2rem)] grid gap-x-[clamp(2rem,3vw,3.6rem)] gap-y-[clamp(0.75rem,1vw,1.2rem)] md:grid-cols-2 xl:grid-cols-3">
+-              <li v-for="point in emergencyPrimary?.points" :key="point" class="design-body flex gap-2 text-white">
+-                <span aria-hidden="true" class="text-brand">–</span>
+-                <span>{{ point }}</span>
+-              </li>
+-            </ul>
+-          </div>
+-
+-          <div class="mt-[clamp(2.5rem,4vw,4.8rem)] grid gap-x-[clamp(2rem,4vw,4.8rem)] gap-y-5 lg:grid-cols-2">
+-            <p v-for="paragraph in emergencySummary" :key="paragraph" class="design-body text-white/75">
+-              {{ paragraph }}
+-            </p>
+-          </div>
+-        </div>
+-      </div>
+-    </section>
+-
+-    <ServiceSection
+-      v-if="repairService"
+-      :service="repairService"
+-      :image="{
+-        src: '/images/products/chlodziarka-bezposredniego-dzialania-wyrobisko-ujecie-01.webp',
+-        alt: t.services.repairImageAlt,
+-        width: 1672,
+-        height: 941,
+-      }"
+-    >
+-      <ServiceScope
+-        :title="repairService.sections[0]?.title"
+-        :lead="t.services.repairScopeLead"
+-        :points="repairService.sections[0]?.points ?? []"
+-      />
+-      <ServiceDetails :sections="repairService.sections.slice(1)" />
+-    </ServiceSection>
+-
+-    <ServiceSection
+-      v-if="metalService"
+-      :service="metalService"
+-      :intro="metalService.intro.slice(0, 1)"
+-      :image="{
+-        src: '/images/hero/hero-obrobka-stali.jpg',
+-        alt: t.services.metalImageAlt,
+-        width: 1920,
+-        height: 1241,
+-      }"
+-    >
+-      <div class="mt-[clamp(1.5rem,2.4vw,2.9rem)] rounded-card bg-white p-[clamp(1.75rem,3vw,3.6rem)]">
+-        <p v-for="paragraph in metalService.intro.slice(1)" :key="paragraph" class="design-body">{{ paragraph }}</p>
+-        <dl class="mt-[clamp(1.25rem,1.8vw,2.2rem)] grid gap-x-[clamp(1.25rem,2vw,2.4rem)] gap-y-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+-          <div v-for="process in metalProcesses" :key="process.name">
+-            <dt class="design-subheading type-lead first-letter:uppercase">{{ process.name }}</dt>
+-            <dd class="design-body mt-2">{{ process.description }}</dd>
+-          </div>
+-        </dl>
+-      </div>
+-
+-      <h3 class="mt-[clamp(2.5rem,4vw,4.8rem)] type-subtitle font-bold leading-[1.2] tracking-[-0.01em] text-heading">
+-        {{ t.services.machinesTitle }}
+-      </h3>
+-      <ServiceMachines class="mt-[clamp(1.25rem,1.8vw,2.2rem)]" :machines="metalService.machines" />
+-      <p v-if="metalService.closing" class="design-body mt-[clamp(1.5rem,2.1vw,2.5rem)] max-w-[60rem]">
+-        {{ metalService.closing }}
+-      </p>
+-    </ServiceSection>
+-
+-    <!-- No photo until the client supplies one of welding or steel structures. -->
+-    <ServiceSection v-if="weldingService" :service="weldingService" />
+-
+-    <section aria-labelledby="services-contact-title" class="py-[clamp(3.5rem,3.75vw,4.5rem)]">
+-      <div class="design-shell">
+-        <div class="grid gap-10 rounded-card bg-ink p-[clamp(1.75rem,3.85vw,4.6rem)] text-white lg:grid-cols-[58fr_42fr] lg:items-center lg:gap-[clamp(2rem,4vw,4.8rem)]">
+-          <div>
+-            <h2 id="services-contact-title" class="max-w-[24ch] type-subtitle font-bold leading-tight tracking-[-0.015em] text-white">
+-              {{ t.services.contactTitle }}
+-            </h2>
+-            <p
+-              v-if="company"
+-              v-bind="studioEditable(company.id)"
+-              class="mt-[clamp(1.5rem,2.1vw,2.5rem)] type-lead leading-[1.6] text-white/90"
+-            >
+-              <a :href="telephoneHref(company.phone)" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ t.common.phonePrefix }} {{ company.phone }}</a><br>
+-              <a :href="`mailto:${company.email}`" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ company.email }}</a>
+-            </p>
+-            <NuxtLink :to="links.contact" class="design-button mt-[clamp(1.5rem,2.1vw,2.5rem)] bg-brand text-white hover:bg-white hover:text-brand">
+-              {{ t.common.sendEnquiry }} <span aria-hidden="true">→</span>
+-            </NuxtLink>
+-          </div>
+-
+-          <ServiceHotline v-if="company" v-bind="studioEditable(company.id)" :hotline="company.serviceHotline" />
+-        </div>
+-      </div>
+-    </section>
+-  </main>
+-</template>
+diff --git a/app/pages/uslugi/[slug].vue b/app/pages/uslugi/[slug].vue
+new file mode 100644
+index 0000000..e81b43b
+--- /dev/null
++++ b/app/pages/uslugi/[slug].vue
+@@ -0,0 +1,99 @@
++<script setup lang="ts">
++import { servicePath } from "~~/data/locales";
++
++const company = await useCompany();
++const services = await useServices();
++const { locale, t, links } = useSiteLocale();
++const route = useRoute();
++
++const service = computed(() => services.value.find(({ slug }) => slug === route.params.slug));
++
++if (!service.value) {
++  throw createError({ statusCode: 404, statusMessage: "Not Found", fatal: true });
++}
++
++// „frezowanie – proces usuwania…” becomes a name and its explanation.
++const metalProcesses = computed(() => {
++  return (service.value?.sections[0]?.points ?? []).map((point) => {
++    const [name = point, ...description] = point.split(" – ");
++    return { name, description: description.join(" – ") };
++  });
++});
++
++useBreadcrumbSeo(() => service.value
++  ? [
++      { name: t.value.services.title, path: links.value.services },
++      { name: service.value.label, path: servicePath(locale.value, service.value.slug) },
++    ]
++  : []);
++await usePageSeo("uslugi", () => service.value && {
++  title: plainSpaces(service.value.seo?.title || service.value.label),
++  description: plainSpaces(service.value.seo?.description || summarize(service.value.intro)),
++});
++</script>
++
++<template>
++  <main v-if="service" :aria-label="service.label" class="bg-surface pt-[calc(var(--site-header-height)+clamp(2.5rem,4vw,4.8rem))] text-ink">
++    <nav :aria-label="t.services.breadcrumb" class="design-shell">
++      <ol class="flex items-center gap-x-2 type-small text-muted">
++        <li><NuxtLink :to="links.services" class="transition-colors hover:text-brand">{{ t.services.title }}</NuxtLink></li>
++        <li aria-hidden="true" class="text-brand">›</li>
++      </ol>
++    </nav>
++
++    <!-- Each service has a dedicated layout (see `serviceLayoutSlugs`). -->
++    <ServiceEmergency
++      v-if="service.key === 'serwis-24-7'"
++      :service="service"
++      :hotline="company?.serviceHotline"
++      class="pt-[clamp(1rem,1.2vw,1.5rem)]"
++    />
++
++    <ServiceSection
++      v-else-if="service.key === 'obrobka-metali-skrawaniem-i-laserem'"
++      :service="service"
++      :intro="service.intro.slice(0, 1)"
++      class="pt-[clamp(0.75rem,1vw,1.25rem)]"
++    >
++      <div class="mt-[clamp(1.5rem,2.4vw,2.9rem)] rounded-card bg-white p-[clamp(1.75rem,3vw,3.6rem)]">
++        <p v-for="paragraph in service.intro.slice(1)" :key="paragraph" class="design-body">{{ paragraph }}</p>
++        <dl class="mt-[clamp(1.25rem,1.8vw,2.2rem)] grid gap-x-[clamp(1.25rem,2vw,2.4rem)] gap-y-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
++          <div v-for="process in metalProcesses" :key="process.name">
++            <dt class="design-subheading type-lead first-letter:uppercase">{{ process.name }}</dt>
++            <dd class="design-body mt-2">{{ process.description }}</dd>
++          </div>
++        </dl>
++      </div>
++
++      <h2 class="max-w-none mt-[clamp(2.5rem,4vw,4.8rem)] type-subtitle font-bold leading-[1.2] tracking-[-0.01em] text-heading">
++        {{ t.services.machinesTitle }}
++      </h2>
++      <ServiceMachines class="mt-[clamp(1.25rem,1.8vw,2.2rem)]" :machines="service.machines" />
++      <p v-if="service.closing" class="design-body mt-[clamp(1.5rem,2.1vw,2.5rem)] max-w-[60rem]">
++        {{ service.closing }}
++      </p>
++    </ServiceSection>
++
++    <ServiceSection v-else :service="service" class="pt-[clamp(0.75rem,1vw,1.25rem)]">
++      <template v-if="service.sections.length">
++        <ServiceScope
++          :title="service.sections[0]?.title"
++          :lead="service.key === 'remonty-urzadzen-chlodniczych' ? t.services.repairScopeLead : undefined"
++          :points="service.sections[0]?.points ?? []"
++        />
++        <ServiceDetails :sections="service.sections.slice(1)" />
++      </template>
++    </ServiceSection>
++
++    <section aria-labelledby="other-services-title" class="py-[clamp(1.5rem,2vw,2.4rem)]">
++      <div class="design-shell">
++        <h2 id="other-services-title" class="max-w-none type-subtitle font-bold leading-[1.2] tracking-[-0.01em] text-heading">
++          {{ t.services.others }}
++        </h2>
++        <ServiceCards :services="services" :current="service.key" class="mt-[clamp(1.25rem,1.8vw,2.2rem)]" />
++      </div>
++    </section>
++
++    <ServiceContact :company="company" />
++  </main>
++</template>
+diff --git a/app/pages/uslugi/index.vue b/app/pages/uslugi/index.vue
+new file mode 100644
+index 0000000..dc3cdf7
+--- /dev/null
++++ b/app/pages/uslugi/index.vue
+@@ -0,0 +1,61 @@
++<script setup lang="ts">
++import { servicePath } from "~~/data/locales";
++
++const company = await useCompany();
++const services = await useServices();
++const { locale, t } = useSiteLocale();
++
++// Links from before services had their own pages: `/uslugi#serwis-24-7`.
++const route = useRoute();
++const openLinkedService = () => {
++  const service = services.value.find(({ slug }) => route.hash === `#${slug}`);
++
++  if (service) {
++    void navigateTo(servicePath(locale.value, service.slug), { replace: true });
++  }
++};
++onMounted(openLinkedService);
++// On the first load the router learns the `#…` part only after mounting.
++watch(() => route.hash, openLinkedService);
++
++const cardWidths = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-5", "lg:col-span-7"];
++
++await usePageSeo("uslugi");
++</script>
++
++<template>
++  <main :aria-label="t.services.title" class="bg-surface text-ink">
++    <section
++      aria-labelledby="services-title"
++      class="pb-[clamp(1.5rem,2vw,2.4rem)] pt-[calc(var(--site-header-height)+clamp(3rem,5vw,6rem))]"
++    >
++      <div class="design-shell">
++        <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-start lg:gap-0">
++          <h1 id="services-title" class="design-heading">
++            {{ t.services.title }}
++          </h1>
++
++          <p class="design-lead max-w-[44rem] lg:pt-[clamp(0.5rem,0.9vw,1.1rem)]">
++            {{ t.services.lead }}
++          </p>
++        </div>
++
++        <!-- Rows of a wide and a narrow card, mirrored; the last service spans the page. -->
++        <div class="mt-[clamp(2.5rem,4.15vw,5rem)] grid gap-5 lg:grid-cols-12 lg:gap-[clamp(1.25rem,1.6vw,1.9rem)]">
++          <ServiceOverviewCard
++            v-for="(service, index) in services"
++            :key="service.key"
++            :service="service"
++            :number="String(index + 1).padStart(2, '0')"
++            :to="servicePath(locale, service.slug)"
++            :hotline="company?.serviceHotline"
++            :narrow="cardWidths[index] === 'lg:col-span-5'"
++            :class="cardWidths[index] ?? 'lg:col-span-12'"
++          />
++        </div>
++      </div>
++    </section>
++
++    <ServiceContact :company="company" />
++  </main>
++</template>
+diff --git a/app/utils/summarize.ts b/app/utils/summarize.ts
+index e400c8d..e4036f0 100644
+--- a/app/utils/summarize.ts
++++ b/app/utils/summarize.ts
+@@ -1,9 +1,9 @@
+ const MAX_LENGTH = 160;
+ 
+-// A search-result description made from page copy: whole sentences that fit,
++// A search-result description or a teaser made from page copy: whole sentences that fit,
+ // or the first sentence cut at a word.
+ export const summarize = (paragraphs: string[]) => {
+-  // Non-breaking spaces stay; `plainSpaces` replaces them where a text is not laid out.
++  // Non-breaking spaces stay: a teaser is laid out like the text it comes from.
+   const text = paragraphs.join(" ").replace(/[ \t\r\n]+/g, " ").trim();
+ 
+   if (text.length <= MAX_LENGTH) {
+diff --git a/content/en/seo.yml b/content/en/seo.yml
+index 9f64ca7..b45c67a 100644
+--- a/content/en/seo.yml
++++ b/content/en/seo.yml
+@@ -5,8 +5,8 @@ oFirmie:
+   tytul: About us – refrigeration equipment manufacturer
+   opis: Termospec provides end-to-end delivery and servicing of high-capacity air-conditioning and ventilation systems.
+ uslugi:
+-  tytul: "Services: 24/7 refrigeration service, design, overhauls"
+-  opis: Industrial air-conditioning and ventilation design, round-the-clock service and overhauls of refrigeration equipment, CNC metalworking, welding and steel structures.
++  tytul: Services – design, 24/7 service, overhauls
++  opis: "Termospec services: design of air-conditioning and ventilation systems, 24/7 service, overhauls of refrigeration equipment, metalworking and steel structures."
+ produkty:
+   tytul: "Products: refrigeration units, air coolers, evaporators"
+   opis: "Termospec product catalogue: refrigeration units, air coolers, evaporators, evaporative water coolers, pressure reduction systems, vessels, control systems and fans."
+diff --git a/content/en/services/obrobka-metali-skrawaniem-i-laserem.yml b/content/en/services/obrobka-metali-skrawaniem-i-laserem.yml
+index 8333ca4..ab98cdb 100644
+--- a/content/en/services/obrobka-metali-skrawaniem-i-laserem.yml
++++ b/content/en/services/obrobka-metali-skrawaniem-i-laserem.yml
+@@ -1,4 +1,7 @@
+ label: Metalworking
++seo:
++  title: Metalworking – CNC, laser, plasma
++  description: "Milling, turning, grinding, drilling, laser and plasma cutting. Our own CNC machine shop: Mazak, SMEC, a plasma cutter and a laser cutter."
+ intro:
+   - CNC (Computer Numerical Control) machines made a breakthrough in industrial production possible, thanks to the automation and precision of machining.
+   - "Termospec provides the following services in this field:"
+diff --git a/content/en/services/projektowanie-systemow-klimatyzacji-i-wentylacji.yml b/content/en/services/projektowanie-systemow-klimatyzacji-i-wentylacji.yml
+index 4ca44a0..b26312b 100644
+--- a/content/en/services/projektowanie-systemow-klimatyzacji-i-wentylacji.yml
++++ b/content/en/services/projektowanie-systemow-klimatyzacji-i-wentylacji.yml
+@@ -1,4 +1,6 @@
+ label: Industrial air-conditioning and ventilation design
++seo:
++  title: Industrial air-conditioning and ventilation design
+ intro:
+   - We design modern, efficient air-conditioning and ventilation systems for industrial, production, warehouse and commercial facilities. We prepare each design individually, taking into account the specifics of the facility, its purpose, the process requirements and the applicable standards and regulations.
+ sections:
+diff --git a/content/en/services/serwis-24-7.yml b/content/en/services/serwis-24-7.yml
+index 8c6a79b..8ddaf95 100644
+--- a/content/en/services/serwis-24-7.yml
++++ b/content/en/services/serwis-24-7.yml
+@@ -1,4 +1,7 @@
+ label: 24/7 service
++seo:
++  title: 24/7 refrigeration equipment service
++  description: "Round-the-clock service for refrigeration equipment: diagnostics, breakdown repairs, repair of compressors, condensers and evaporators, inspections."
+ intro:
+   - A breakdown of refrigeration equipment can lead to downtime, product losses and disruption to the operation of the entire facility. That is why we offer a 24/7 service for refrigeration equipment, providing a fast response and professional technical assistance in the event of sudden breakdowns.
+   - We service refrigeration equipment used in industrial and production plants, warehouses, shops, cold stores and other facilities that require reliable cooling.
+diff --git a/content/seo.yml b/content/seo.yml
+index 545b237..e1b064e 100644
+--- a/content/seo.yml
++++ b/content/seo.yml
+@@ -5,8 +5,8 @@ oFirmie:
+   tytul: O firmie – producent urządzeń chłodniczych
+   opis: Termospec zapewnia kompleksową realizację i obsługę instalacji klimatyzacyjnych oraz wentylacyjnych o dużych mocach.
+ uslugi:
+-  tytul: "Usługi: serwis chłodniczy 24/7, projektowanie, remonty"
+-  opis: Projektowanie przemysłowej klimatyzacji i wentylacji, całodobowy serwis i remonty urządzeń chłodniczych, obróbka metali CNC, spawanie i konstrukcje stalowe.
++  tytul: Usługi – projektowanie, serwis 24/7, remonty
++  opis: "Zakres usług Termospec: projektowanie systemów klimatyzacji i wentylacji, serwis 24/7, remonty urządzeń chłodniczych, obróbka metali oraz konstrukcje stalowe."
+ produkty:
+   tytul: "Produkty: agregaty chłodnicze, chłodnice, parowniki"
+   opis: "Katalog produktów Termospec: agregaty chłodnicze, chłodnice powietrza, parowniki, chłodnice wyparne, systemy redukcji ciśnienia, zbiorniki, sterowanie i wentylatory."
+diff --git a/content/services/obrobka-metali-skrawaniem-i-laserem.yml b/content/services/obrobka-metali-skrawaniem-i-laserem.yml
+index 8a49e92..ea7824a 100644
+--- a/content/services/obrobka-metali-skrawaniem-i-laserem.yml
++++ b/content/services/obrobka-metali-skrawaniem-i-laserem.yml
+@@ -1,4 +1,7 @@
+ label: Obróbka metali
++seo:
++  title: Obróbka metali – CNC, laser, plazma
++  description: "Frezowanie, toczenie, szlifowanie, wiercenie oraz cięcie laserem i plazmą. Własny park maszynowy CNC: Mazak, SMEC, wypalarka plazmowa i wycinarka laserowa."
+ intro:
+   - Maszyny CNC (Computer Numerical Control) umożliwiły przełom w produkcji przemysłowej dzięki automatyzacji i precyzji obróbki skrawaniem.
+   - "Firma Termospec świadczy następujące usługi w tym zakresie:"
+diff --git a/content/services/projektowanie-systemow-klimatyzacji-i-wentylacji.yml b/content/services/projektowanie-systemow-klimatyzacji-i-wentylacji.yml
+index 534af36..794b8c5 100644
+--- a/content/services/projektowanie-systemow-klimatyzacji-i-wentylacji.yml
++++ b/content/services/projektowanie-systemow-klimatyzacji-i-wentylacji.yml
+@@ -1,4 +1,6 @@
+ label: Projektowanie przemysłowych systemów klimatyzacji i wentylacji
++seo:
++  title: Projektowanie klimatyzacji i wentylacji przemysłowej
+ intro:
+   - Projektujemy nowoczesne i wydajne systemy klimatyzacji oraz wentylacji dla obiektów przemysłowych, produkcyjnych, magazynowych i komercyjnych. Każdy projekt przygotowujemy indywidualnie, uwzględniając specyfikę obiektu, jego przeznaczenie, wymagania technologiczne oraz obowiązujące normy i przepisy.
+ sections:
+diff --git a/content/services/serwis-24-7.yml b/content/services/serwis-24-7.yml
+index 366920d..0b23802 100644
+--- a/content/services/serwis-24-7.yml
++++ b/content/services/serwis-24-7.yml
+@@ -1,4 +1,7 @@
+ label: Serwis 24/7
++seo:
++  title: Serwis urządzeń chłodniczych 24/7
++  description: "Całodobowy serwis urządzeń chłodniczych: diagnostyka, usuwanie awarii, naprawa sprężarek, skraplaczy i parowników, przeglądy techniczne i konserwacja."
+ intro:
+   - Awaria urządzeń chłodniczych może prowadzić do przestojów, strat produktów oraz zakłócenia pracy całego obiektu. Dlatego oferujemy całodobowy serwis urządzeń chłodniczych 24/7, zapewniając szybką reakcję i profesjonalną pomoc techniczną w przypadku nagłych awarii.
+   - Obsługujemy urządzenia chłodnicze stosowane w zakładach przemysłowych, produkcyjnych, magazynach, sklepach, chłodniach oraz innych obiektach wymagających niezawodnego chłodzenia.
+diff --git a/data/locales.ts b/data/locales.ts
+index 48a5640..3def4bd 100644
+--- a/data/locales.ts
++++ b/data/locales.ts
+@@ -25,34 +25,40 @@ export const localeOfPath = (path: string): Locale => {
+   return /^\/en(?:\/|$)/.test(path) ? "en" : "pl";
+ };
+ 
+-// Catalogue categories and families have their own addresses.
+-export const cataloguePath = (locale: Locale, slug: string) => {
+-  return `${localizedRoutes.products[locale]}/${slug}`;
++// Pages whose parts have their own addresses: catalogue categories and families, services.
++const parentPages = ["products", "services"] as const;
++
++const subpagePath = (page: (typeof parentPages)[number]) => (locale: Locale, slug: string) => {
++  return `${localizedRoutes[page][locale]}/${slug}`;
+ };
+ 
+-const catalogueSlugOfPath = (path: string) => {
+-  const catalogue = cataloguePath(localeOfPath(path), "");
++export const cataloguePath = subpagePath("products");
++export const servicePath = subpagePath("services");
++
++const subpageOfPath = (path: string) => {
++  const locale = localeOfPath(path);
+   const normalized = withoutTrailingSlash(path);
++  const page = parentPages.find((parent) => normalized.startsWith(`${localizedRoutes[parent][locale]}/`));
+ 
+-  return normalized.startsWith(catalogue) ? normalized.slice(catalogue.length) : undefined;
++  return page && { page, slug: normalized.slice(localizedRoutes[page][locale].length + 1) };
+ };
+ 
+ export const pageOfPath = (path: string): PageKey | undefined => {
+   const normalized = withoutTrailingSlash(path);
+ 
+-  return catalogueSlugOfPath(normalized) ? "products" : pageKeys.find((page) => {
++  return subpageOfPath(normalized)?.page ?? pageKeys.find((page) => {
+     return locales.some((locale) => localizedRoutes[page][locale] === normalized);
+   });
+ };
+ 
+ // The same page in the given language; an address without a counterpart leads home,
+-// a catalogue page without one leads to the main catalogue page.
++// a subpage without one leads to its parent page.
+ export const pathInLocale = (path: string, locale: Locale): string => {
+-  const currentSlug = catalogueSlugOfPath(path);
+-  const slug = currentSlug && (locale === localeOfPath(path) ? currentSlug : anchorIn(locale, currentSlug));
++  const subpage = subpageOfPath(path);
++  const slug = subpage && (locale === localeOfPath(path) ? subpage.slug : anchorIn(locale, subpage.slug));
+ 
+-  return slug
+-    ? cataloguePath(locale, slug)
++  return subpage && slug
++    ? subpagePath(subpage.page)(locale, slug)
+     : localizedRoutes[pageOfPath(path) ?? "home"][locale];
+ };
+ 
+diff --git a/data/messages/en.ts b/data/messages/en.ts
+index 587243a..c9b619a 100644
+--- a/data/messages/en.ts
++++ b/data/messages/en.ts
+@@ -162,6 +162,9 @@ export const en: Messages = {
+     title: "Services",
+     lead: "Beyond manufacturing itself, we offer a wide range of services – from system design and upgrades, through equipment installation and commissioning, to regular servicing, maintenance and overhauls.",
+     navigation: "Range of services",
++    others: "Other services",
++    view: "view service",
++    breadcrumb: "Breadcrumb",
+     designImageAlt: "Termospec industrial refrigeration system",
+     repairImageAlt: "Termospec refrigeration unit in operation",
+     metalImageAlt: "Steel machining at the Termospec plant",
+diff --git a/data/messages/pl.ts b/data/messages/pl.ts
+index 5a99405..09fa980 100644
+--- a/data/messages/pl.ts
++++ b/data/messages/pl.ts
+@@ -172,6 +172,9 @@ export const pl = {
+     title: "Usługi",
+     lead: "Poza działalnością stricte produkcyjną oferujemy szeroki zakres usług – od projektowania i\u00a0modernizacji instalacji, poprzez montaż i\u00a0uruchomienie urządzeń, aż po ich regularny serwis, konserwację oraz remonty.",
+     navigation: "Zakres usług",
++    others: "Pozostałe usługi",
++    view: "zobacz usługę",
++    breadcrumb: "Ścieżka strony",
+     designImageAlt: "Przemysłowa instalacja chłodnicza Termospec",
+     repairImageAlt: "Urządzenie chłodnicze Termospec podczas pracy",
+     metalImageAlt: "Obróbka stali w zakładzie Termospec",
+diff --git a/data/navigation.ts b/data/navigation.ts
+index a29c443..4200c1a 100644
+--- a/data/navigation.ts
++++ b/data/navigation.ts
+@@ -1,11 +1,12 @@
++import { servicePath, type Locale } from "./locales";
+ import type { ServiceNavigationItem } from "~~/types/navigation";
+ 
+ export const toServiceNavigation = (
+   services: Array<{ key: string; label: string; slug: string }>,
+-  servicesPath: string,
++  locale: Locale,
+ ): ServiceNavigationItem[] => services.map(({ key, label, slug }) => ({
+   key,
+   label,
+   slug,
+-  href: `${servicesPath}#${slug}`,
++  href: servicePath(locale, slug),
+ }));
+diff --git a/data/search.ts b/data/search.ts
+index 547e8cf..0b90157 100644
+--- a/data/search.ts
++++ b/data/search.ts
+@@ -32,7 +32,7 @@ export const searchQuickLinks: Record<"pl" | "en", SearchQuickLinkGroup[]> = {
+         {
+           label: "Serwis i wsparcie techniczne",
+           description: "Utrzymanie ruchu, serwis urządzeń oraz zgłoszenia przeglądów i awarii.",
+-          to: "/uslugi#serwis-24-7",
++          to: "/uslugi/serwis-24-7",
+           icon: "i-lucide-file",
+         },
+       ],
+@@ -100,7 +100,7 @@ export const searchQuickLinks: Record<"pl" | "en", SearchQuickLinkGroup[]> = {
+         {
+           label: "Service and technical support",
+           description: "Plant maintenance, equipment servicing, inspection requests and breakdown reports.",
+-          to: "/en/services#service-24-7",
++          to: "/en/services/service-24-7",
+           icon: "i-lucide-file",
+         },
+       ],
+diff --git a/data/services.ts b/data/services.ts
+index c751305..7e019f3 100644
+--- a/data/services.ts
++++ b/data/services.ts
+@@ -1,7 +1,7 @@
+ // Service copy lives in the Studio-editable `content/services/<slug>.yml` files.
+-// Each service has its own designed layout on /uslugi, so the page and the
+-// services menu show only these slugs, in this order. A new service file stays
+-// hidden until it gets a layout here and in `app/pages/uslugi.vue`.
++// Each service has its own page with a designed layout, so the overview and the services
++// menu show only these slugs, in this order. A new service file stays hidden until it
++// gets a layout here and in `app/pages/uslugi/[slug].vue`.
+ export const serviceLayoutSlugs = [
+   "projektowanie-systemow-klimatyzacji-i-wentylacji",
+   "serwis-24-7",
+@@ -12,6 +12,30 @@ export const serviceLayoutSlugs = [
+ 
+ export type ServiceLayoutSlug = (typeof serviceLayoutSlugs)[number];
+ 
++// Photo of a service on its page and in the overview; `alt` names a text in
++// `data/messages`. `Serwis 24/7` shows the phone number instead, and welding has no photo
++// until the client supplies one.
++export const serviceImages = {
++  "projektowanie-systemow-klimatyzacji-i-wentylacji": {
++    src: "/images/realizations/uklad-chlodzenia-instalacja-przemyslowa.webp",
++    alt: "designImageAlt",
++    width: 1672,
++    height: 941,
++  },
++  "remonty-urzadzen-chlodniczych": {
++    src: "/images/products/chlodziarka-bezposredniego-dzialania-wyrobisko-ujecie-01.webp",
++    alt: "repairImageAlt",
++    width: 1672,
++    height: 941,
++  },
++  "obrobka-metali-skrawaniem-i-laserem": {
++    src: "/images/hero/hero-obrobka-stali.jpg",
++    alt: "metalImageAlt",
++    width: 1920,
++    height: 1241,
++  },
++} as const satisfies Partial<Record<ServiceLayoutSlug, object>>;
++
+ export const orderServicesByLayout = <T extends { slug: string }>(services: T[]) => {
+   return serviceLayoutSlugs.flatMap((slug) => {
+     const service = services.find((item) => item.slug === slug);
+diff --git a/nuxt.config.ts b/nuxt.config.ts
+index c77cb08..0d3e9e2 100644
+--- a/nuxt.config.ts
++++ b/nuxt.config.ts
+@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs'
+ import tailwindcss from '@tailwindcss/vite'
+ import { parse } from 'yaml'
+ import { cataloguePageSlugs } from './data/catalogue-pages'
+-import { cataloguePath, localizedRoutes, pathInLocale } from './data/locales'
++import { cataloguePath, localizedRoutes, pathInLocale, servicePath } from './data/locales'
++import { serviceLayoutSlugs } from './data/services'
+ 
+ const studioMode = process.env.NUXT_STUDIO_ENABLED
+ const enableStudio = studioMode === '1'
+@@ -10,9 +11,10 @@ const publicRoutes = Object.values(localizedRoutes)
+ const catalogue = parse(readFileSync(new URL('./content/catalogue.yml', import.meta.url), 'utf8'))
+ const prerenderedPaths = [
+   ...publicRoutes.flatMap(({ pl, en }) => [pl, en]),
+-  ...cataloguePageSlugs(catalogue)
+-    .map(slug => cataloguePath('pl', slug))
+-    .flatMap(path => [path, pathInLocale(path, 'en')]),
++  ...[
++    ...cataloguePageSlugs(catalogue).map(slug => cataloguePath('pl', slug)),
++    ...serviceLayoutSlugs.map(slug => servicePath('pl', slug)),
++  ].flatMap(path => [path, pathInLocale(path, 'en')]),
+ ]
+ 
+ // https://nuxt.com/docs/api/configuration/nuxt-config
+@@ -34,7 +36,7 @@ export default defineNuxtConfig({
+     // English addresses render the same page components; the language follows the address.
+     'pages:extend'(pages) {
+       for (const { pl, en } of publicRoutes) {
+-        // Includes the optional part of `/produkty/:slug?`.
++        // Includes subpages: `/produkty/:slug?`, `/uslugi/:slug`.
+         const polishPages = pages.filter(({ path }) => path.replace(/\/:.*$/, '') === pl)
+ 
+         if (!polishPages.length) {
+diff --git a/schemas/service.ts b/schemas/service.ts
+index bb66d63..090423f 100644
+--- a/schemas/service.ts
++++ b/schemas/service.ts
+@@ -33,7 +33,21 @@ const textList = (label: string, description: string) => serviceField(
+ export const serviceSchema = z.object({
+   label: serviceField(z.string().trim().min(1, "Podaj nazwę usługi"), {
+     label: "Nazwa usługi",
+-    description: "Tytuł sekcji na stronie Usługi, karta w spisie usług i pozycja w menu Usługi.",
++    description: "Nagłówek strony usługi, karta w spisie usług i pozycja w menu Usługi.",
++  }),
++  seo: serviceField(z.object({
++    title: serviceField(z.string().trim().max(58, "Tytuł może mieć najwyżej 58 znaków").optional(), {
++      label: "Tytuł w Google",
++      description: "Opcjonalny. Bez niego używana jest nazwa usługi. Na końcu automatycznie dopisywane jest „ | TERMOSPEC”.",
++    }),
++    description: serviceField(z.string().trim().max(200, "Opis może mieć najwyżej 200 znaków").optional(), {
++      label: "Opis w Google",
++      description: "Opcjonalny. Bez niego używany jest początek wstępu. Najlepiej 120–160 znaków.",
++      input: "textarea",
++    }),
++  }).optional(), {
++    label: "Google",
++    description: "Tytuł i opis strony usługi w wynikach wyszukiwania.",
+   }),
+   intro: textList(
+     "Wstęp",
+diff --git a/server/api/content/services.get.ts b/server/api/content/services.get.ts
+index f2b69a1..fff3a92 100644
+--- a/server/api/content/services.get.ts
++++ b/server/api/content/services.get.ts
+@@ -6,6 +6,7 @@ export default defineEventHandler(async (event) => {
+     key: service.key,
+     slug: service.slug,
+     label: service.label,
++    seo: service.seo,
+     intro: service.intro,
+     sections: service.sections,
+     machines: service.machines,
+diff --git a/server/routes/sitemap.xml.ts b/server/routes/sitemap.xml.ts
+index 1a25da3..1149fe2 100644
+--- a/server/routes/sitemap.xml.ts
++++ b/server/routes/sitemap.xml.ts
+@@ -1,5 +1,6 @@
+ import { cataloguePageSlugs } from "../../data/catalogue-pages";
+-import { cataloguePath, defaultHreflangLocale, locales, localizedRoutes } from "../../data/locales";
++import { cataloguePath, defaultHreflangLocale, locales, localizedRoutes, pathInLocale, servicePath } from "../../data/locales";
++import { serviceLayoutSlugs } from "../../data/services";
+ 
+ export default defineEventHandler(async (event) => {
+   const origin = siteOrigin(useRuntimeConfig(event).public.siteUrl);
+@@ -8,7 +9,12 @@ export default defineEventHandler(async (event) => {
+ 
+     return english ? [{ pl: cataloguePath("pl", slug), en: cataloguePath("en", english) }] : [];
+   });
+-  const pages = [...Object.values(localizedRoutes), ...cataloguePages];
++  const servicePages = serviceLayoutSlugs.map((slug) => {
++    const pl = servicePath("pl", slug);
++
++    return { pl, en: pathInLocale(pl, "en") };
++  });
++  const pages = [...Object.values(localizedRoutes), ...servicePages, ...cataloguePages];
+   // Every address lists both language versions, itself included.
+   const urls = locales
+     .flatMap((locale) => pages.map((page) => {
+diff --git a/server/utils/search-sections.ts b/server/utils/search-sections.ts
+index 84e6484..fcbdbd9 100644
+--- a/server/utils/search-sections.ts
++++ b/server/utils/search-sections.ts
+@@ -270,19 +270,19 @@ const serviceSections = (services: SearchService[], servicesIntro: string, copy:
+       services.map((service) => service.label),
+     )),
+     ...services.flatMap((service) => {
+-      const anchor = `${route}#${service.slug}`;
++      const servicePage = `${route}/${service.slug}`;
+       const untitled = service.sections.filter((item) => !item.title);
+       const titled = service.sections.flatMap((item) => (item.title ? [{ ...item, title: item.title }] : []));
+ 
+       return [
+-        section(anchor, service.label, [page], text(
++        section(servicePage, service.label, [page], text(
+           service.intro,
+           untitled.map((item) => text(item.paragraphs, item.points)),
+           service.closing,
+           service.cta,
+         )),
+-        ...titled.map((item) => section(anchor, item.title, [page, service.label], text(item.paragraphs, item.points))),
+-        ...service.machines.map((machine) => section(anchor, machine.title, [page, service.label], text(
++        ...titled.map((item) => section(servicePage, item.title, [page, service.label], text(item.paragraphs, item.points))),
++        ...service.machines.map((machine) => section(servicePage, machine.title, [page, service.label], text(
+           machine.description,
+           machine.specifications.map((specification) => `${specification.label} ${specification.value}`),
+         ))),
+diff --git a/tests/locales.test.ts b/tests/locales.test.ts
+index 18490ff..a39f277 100644
+--- a/tests/locales.test.ts
++++ b/tests/locales.test.ts
+@@ -40,6 +40,9 @@ test("each address leads to the same page in the other language and back", () =>
+   assert.equal(pathInLocale("/en/products/fans", "pl"), "/produkty/wentylatory");
+   assert.equal(pathInLocale("/en/products/fans", "en"), "/en/products/fans");
+   assert.equal(pathInLocale("/produkty/unknown", "en"), "/en/products");
++  assert.equal(pageOfPath("/en/services/service-24-7"), "services");
++  assert.equal(pathInLocale("/uslugi/serwis-24-7", "en"), "/en/services/service-24-7");
++  assert.equal(pathInLocale("/en/services/service-24-7", "pl"), "/uslugi/serwis-24-7");
+   assert.deepEqual([localizedLinks.pl.contact, localizedLinks.en.contact], ["/#kontakt", "/en#contact"]);
+ });
+ 
+@@ -81,7 +84,7 @@ test("Polish interface texts keep one-letter words with the next word", () => {
+   const plain = new RegExp(`^(?:${[
+     "common.headquartersAlt", "seo.ogImageAlt", "footer.navigation", "services.metalImageAlt",
+     "search.*", "home.heading", "home.hero.*", "contact.mail.*", "about.pageLabel",
+-    "concession.opensInNewTab", "catalogue.searchLabel", "catalogue.breadcrumb",
++    "concession.opensInNewTab", "catalogue.searchLabel", "catalogue.breadcrumb", "services.breadcrumb",
+     "catalogue.familiesIn", "catalogue.types.*",
+   ].join("|")})$`);
+ 
+diff --git a/tests/search-sections.test.ts b/tests/search-sections.test.ts
+index e10e884..8c5d0f1 100644
+--- a/tests/search-sections.test.ts
++++ b/tests/search-sections.test.ts
+@@ -14,7 +14,6 @@ test("generated search sections link only to existing routes and anchors", async
+     .flatMap((category) => [category, ...(category.groups ?? [])])
+     .map((branch) => [`/produkty/${branch.slug}`, new Set((branch.entries ?? []).map((entry) => entry.id))]));
+   const pageAnchors: Record<string, Set<string>> = {
+-    "/uslugi": new Set(serviceLayoutSlugs),
+     "/": new Set(["zakres", "kontakt"]),
+     "/o-firmie": new Set(["historia"]),
+     ...cataloguePages,
+@@ -23,7 +22,7 @@ test("generated search sections link only to existing routes and anchors", async
+   const sections = buildSearchSections(sources);
+ 
+   assert.ok(sections.length > 50, "the index should cover every page");
+-  const routes = [...pageRoutes, ...Object.keys(cataloguePages)];
++  const routes = [...pageRoutes, ...serviceLayoutSlugs.map((slug) => `/uslugi/${slug}`), ...Object.keys(cataloguePages)];
+   for (const route of routes) {
+     assert.ok(sections.some((section) => section.id === route), `missing page entry: ${route}`);
+   }
+@@ -54,7 +53,7 @@ test("published Studio content flows into the search index", async () => {
+   assert.match(contact?.content ?? "", /\+48 11 222 33 44/);
+   assert.match(contact?.content ?? "", new RegExp(company.serviceHotline.phone.replace(/[+()]/g, "\\$&")));
+ 
+-  const service = sections.find((section) => section.id === `/uslugi#${firstService.slug}` && section.level === 2);
++  const service = sections.find((section) => section.id === `/uslugi/${firstService.slug}` && section.level === 2);
+   assert.equal(service?.title, "Usługa po edycji w Studio");
+   assert.ok(
+     sections.some((section) => section.titles.includes("Usługa po edycji w Studio")),
+diff --git a/tests/seo.test.ts b/tests/seo.test.ts
+index acc1952..583a9ec 100644
+--- a/tests/seo.test.ts
++++ b/tests/seo.test.ts
+@@ -6,6 +6,8 @@ import { parse } from "yaml";
+ 
+ import { summarize } from "../app/utils/summarize.ts";
+ import { localizedRoutes } from "../data/locales.ts";
++import { serviceLayoutSlugs } from "../data/services.ts";
++import { serviceSchema } from "../schemas/service.ts";
+ import { pageTitleTemplate, seoPageRoutes, standaloneSeoTitlePages } from "../data/seo.ts";
+ import { seoSchema } from "../schemas/seo.ts";
+ 
+@@ -73,3 +75,20 @@ test("a search description keeps whole sentences and does not stop at an abbrevi
+   assert.match(summarize([long]), /^Bardzo.*\p{L}…$/u);
+   assert.equal(summarize([`${"a".repeat(150)} i w dalszym ciągu`]), `${"a".repeat(150)}…`);
+ });
++
++test("every service page has its own title and a finished description", async () => {
++  for (const directory of ["content/services", "content/en/services"]) {
++    const services = await Promise.all(serviceLayoutSlugs.map(async (slug) => {
++      return serviceSchema.parse(parse(await readFile(path.join(process.cwd(), directory, `${slug}.yml`), "utf8")));
++    }));
++    const titles = services.map(({ seo, label }) => pageTitleTemplate.replace("%s", seo?.title ?? label));
++    const descriptions = services.map(({ seo, intro }) => seo?.description ?? summarize(intro));
++
++    assert.equal(new Set(titles).size, services.length);
++    assert.equal(new Set(descriptions).size, services.length);
++    for (const title of titles) assert.ok(title.length <= 70, title);
++    for (const description of descriptions) assert.ok(description.length <= 160, description);
++    // The overview shows the same summary of the intro, so it should not be cut off.
++    for (const { intro } of services) assert.doesNotMatch(summarize(intro), /…$/);
++  }
++});

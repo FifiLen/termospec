@@ -60,7 +60,7 @@ Recommended separation:
 - All public Vue code reads Nuxt Content through narrow handlers in `server/api/content/`. `queryCollection*` must not be called below `app/`, because importing its client adapter publishes SQLite WASM, workers, and database dumps. The header catalogue uses the dedicated `/api/content/catalogue` handler, with `/api/content/site` retained as a compatibility fallback, so a navigation/search payload issue cannot empty the product mega-menu. `npm run verify:build-output` enforces the public artifact boundary after a production build.
 - The seven Lucide icons used by the public UI are pre-bundled through Nuxt Icon's client bundle with runtime providers disabled. Keep dynamic Nuxt UI icons in the explicit `icon.clientBundle.icons` list; production must not depend on the local icon API or an external Iconify fallback.
 - Node 22 is the deployment runtime contract (`package.json#engines`), with `22.20.0` used locally through `.nvmrc`. Nuxt Content explicitly uses Node's built-in `node:sqlite` connector so Vercel does not load an ABI-sensitive `better-sqlite3` binary. `npm run typecheck` and `npm test` are required architectural checks; catalogue tests verify unique ids, schema/taxonomy slug agreement, product placements, stable title-independent merging, and the searchable taxonomy mirror.
-- Current static marketing routes `/`, `/produkty`, `/uslugi`, `/o-firmie`, `/dofinansowania`, and `/rodo` are prerendered through Nuxt `routeRules`; the old-site certificates address `/certyfikaty-2` redirects temporarily (302) to `/koncesja`, legacy `/o-nas` redirects to `/o-firmie`, and legacy `/kontakt` redirects to the homepage contact form at `/#kontakt`.
+- Every public page, including the catalogue category and family pages, is prerendered (`prerenderedPaths` in `nuxt.config.ts`). Addresses from the old site's menu redirect with 301 (`/glowna`, `/o-firmie-3`, `/dotacje-2`, `/contact-us`). Current static marketing routes `/`, `/produkty`, `/uslugi`, `/o-firmie`, `/dofinansowania`, and `/rodo` are prerendered through Nuxt `routeRules`; the old-site certificates address `/certyfikaty-2` redirects temporarily (302) to `/koncesja`, legacy `/o-nas` redirects to `/o-firmie`, and legacy `/kontakt` redirects to the homepage contact form at `/#kontakt`.
 
 ## Languages
 
@@ -94,8 +94,14 @@ Recommended routes:
 - `/do-pobrania`
 
 Routes can be reduced if scope is smaller, but should not become inconsistent with navigation.
-Current product scope uses `/produkty` only; product detail pages are not planned.
-The confirmed service categories use one index route, `/uslugi`, with anchored sections; service detail routes are not planned yet.
+Catalogue addresses (owner decision, 2026-12-23, for search engines): `/produkty/<slug>` for each of the 11 categories and 8 families, `/en/products/<slug>` in English. Models have no pages; they are anchors on the page of their family or category (`/produkty/agregaty-sprezarka-srubowa#agregaty-srubowe-ts-450`).
+
+- `app/pages/produkty/[[slug]].vue` serves the main catalogue and every branch as one instance (`definePageMeta({ key })`), so the index, its search and the scroll position survive a change of category. The address decides the selection (`findCatalogueBranch`); an unknown slug is a 404.
+- `/produkty` still opens on the first family. Old `/produkty#<slug>` links are forwarded to the new address in the browser.
+- `cataloguePath`, `pageOfPath` and `pathInLocale` in `data/locales.ts` build and translate these addresses. `cataloguePageSlugs` (`data/catalogue-pages.ts`) lists the slugs from `content/catalogue.yml` for prerendering and the sitemap, so a branch added in Studio gets both.
+- Each branch address carries the data of the whole catalogue (about 37 KB compressed). Links to them therefore use `prefetch-on="interaction"`; the default would download it once per visible link.
+
+Services share one page, `/uslugi` and `/en/services`, with an anchor per service (`/uslugi#serwis-24-7`). Separate service pages were built and withdrawn on 2026-12-23, because the client had not asked for them; the idea and its code are in `context/ideas/podstrony-uslug/`.
 There is no standalone contact page in the current implementation; contact CTAs target `/#kontakt`.
 The company page ends after its history section and no longer fetches team records or renders team/contact sections. The legacy `/zespol` route redirects to `/o-firmie` without the removed team anchor; the footer no longer links to that section.
 The owner-confirmed `/koncesja` route is prerendered and reads the Studio collection `koncesja` (`content/koncesja.yml`, `schemas/koncesja.ts`, `/api/content/koncesja`, `useKoncesja`, Studio draft preview in `studio-preview.client.ts`), following the RODO pattern. Downloadable PDFs are static files in `public/documents/koncesja/`, referenced by path from the collection.
@@ -110,17 +116,19 @@ Each page should define:
 - Open Graph image if available
 - semantic heading structure
 
-Offer detail pages should include indexable copy, not only visual cards. Product-family copy is presented on `/produkty` without individual detail routes.
+Offer detail pages should include indexable copy, not only visual cards. Product-family copy is presented on the category and family pages under `/produkty`.
 
 Current implementation:
 
 - `useSiteSeo` sets `<html lang>` from the address (`nuxt.config.ts` keeps `pl` as the default for pages outside the site shell). The title template `%s | TERMOSPEC` (`pageTitleTemplate` in `data/seo.ts`) is set in `app/plugins/title-template.ts`, not in `nuxt.config.ts`, where it was lost after client-side navigation. The brand is written in capitals in page titles only; running text and `og:site_name` keep `Termospec`. Page titles and descriptions live in the Studio-editable `content/seo.yml` (`schemas/seo.ts`, `/api/content/seo`): one entry per page with `tytul`/`opis` fields (Polish keys `stronaGlowna`, `oFirmie`, `uslugi`, `produkty`, `dofinansowania`, `rodo`, `koncesja`, because Studio 1.7.0 shows property names instead of labels). Pages call `await usePageSeo("<key>")`, which sets title, description, `og:title` and `og:description` from reactive getters (Studio drafts update the preview's tab title live). `data/seo.ts` maps keys to routes (`seoPageRoutes`) and lists pages that skip the title template (`stronaGlowna`, whose title already names the brand); `tests/seo.test.ts` keeps the keys, the route map and the sitemap routes aligned. Titles are limited to 70 characters and descriptions to 200 in the schema. The page-level search entries also start with these descriptions.
-- `app.vue` calls `useSiteSeo()` once: canonical and `og:url` (production origin + route path, no trailing slash), reciprocal `hreflang` links (`pl`, `en`, `x-default`), `og:locale`, shared Open Graph/Twitter defaults with `/images/brand/og-termospec.jpg` (1200×630), and a site-wide `Organization` JSON-LD block.
+- `app.vue` calls `useSiteSeo()` once: canonical and `og:url` (production origin + route path, no trailing slash), reciprocal `hreflang` links (`pl`, `en`, `x-default`), `og:locale`, shared Open Graph/Twitter defaults with `/images/brand/og-termospec.jpg` (1200×630), and site-wide `Organization` and `WebSite` JSON-LD blocks.
 - The production origin is `runtimeConfig.public.siteUrl` (default `https://termospec.pl`, override with `NUXT_PUBLIC_SITE_URL`). Company identity for SEO lives in `data/company.ts`.
-- `/robots.txt` and `/sitemap.xml` are Nitro server routes (`server/routes/`), prerendered at build time. The sitemap lists every page of `localizedRoutes` in both languages with its `hreflang` alternates.
+- `/robots.txt` and `/sitemap.xml` are Nitro server routes (`server/routes/`), prerendered at build time. The sitemap lists every page of `localizedRoutes` and every catalogue category and family in both languages with `hreflang` alternates (52 addresses).
+- `useCatalogueSeo` gives each category and family page its own title (the label), a description made from the client's copy (`summarize`: whole sentences up to 160 characters) and `BreadcrumbList` JSON-LD (`useBreadcrumbSeo`). A branch without copy or entries (`Wymienniki ciepła`) has no description. There is no `Product` JSON-LD: Google requires an offer, review or rating for it.
+- `useServicesSeo` adds `Service` JSON-LD to `/uslugi`: one item per service with its name, the client's intro as the description, the address of its section and the company as the provider; `Serwis 24/7` also has the hotline number.
 - Icons: `public/favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `icons/icon-192.png`, `icons/icon-512.png` and `site.webmanifest`, all rendered from the emblem in `public/images/brand/termospec-logo.svg` and linked in `nuxt.config.ts` (`app.head.link`, `theme-color` `#0a1847`). Regenerate all of them together if the brand mark changes.
 - `app/error.vue` renders unknown URLs and runtime errors in the language of the address with the real status code and `noindex`. It replaces `app.vue` (no header/footer) and depends only on `/api/content/company` for the contact line, so it still renders if other content fails.
-- Each page has exactly one `h1`. On the homepage it is a visually hidden heading in `app/pages/index.vue`; hero slide titles are `h2`.
+- Each page has exactly one `h1`; on a category or family page it is the category or family name, and `Katalog produktów` above it is a paragraph. On the homepage it is a visually hidden heading in `app/pages/index.vue`; hero slide titles are `h2`.
 
 ## Image / Asset Model
 

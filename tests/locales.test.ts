@@ -35,6 +35,11 @@ test("each address leads to the same page in the other language and back", () =>
   assert.equal(localeOfPath("/en/unknown"), "en");
   assert.equal(localeOfPath("/energia"), "pl");
   assert.equal(pathInLocale("/en/unknown", "pl"), "/");
+  assert.equal(pageOfPath("/produkty/wentylatory/"), "products");
+  assert.equal(pathInLocale("/produkty/wentylatory/", "en"), "/en/products/fans");
+  assert.equal(pathInLocale("/en/products/fans", "pl"), "/produkty/wentylatory");
+  assert.equal(pathInLocale("/en/products/fans", "en"), "/en/products/fans");
+  assert.equal(pathInLocale("/produkty/unknown", "en"), "/en/products");
   assert.deepEqual([localizedLinks.pl.contact, localizedLinks.en.contact], ["/#kontakt", "/en#contact"]);
 });
 

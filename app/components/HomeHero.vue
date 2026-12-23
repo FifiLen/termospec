@@ -402,7 +402,7 @@ onMounted(() => {
     gsap.set(contentSlides, { autoAlpha: 0, zIndex: 1 });
     gsap.set(mediaSlides, { autoAlpha: 0, zIndex: 1 });
     gsap.set(
-      contentSlides.flatMap((slide) =>
+      contentSlides.slice(1).flatMap((slide) =>
         Array.from(slide.querySelectorAll("[data-hero-reveal]")),
       ),
       { autoAlpha: 0, y: 24 },
@@ -421,15 +421,6 @@ onMounted(() => {
     if (firstImage) {
       gsap.set(firstImage, { scale: 1 });
     }
-
-    gsap
-      .timeline({ defaults: { ease: "power3.out" } })
-      .to(firstContentSlide.querySelectorAll("[data-hero-reveal]"), {
-        autoAlpha: 1,
-        y: 0,
-        duration: 0.72,
-        stagger: 0.07,
-      });
   }, heroRoot.value);
 
   mediaQueries = gsap.matchMedia();
@@ -478,12 +469,14 @@ onUnmounted(() => {
   >
     <div class="relative min-h-[44rem] w-full overflow-hidden bg-ink lg:min-h-[max(100svh,40rem)]">
       <div class="absolute inset-0 z-0 overflow-hidden">
+        <!-- The first slide shows before the scripts load; they take over the visibility later. -->
         <article
           v-for="(slide, index) in props.slides"
           :key="`media-${index}`"
           data-hero-media-slide
           :aria-hidden="activeIndex !== index"
-          class="invisible absolute inset-0"
+          class="absolute inset-0"
+          :class="{ invisible: index > 0 }"
         >
           <picture
             v-if="slide.presentation === 'pelny-kadr'"
@@ -548,7 +541,8 @@ onUnmounted(() => {
           data-hero-content
           :aria-hidden="activeIndex !== index"
           :inert="activeIndex !== index"
-          class="invisible relative [grid-area:1/1] lg:absolute lg:inset-0"
+          class="relative [grid-area:1/1] lg:absolute lg:inset-0"
+          :class="index > 0 ? 'invisible' : 'hero-entrance'"
         >
           <div
             v-if="slide.presentation !== 'pelny-kadr'"
@@ -696,6 +690,30 @@ onUnmounted(() => {
 <style scoped>
 .hero-stage {
   --hero-gap: clamp(1.5rem, 5svh, 3.5rem);
+}
+
+/* Entrance of the first slide. In CSS, so the text does not wait for the scripts. */
+.hero-entrance [data-hero-reveal] {
+  animation: hero-reveal 0.72s cubic-bezier(0.165, 0.84, 0.44, 1) backwards;
+}
+
+.hero-entrance [data-hero-reveal]:nth-child(2) {
+  animation-delay: 0.07s;
+}
+
+.hero-entrance [data-hero-reveal]:nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+.hero-entrance [data-hero-reveal]:nth-child(4) {
+  animation-delay: 0.21s;
+}
+
+@keyframes hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
 }
 
 .hero-media {

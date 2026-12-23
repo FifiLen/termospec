@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { cataloguePath } from "~~/data/locales";
 import type { ProductNavigationEntry } from "~~/types/navigation";
 import { hasProductContent } from "~/utils/product-catalogue";
 
@@ -6,13 +7,14 @@ const props = defineProps<{
   entries: ProductNavigationEntry[];
   sheetEntryId?: string;
   isFamily?: boolean;
+  heading?: "h2" | "h3";
 }>();
 
 const emit = defineEmits<{
   select: [entryId: string];
 }>();
 
-const { t } = useSiteLocale();
+const { locale, t } = useSiteLocale();
 
 const models = computed(() => props.entries.filter((entry) => entry.kind !== "description"));
 const extras = computed(() => props.entries.filter((entry) => entry.kind === "description"));
@@ -40,7 +42,7 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
 </script>
 
 <template>
-  <ProductCatalogueSection :title="title">
+  <ProductCatalogueSection :title="title" :heading="props.heading">
     <ul v-if="models.length" class="flex flex-wrap gap-2">
       <li v-for="entry in models" :key="entry.id">
         <!-- A button, not a hash link: Lenis would add its own offset to anchors. -->
@@ -75,14 +77,15 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
         class="flex scroll-mt-[calc(var(--site-header-height)+6rem)] gap-3 type-body font-semibold leading-[1.6] text-heading"
       >
         <span aria-hidden="true" class="text-brand">–</span>
-        <a
+        <NuxtLink
           v-if="entry.targetSlug"
-          :href="`#${entry.targetSlug}`"
+          :to="cataloguePath(locale, entry.targetSlug)"
+          prefetch-on="interaction"
           class="group inline-flex items-center gap-3 underline decoration-brand/45 underline-offset-4 transition hover:text-brand"
         >
           <span>{{ entry.label }}</span>
           <span class="text-brand transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
-        </a>
+        </NuxtLink>
         <span v-else>{{ entry.label }}</span>
       </li>
     </ul>

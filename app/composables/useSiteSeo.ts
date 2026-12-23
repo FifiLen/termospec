@@ -2,14 +2,14 @@ import { company } from "~~/data/company";
 import {
   defaultHreflangLocale,
   locales,
-  localizedRoutes,
   openGraphLocales,
   pageOfPath,
+  pathInLocale,
 } from "~~/data/locales";
 import type { CompanyContent } from "~/composables/useCompany";
 
 // Site-wide page language, canonical and hreflang URLs, Open Graph defaults and
-// Organization JSON-LD.
+// Organization and WebSite JSON-LD.
 export function useSiteSeo(contact: Ref<CompanyContent | null>) {
   const route = useRoute();
   const { locale, t } = useSiteLocale();
@@ -22,13 +22,11 @@ export function useSiteSeo(contact: Ref<CompanyContent | null>) {
 
   // Both versions list the same alternates, so the pair is always reciprocal.
   const alternateLinks = computed(() => {
-    const page = pageOfPath(route.path);
-
-    if (!page) {
+    if (!pageOfPath(route.path)) {
       return [];
     }
 
-    const href = (language: (typeof locales)[number]) => `${siteUrl}${localizedRoutes[page][language]}`;
+    const href = (language: (typeof locales)[number]) => `${siteUrl}${pathInLocale(route.path, language)}`;
 
     return [
       ...locales.map((language) => ({ rel: "alternate" as const, hreflang: language as string, href: href(language) })),
@@ -44,6 +42,21 @@ export function useSiteSeo(contact: Ref<CompanyContent | null>) {
         type: "application/ld+json",
         key: "organization-jsonld",
         innerHTML: computed(() => JSON.stringify(organizationJsonLd(siteUrl, contact.value))),
+      },
+      {
+        type: "application/ld+json",
+        key: "website-jsonld",
+        // Site name shown by search engines above the page title.
+        innerHTML: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": `${siteUrl}/#website`,
+          name: company.name,
+          alternateName: company.name.toUpperCase(),
+          url: `${siteUrl}/`,
+          inLanguage: locales,
+          publisher: { "@id": `${siteUrl}/#organization` },
+        }),
       },
     ],
   });

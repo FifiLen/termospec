@@ -83,7 +83,7 @@ Each solution page should include:
 
 ### Product / Service Presentation
 
-Products are presented as families on `/produkty`; individual product detail routes are not planned in the current project scope.
+Products are presented as families on `/produkty`; each category and family has its own address there, individual models do not.
 
 The product overview should include:
 

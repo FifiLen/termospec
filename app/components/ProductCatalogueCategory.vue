@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { cataloguePath } from "~~/data/locales";
 import type {
   ProductNavigationCategory,
   ProductNavigationEntry,
@@ -9,30 +10,31 @@ const props = defineProps<{
   category: ProductNavigationCategory;
   activeGroupSlug?: string;
   activeEntryId?: string;
+  // The open address belongs to this category or family, so its name is the page heading.
+  isPage?: boolean;
 }>();
 
 const emit = defineEmits<{
   selectEntry: [payload: { groupSlug: string; entryId: string }];
 }>();
 
-const { t, links } = useSiteLocale();
+const { locale, t, links } = useSiteLocale();
 
+// Without an active family, a category with families shows its own text and their list.
 const activeGroup = computed(() => {
-  if (!props.category.groups.length) {
-    return undefined;
-  }
-
-  return props.category.groups.find((group) => {
-    return group.slug === props.activeGroupSlug;
-  }) ?? props.category.groups[0];
+  return props.category.groups.find((group) => group.slug === props.activeGroupSlug);
 });
+const families = computed(() => activeGroup.value ? [] : props.category.groups);
+const sectionHeading = computed(() => props.isPage ? "h2" : "h3");
 
 const focusEntries = computed(() => {
   return activeGroup.value?.entries ?? props.category.entries;
 });
 
 const focusRender = computed(() => {
-  return activeGroup.value?.render ?? props.category.render;
+  return activeGroup.value?.render
+    ?? props.category.render
+    ?? families.value.find((group) => group.render)?.render;
 });
 
 const detailedCategoryEntries = computed(() => {
@@ -92,15 +94,18 @@ const openSheet = async (entryId: string) => {
       <div class="flex flex-col justify-center px-6 py-8 md:px-8 lg:px-10 lg:py-10">
         <nav v-if="activeGroup" class="mb-4" :aria-label="t.catalogue.breadcrumb">
           <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 type-small text-muted">
-            <li>{{ t.catalogue.products }}</li>
+            <li><NuxtLink :to="links.products" class="transition-colors hover:text-brand">{{ t.catalogue.products }}</NuxtLink></li>
             <li aria-hidden="true" class="text-brand">›</li>
-            <li>{{ props.category.label }}</li>
+            <li><NuxtLink :to="cataloguePath(locale, props.category.slug)" prefetch-on="interaction" class="transition-colors hover:text-brand">{{ props.category.label }}</NuxtLink></li>
           </ol>
         </nav>
 
-        <h2 class="max-w-[22ch] type-subtitle font-bold leading-[1.12] tracking-[-0.015em] text-heading">
+        <component
+          :is="props.isPage ? 'h1' : 'h2'"
+          class="max-w-[22ch] type-subtitle font-bold leading-[1.12] tracking-[-0.015em] text-heading"
+        >
           {{ focusLabel }}
-        </h2>
+        </component>
 
         <p v-if="!focusDescription.length && !focusEntries.length" class="design-body mt-4 max-w-[48ch]">
           {{ t.catalogue.inPreparation }}
@@ -129,7 +134,21 @@ const openSheet = async (entryId: string) => {
       </figure>
     </header>
 
-    <ProductCatalogueSection v-if="focusSpecs.length" :title="t.catalogue.keyParameters">
+    <ProductCatalogueSection v-if="families.length" :title="t.catalogue.families" :heading="sectionHeading">
+      <ul class="flex flex-wrap gap-2">
+        <li v-for="group in families" :key="group.slug">
+          <NuxtLink
+            :to="cataloguePath(locale, group.slug)"
+            prefetch-on="interaction"
+            class="inline-flex min-h-11 items-center gap-2 rounded-box bg-surface px-4 py-2 type-small font-semibold text-heading transition-colors hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            {{ group.label }} <span aria-hidden="true">→</span>
+          </NuxtLink>
+        </li>
+      </ul>
+    </ProductCatalogueSection>
+
+    <ProductCatalogueSection v-if="focusSpecs.length" :title="t.catalogue.keyParameters" :heading="sectionHeading">
       <dl class="grid gap-y-4 @3xl:gap-y-3">
         <div
           v-for="spec in focusSpecs"
@@ -147,10 +166,11 @@ const openSheet = async (entryId: string) => {
       :entries="focusEntries"
       :sheet-entry-id="sheetEntry?.id"
       :is-family="Boolean(activeGroup)"
+      :heading="sectionHeading"
       @select="openSheet"
     />
 
-    <ProductCatalogueSection v-if="focusDescription.length || parentDescription.length" :title="t.catalogue.description">
+    <ProductCatalogueSection v-if="focusDescription.length || parentDescription.length" :title="t.catalogue.description" :heading="sectionHeading">
       <div class="max-w-[72ch] space-y-4">
         <p v-for="(paragraph, index) in focusDescription" :key="index" class="design-body">
           {{ paragraph }}

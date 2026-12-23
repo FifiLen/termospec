@@ -1,8 +1,14 @@
-import { defaultHreflangLocale, locales, localizedRoutes } from "../../data/locales";
+import { cataloguePageSlugs } from "../../data/catalogue-pages";
+import { cataloguePath, defaultHreflangLocale, locales, localizedRoutes } from "../../data/locales";
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const origin = siteOrigin(useRuntimeConfig(event).public.siteUrl);
-  const pages = Object.values(localizedRoutes);
+  const cataloguePages = cataloguePageSlugs(await findCatalogue(event, "pl")).flatMap((slug) => {
+    const english = localizeAnchor(slug, "en");
+
+    return english ? [{ pl: cataloguePath("pl", slug), en: cataloguePath("en", english) }] : [];
+  });
+  const pages = [...Object.values(localizedRoutes), ...cataloguePages];
   // Every address lists both language versions, itself included.
   const urls = locales
     .flatMap((locale) => pages.map((page) => {

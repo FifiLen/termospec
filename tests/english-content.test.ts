@@ -7,7 +7,7 @@ import { parse } from "yaml";
 import { hasProductContent, toProductFamily } from "../app/utils/product-catalogue.ts";
 import { mergeProductTranslation } from "../app/utils/product-translation.ts";
 import { englishAnchors } from "../data/anchors.ts";
-import { localizedRoutes } from "../data/locales.ts";
+import { pageOfPath, pathInLocale } from "../data/locales.ts";
 import { productSchema } from "../schemas/product.ts";
 import { localizeCompany } from "../server/utils/localize.ts";
 import { buildSearchSections } from "../server/utils/search-sections.ts";
@@ -23,10 +23,10 @@ const internalField = /\.note$/;
 
 const englishLink = (href: string) => {
   const [route, anchor] = href.split("#");
-  const page = Object.values(localizedRoutes).find(({ pl }) => pl === route);
 
-  assert.ok(page, `unknown link ${href}`);
-  return anchor ? `${page.en}#${englishAnchors[anchor]}` : page.en;
+  assert.ok(pageOfPath(route!), `unknown link ${href}`);
+  const page = pathInLocale(route!, "en");
+  return anchor ? `${page}#${englishAnchors[anchor]}` : page;
 };
 
 test("every translated Polish file has an English counterpart", async () => {
@@ -46,11 +46,6 @@ for (const file of translatedFiles) {
       const place = `${file}: ${at}`;
 
       if (internalField.test(at)) continue;
-      // The Polish concession page has no search description yet.
-      if (file === "seo.yml" && at === "koncesja.opis") {
-        assert.ok(en, place);
-        continue;
-      }
 
       assert.notEqual(pl, undefined, `${place}: only in English`);
       assert.notEqual(en, undefined, `${place}: not translated`);

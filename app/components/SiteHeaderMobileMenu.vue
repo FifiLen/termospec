@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { cataloguePath } from "~~/data/locales";
 import type {
   ProductNavigationCategory,
   ServiceNavigationItem,
@@ -23,9 +24,9 @@ const emit = defineEmits<{
 }>();
 
 const route = useRoute();
-const { t, links } = useSiteLocale();
+const { locale, t, links } = useSiteLocale();
 const panel = ref<HTMLElement | null>(null);
-const isProductsOpen = ref(route.path === links.value.products);
+const isProductsOpen = ref(route.path.startsWith(links.value.products));
 const isServicesOpen = ref(route.path === links.value.services);
 
 defineExpose({
@@ -78,8 +79,9 @@ defineExpose({
                 <NuxtLink
                   v-for="category in props.productCategories"
                   :key="category.slug"
-                  :to="`${links.products}#${category.slug}`"
-                  class="block border-b border-white/[0.08] py-3 type-small text-white/62 last:border-b-0 hover:text-white"
+                  :to="cataloguePath(locale, category.slug)"
+                  prefetch-on="interaction"
+                  class="block py-3 type-small text-white/62 hover:text-white"
                   @click="emit('navigate')"
                 >
                   {{ category.label }}

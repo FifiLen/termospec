@@ -1,14 +1,14 @@
 stronaGlowna:
-  tytul: TERMOSPEC – systemy chłodzenia i wentylacji dla przemysłu
-  opis: Projektowanie, produkcja i serwis rozwiązań chłodniczych oraz wentylacyjnych dla przemysłu, górnictwa i infrastruktury technicznej.
+  tytul: TERMOSPEC – klimatyzacja kopalń, tuneli i przemysłu
+  opis: Projektujemy, produkujemy i serwisujemy agregaty chłodnicze oraz systemy klimatyzacji i wentylacji dla kopalń, tuneli i przemysłu. Serwis 24/7.
 oFirmie:
-  tytul: O firmie
+  tytul: O firmie – producent urządzeń chłodniczych
   opis: Termospec zapewnia kompleksową realizację i obsługę instalacji klimatyzacyjnych oraz wentylacyjnych o dużych mocach.
 uslugi:
-  tytul: Usługi
-  opis: "Zakres usług Termospec: projektowanie systemów klimatyzacji i wentylacji, serwis 24/7, remonty urządzeń chłodniczych, obróbka metali oraz konstrukcje stalowe."
+  tytul: "Usługi: serwis chłodniczy 24/7, projektowanie, remonty"
+  opis: Projektowanie przemysłowej klimatyzacji i wentylacji, całodobowy serwis i remonty urządzeń chłodniczych, obróbka metali CNC, spawanie i konstrukcje stalowe.
 produkty:
-  tytul: Produkty
+  tytul: "Produkty: agregaty chłodnicze, chłodnice, parowniki"
   opis: "Katalog produktów Termospec: agregaty chłodnicze, chłodnice powietrza, parowniki, chłodnice wyparne, systemy redukcji ciśnienia, zbiorniki, sterowanie i wentylatory."
 dofinansowania:
   tytul: Dofinansowania
@@ -18,4 +18,4 @@ rodo:
   opis: Klauzula informacyjna dotycząca przetwarzania danych osobowych przez Termospec sp. z o.o.
 koncesja:
   tytul: Koncesja
-  opis: ""
+  opis: Termospec sp. z o.o. posiada koncesję nr 1/2026 z 24 marca 2026 r. na wydobywanie metanu ze złoża węgla kamiennego „Anna”. Dokumenty do pobrania.

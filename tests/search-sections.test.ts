@@ -9,29 +9,29 @@ const pageRoutes = ["/", "/o-firmie", "/uslugi", "/produkty", "/dofinansowania",
 
 test("generated search sections link only to existing routes and anchors", async () => {
   const sources = await loadSearchSources();
-  const catalogueAnchors = new Set(sources.catalogue.flatMap((category) => [
-    category.slug,
-    ...(category.entries ?? []).map((entry) => entry.id),
-    ...(category.groups ?? []).flatMap((group) => [group.slug, ...(group.entries ?? []).map((entry) => entry.id)]),
-  ]));
+  // Each category and family is a page; its models are anchors on it.
+  const cataloguePages = Object.fromEntries(sources.catalogue
+    .flatMap((category) => [category, ...(category.groups ?? [])])
+    .map((branch) => [`/produkty/${branch.slug}`, new Set((branch.entries ?? []).map((entry) => entry.id))]));
   const pageAnchors: Record<string, Set<string>> = {
+    "/uslugi": new Set(serviceLayoutSlugs),
     "/": new Set(["zakres", "kontakt"]),
     "/o-firmie": new Set(["historia"]),
-    "/uslugi": new Set(serviceLayoutSlugs),
-    "/produkty": catalogueAnchors,
+    ...cataloguePages,
   };
 
   const sections = buildSearchSections(sources);
 
   assert.ok(sections.length > 50, "the index should cover every page");
-  for (const route of pageRoutes) {
+  const routes = [...pageRoutes, ...Object.keys(cataloguePages)];
+  for (const route of routes) {
     assert.ok(sections.some((section) => section.id === route), `missing page entry: ${route}`);
   }
 
   for (const section of sections) {
     const [route, anchor] = section.id.split("#");
 
-    assert.ok(pageRoutes.includes(route!), `unknown route: ${section.id}`);
+    assert.ok(routes.includes(route!), `unknown route: ${section.id}`);
     assert.ok(section.title.trim(), `empty title for ${section.id}`);
     if (anchor) {
       assert.ok(pageAnchors[route!]?.has(anchor), `unknown anchor: ${section.id}`);

@@ -190,6 +190,7 @@ export const en: Messages = {
     breadcrumb: "Catalogue breadcrumb",
     products: "Products",
     inPreparation: "We are preparing detailed information on this product group. Describe your site and operating conditions in an e-mail or give us a call.",
+    families: "Product families",
     keyParameters: "Key parameters",
     description: "Description",
     aboutCategory: "About the category:",

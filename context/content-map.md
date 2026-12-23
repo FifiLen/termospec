@@ -266,7 +266,7 @@ This confirmed taxonomy now drives the visible `/produkty` catalogue directly. T
 
 ## Product Family Content Model
 
-Detailed product-family drafts are managed in `content/products/*.yml`; individual product detail routes are not planned in the current project scope. The public `/produkty` index and its confirmed model/series hierarchy are managed separately in Studio-editable `content/catalogue.yml` so all nine client-approved categories remain visible while detailed product content is developed gradually.
+Detailed product-family drafts are managed in `content/products/*.yml`; individual models have no pages (categories and families do since 2026-12-23, see `architecture-context.md`). The public `/produkty` index and its confirmed model/series hierarchy are managed separately in Studio-editable `content/catalogue.yml` so all nine client-approved categories remain visible while detailed product content is developed gradually.
 
 Blank client-facing product template (fields may remain empty unless the schema requires them):
 
@@ -330,7 +330,7 @@ relatedProjects:
 
 The product slug is derived automatically from its YAML filename. Use a unique lowercase kebab-case filename such as `wentylator-osiowy.yml`; Nuxt Studio duplicates such as `wentylator-osiowy-copy.yml` therefore receive a distinct technical slug and do not collide in the Nuxt Content database. The legacy `slug` property may still exist in older YAML files but is no longer queried or indexed.
 
-Product entries on `/produkty` form one anchored catalogue taxonomy, not links to product subpages.
+Categories and families on `/produkty` have their own addresses (`/produkty/<slug>`); models are anchors on those pages.
 
 Current `/produkty` page state:
 
@@ -405,7 +405,7 @@ Sources, in index order:
 - `/` — hero slides (`home.yml`) and the three hero fallback figures (`about.yml` metrics), `HomeScope` cards (`home.yml` `scope.items`, `#zakres`) and the contact block from `company.yml` (`#kontakt`).
 - `/o-firmie` — the `about` record: profile and highlight cards, plus the first five milestones (`#historia`), matching the page.
 - `/uslugi` — page intro (`about.profile.servicesIntro`, the same text the page lead shows) and every `services` record: label + intro + untitled sections + closing/CTA as `#<slug>`, titled sections and machines as sub-entries with the service label in the breadcrumb.
-- `/produkty` — every `catalogue.yml` category, group and entry with its own anchor (`#<category>`, `#<group>`, `#<entry id>`); entries include the published product's title, category, lead, short description, applications and features.
+- `/produkty` — every `catalogue.yml` category and group by its own address (`/produkty/<slug>`), every entry as an anchor on it (`#<entry id>`); entries include the published product's title, category, lead, short description, applications and features.
 - `/dofinansowania` — the `funding` record: heading plus one entry per project, titled with the project `name`.
 - `/rodo` — the `rodo` record (heading, intro, items); `/koncesja` — the `koncesja` record (heading, paragraphs, document labels).
 

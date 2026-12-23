@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { cataloguePath } from "~~/data/locales";
 import type { ProductNavigationCategory } from "~~/types/navigation";
 import {
   filterCatalogueCategories,
@@ -10,7 +11,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ navigate: [] }>();
 
-const { t, links } = useSiteLocale();
+const { locale, t, links } = useSiteLocale();
 const searchQuery = ref("");
 const filteredCategories = computed(() => {
   return filterCatalogueCategories(props.categories, searchQuery.value);
@@ -42,8 +43,11 @@ const previewRender = computed(() => {
 });
 const previewLabel = computed(() => activeGroup.value?.label ?? previewCategory.value?.label);
 const previewTarget = computed(() => {
-  const id = activeEntry.value?.id || activeGroup.value?.slug || previewCategory.value?.slug;
-  return id ? `${links.value.products}#${id}` : links.value.products;
+  const slug = activeGroup.value?.slug || previewCategory.value?.slug;
+  if (!slug) return links.value.products;
+
+  const page = cataloguePath(locale.value, slug);
+  return activeEntry.value ? `${page}#${activeEntry.value.id}` : page;
 });
 
 const selectBranch = (categorySlug: string, groupSlug = "", entryId = "") => {

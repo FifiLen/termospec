@@ -1,9 +1,19 @@
+import { readFileSync } from 'node:fs'
 import tailwindcss from '@tailwindcss/vite'
-import { localizedRoutes } from './data/locales'
+import { parse } from 'yaml'
+import { cataloguePageSlugs } from './data/catalogue-pages'
+import { cataloguePath, localizedRoutes, pathInLocale } from './data/locales'
 
 const studioMode = process.env.NUXT_STUDIO_ENABLED
 const enableStudio = studioMode === '1'
 const publicRoutes = Object.values(localizedRoutes)
+const catalogue = parse(readFileSync(new URL('./content/catalogue.yml', import.meta.url), 'utf8'))
+const prerenderedPaths = [
+  ...publicRoutes.flatMap(({ pl, en }) => [pl, en]),
+  ...cataloguePageSlugs(catalogue)
+    .map(slug => cataloguePath('pl', slug))
+    .flatMap(path => [path, pathInLocale(path, 'en')]),
+]
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -24,13 +34,14 @@ export default defineNuxtConfig({
     // English addresses render the same page components; the language follows the address.
     'pages:extend'(pages) {
       for (const { pl, en } of publicRoutes) {
-        const page = pages.find(({ path }) => path === pl)
+        // Includes the optional part of `/produkty/:slug?`.
+        const polishPages = pages.filter(({ path }) => path.replace(/\/:.*$/, '') === pl)
 
-        if (!page) {
+        if (!polishPages.length) {
           throw new Error(`Brak strony ${pl} dla adresu ${en}`)
         }
 
-        pages.push({ ...page, name: `en-${String(page.name)}`, path: en })
+        pages.push(...polishPages.map(page => ({ ...page, name: `en-${String(page.name)}`, path: page.path.replace(pl, en) })))
       }
     },
   },
@@ -164,10 +175,15 @@ export default defineNuxtConfig({
   },
   routeRules: {
     ...Object.fromEntries(
-      publicRoutes.flatMap(({ pl, en }) => [pl, en]).map(path => [path, { prerender: true }]),
+      prerenderedPaths.map(path => [path, { prerender: true }]),
     ),
     '/o-nas': { redirect: { to: '/o-firmie', statusCode: 301 } },
     '/kontakt': { redirect: { to: '/#kontakt', statusCode: 301 } },
+    // Addresses from the menu of the old website.
+    '/glowna': { redirect: { to: '/', statusCode: 301 } },
+    '/o-firmie-3': { redirect: { to: '/o-firmie', statusCode: 301 } },
+    '/dotacje-2': { redirect: { to: '/dofinansowania', statusCode: 301 } },
+    '/contact-us': { redirect: { to: '/#kontakt', statusCode: 301 } },
     // Old-site certificates page. Temporary (302) until a certificates page exists.
     '/certyfikaty-2': { redirect: { to: '/koncesja', statusCode: 302 } },
     '/studio-login': {

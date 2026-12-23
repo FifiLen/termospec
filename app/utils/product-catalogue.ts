@@ -262,3 +262,24 @@ export const resolveCatalogueSelection = (
     entryId,
   };
 };
+
+// Where a catalogue anchor leads: a category, one of its families, or a model listed on
+// the page of either. Undefined when the catalogue has no such anchor.
+export const findCatalogueBranch = (
+  categories: ProductNavigationCategory[],
+  anchor: string,
+) => {
+  if (!anchor) return undefined;
+
+  for (const category of categories) {
+    if (category.slug === anchor) return { category };
+    if (category.entries.some((entry) => entry.id === anchor)) return { category, entryId: anchor };
+
+    for (const group of category.groups) {
+      if (group.slug === anchor) return { category, group };
+      if (group.entries.some((entry) => entry.id === anchor)) return { category, group, entryId: anchor };
+    }
+  }
+
+  return undefined;
+};

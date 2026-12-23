@@ -1,3 +1,5 @@
+import { anchorIn } from "#termospec/anchors";
+
 // Languages of the public site. Polish keeps the original addresses, English lives
 // under /en. Both versions of a page render the same component (see `pages:extend`
 // in nuxt.config.ts), so a new page needs one line here and its English content.
@@ -23,17 +25,35 @@ export const localeOfPath = (path: string): Locale => {
   return /^\/en(?:\/|$)/.test(path) ? "en" : "pl";
 };
 
+// Catalogue categories and families have their own addresses.
+export const cataloguePath = (locale: Locale, slug: string) => {
+  return `${localizedRoutes.products[locale]}/${slug}`;
+};
+
+const catalogueSlugOfPath = (path: string) => {
+  const catalogue = cataloguePath(localeOfPath(path), "");
+  const normalized = withoutTrailingSlash(path);
+
+  return normalized.startsWith(catalogue) ? normalized.slice(catalogue.length) : undefined;
+};
+
 export const pageOfPath = (path: string): PageKey | undefined => {
   const normalized = withoutTrailingSlash(path);
 
-  return pageKeys.find((page) => {
+  return catalogueSlugOfPath(normalized) ? "products" : pageKeys.find((page) => {
     return locales.some((locale) => localizedRoutes[page][locale] === normalized);
   });
 };
 
-// The same page in the given language; an address without a counterpart leads home.
+// The same page in the given language; an address without a counterpart leads home,
+// a catalogue page without one leads to the main catalogue page.
 export const pathInLocale = (path: string, locale: Locale): string => {
-  return localizedRoutes[pageOfPath(path) ?? "home"][locale];
+  const currentSlug = catalogueSlugOfPath(path);
+  const slug = currentSlug && (locale === localeOfPath(path) ? currentSlug : anchorIn(locale, currentSlug));
+
+  return slug
+    ? cataloguePath(locale, slug)
+    : localizedRoutes[pageOfPath(path) ?? "home"][locale];
 };
 
 const siteLinks = (locale: Locale) => ({

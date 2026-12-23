@@ -299,10 +299,12 @@ const productSections = (
   const page = copy.products;
   const route = copy.routes.products;
   const productByEntry = new Map(products.map((product) => [product.cataloguePlacement.entryId, product]));
-  const entrySection = (entry: SearchCatalogueEntry, titles: string[]) => {
+  // Categories and families have their own pages; a model is an anchor on one of them.
+  const branchPath = (slug: string) => `${route}/${slug}`;
+  const entrySection = (entry: SearchCatalogueEntry, branch: string, titles: string[]) => {
     const product = productByEntry.get(entry.id);
 
-    return section(`${route}#${entry.id}`, entry.label, titles, text(
+    return section(`${branchPath(branch)}#${entry.id}`, entry.label, titles, text(
       product?.title,
       product?.category,
       product?.lead,
@@ -322,22 +324,22 @@ const productSections = (
       const groups = category.groups ?? [];
 
       return [
-        section(`${route}#${category.slug}`, category.label, [page], text(
+        section(branchPath(category.slug), category.label, [page], text(
           category.note,
           category.description ?? [],
           (category.specs ?? []).map((spec) => `${spec.label}: ${spec.value}`),
           groups.map((group) => group.label),
           entries.map((entry) => entry.label),
         )),
-        ...entries.map((entry) => entrySection(entry, [page, category.label])),
+        ...entries.map((entry) => entrySection(entry, category.slug, [page, category.label])),
         ...groups.flatMap((group) => [
-          section(`${route}#${group.slug}`, group.label, [page, category.label], text(
+          section(branchPath(group.slug), group.label, [page, category.label], text(
             group.note,
             group.description ?? [],
             (group.specs ?? []).map((spec) => `${spec.label}: ${spec.value}`),
             (group.entries ?? []).map((entry) => entry.label),
           )),
-          ...(group.entries ?? []).map((entry) => entrySection(entry, [page, category.label, group.label])),
+          ...(group.entries ?? []).map((entry) => entrySection(entry, group.slug, [page, category.label, group.label])),
         ]),
       ];
     }),
