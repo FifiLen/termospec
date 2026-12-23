@@ -63,7 +63,25 @@ Nuxt UI's `primary` colour is the brand red: `app/app.config.ts` sets `ui.colors
 
 ## Typography
 
-Host Grotesk (variable weights 300–800, self-hosted through `@nuxt/fonts`) is the single family for UI, body and headings, replacing DM Sans per the PSD. Homepage type is specified against the 1920 px artboard and scales with viewport through `clamp(…, vw, …)`; shared helpers `.design-shell` (111 rem max, `--design-gutter` ≈ 73 px at 1920), `.design-heading` (bold ~73 px, 1.19 line height), `.design-lead` (~25 px), `.design-subheading` (~29 px bold), `.design-body` (~22 px) and `.design-button` (pill CTA) live in `main.css`. Pages and sections open directly with their heading: the PSD labels above headings (red rule + uppercase tracked text) were removed on every page (owner decision, 2026-12-21). Do not reintroduce them.
+Host Grotesk (variable weights 300–800, self-hosted through `@nuxt/fonts`) is the single family for UI, body and headings, replacing DM Sans per the PSD. Homepage type is specified against the 1920 px artboard and scales with viewport through `clamp(…, vw, …)`; shared helpers `.design-shell` (111 rem max, `--design-gutter` ≈ 73 px at 1920), `.design-heading`, `.design-lead`, `.design-subheading`, `.design-body` and `.design-button` (pill CTA) live in `main.css`. Pages and sections open directly with their heading: the PSD labels above headings (red rule + uppercase tracked text) were removed on every page (owner decision, 2026-12-21). Do not reintroduce them.
+
+Type scale (owner decision, 2026-12-22). Every page text uses one of these sizes; do not write `text-[clamp(…)]` or `text-sm`/`text-base`/`text-lg` in page components. The utilities set only the size, the `.design-*` helpers add colour, weight and line height.
+
+| Class | px at 1440 / 1920 | Use |
+| --- | --- | --- |
+| `text-xs` | 12 / 12 | language switch, badges |
+| `type-small` | 14.4 / 17 | labels, captions, pills, footer links |
+| `type-body`, `.design-body`, `.design-button` | 16.6 / 22 | copy, lists, navigation, every button |
+| `type-lead`, `.design-lead` | 18.9 / 25 | intros, small card titles |
+| `type-subheading`, `.design-subheading` | 22.4 / 29 | headings inside a section |
+| `type-subtitle` | 30 / 40 | panel titles, timeline years, catalogue family |
+| `type-title` | 41 / 54 | service names, large card titles |
+| `.design-heading` | 55 / 73 | page and section headings |
+| hero title | 70 / 93 | homepage slides only |
+
+Exceptions with fixed Tailwind sizes: the search dialog, the display-settings panel and Studio tools.
+
+No divider lines on the pages (owner decision, 2026-12-22): lists, cards, the footer and menus are separated by white space. What remains is the rule above the hero facts (client's PSD), the timeline axis on `/o-firmie`, the category separators in the red catalogue index and the search dialog.
 
 Cross-browser rules (client report of text shifting between Edge and Chrome): the page scrollbar has a fixed styled width (12 px `::-webkit-scrollbar` in Chromium/Safari, `scrollbar-width: thin` in Firefox) so every browser gets the same content width; do not add `scrollbar-width`/`scrollbar-color` for Chromium, as that switches the styled bar off. Do not set `text-rendering: geometricPrecision` (it changes glyph widths per engine). Text whose font size depends on the window height (`svh`) must get its width in `em`, as the hero title does (`lg:max-w-[9.5em]`), so line breaks do not depend on the browser's toolbar height.
 
@@ -187,7 +205,7 @@ Current product mega menu implementation:
 - The accessibility-settings control is part of the desktop navigation action cluster directly after the PL/EN switch. It uses the same warm neutral circular treatment and 44 px height as search and language controls; there is no separate floating accessibility button outside the navigation.
 - The accessibility control opens a compact panel aligned under the navigation bar rather than a separate page or floating widget. It is a white `rounded-card` panel without divider lines: three text-size tiles (`Zwykły`, `Większy`, `Największy`), then one full-width switch tile per setting (`Wysoki kontrast`, `Podkreślone linki`, `Większe odstępy w tekście`, `Mniej ruchu`) with a one-line explanation, and a reset button. The whole tile is the click target.
 - The desktop service mega-menu renders the five confirmed service categories as five equal numbered surface tiles (red number, bold label, red arrow; hover turns navy). `Serwis 24/7` appears only once in that list; there is no separate emergency-service aside duplicating it.
-- Simple content pages (`/dofinansowania`, `/rodo`) open with the shared `PageIntro` (`.design-heading` title + optional lead) on the surface background, followed by one white rounded content card with `.design-body` copy, red-dash bullets and divider-led fact/clause lists. `/koncesja` intentionally stays visually empty (owner decision) with only the header offset.
+- Simple content pages (`/dofinansowania`, `/rodo`) open with the shared `PageIntro` (`.design-heading` title + optional lead) on the surface background, followed by one white rounded content card with `.design-body` copy, red-dash bullets and numbered clauses without divider lines. On `/dofinansowania` the amounts and dates sit in a `surface` box beside the introduction, and the description runs in two columns from `lg` up. `/koncesja` intentionally stays visually empty (owner decision) with only the header offset.
 - `/o-firmie` uses the same PSD system on one continuous surface background with white cards (no white section bands; owner decision, 2026-12-22), with `.design-heading`, numbered navy/white value cards, red-year timeline on a thin axis); no beige surfaces remain.
 - `/uslugi` uses the homepage PSD system on one continuous surface background, like `/o-firmie`: intro with the `Usługi` heading/lead and five numbered white index cards (`Serwis 24/7` navy), then every service in the same frame (`ServiceSection`): name, intro and `wyślij zapytanie` on the left with a photo of equal height on the right, one wide white scope card with a three-column list (`ServiceScope`), and supporting texts side by side without cards (`ServiceDetails`). Exceptions: `Serwis 24/7` is a navy card with the phone box at the top instead of a photo; `Obróbka metali` lists its processes in one row and its machines as expandable `<details>` cards, the first one open (`ServiceMachines`); `Usługi spawalnicze` stays short and has no photo until the client supplies one. The page closes with a navy contact panel. The red `Serwis 24/7` phone box is the shared `ServiceHotline` component (also used on the homepage).
 - Below `xl`, the header collapses to a rounded white logo bar with circular search (the same magnifier icon as the desktop search chip) and menu controls. The open state is a deep-navy full-screen panel opening with the white vector logo (`/images/brand/termospec-logo-white.svg`, as in the footer), large primary navigation, compact product/service accordions, the 24-hour service number, locale controls, and the EU funding mark in its original colours on a white plaque (never recoloured with filters).
@@ -221,12 +239,12 @@ Current product mega menu implementation:
 
 ## Error Page
 
-- `app/error.vue`: no header or footer; the navy wordmark top left, then one white rounded card on the light surface with a red uppercase eyebrow (`Błąd 404`), `design-heading` title, `design-lead` text, a red primary pill (`strona główna →`) and light `bg-field` pills for catalogue, services and contact, and a divider line with office phone, red 24/7 number and e-mail (44 px touch targets).
+- `app/error.vue`: no header or footer; the navy wordmark top left, then one white rounded card on the light surface with a red uppercase eyebrow (`Błąd 404`), `design-heading` title, `design-lead` text, a red primary pill (`strona główna →`) and light `bg-field` pills for catalogue, services and contact, and a line with office phone, red 24/7 number and e-mail (44 px touch targets).
 
 ## Homepage Sections
 
 - Order: hero → scope (surface) → realizations (white) → contact (surface) → partners (white) → footer. Each section opens with a three-line `.design-heading` on the left 58 % and a bottom-aligned `.design-lead` on the right.
-- Scope cards are equal white cards with red numbers, red masked PSD icons (`/images/home/ikona-*.png`), dividers, red-dash lists and red pill actions; no card is colour-emphasised. The headquarters image is the PSD roof-cutout composite as one static transparent WebP — this supersedes the earlier owner request to drop the cutout, because the client's new design reintroduces it.
+- Scope cards are equal white cards with red numbers, red masked PSD icons (`/images/home/ikona-*.png`), red-dash lists and red pill actions; no card is colour-emphasised. The headquarters image is the PSD roof-cutout composite as one static transparent WebP — this supersedes the earlier owner request to drop the cutout, because the client's new design reintroduces it.
 - The yellow scope/partners background motif and the deep-navy partners panel are retired.
 
 ## Imagery

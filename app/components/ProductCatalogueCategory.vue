@@ -91,14 +91,14 @@ const openSheet = async (entryId: string) => {
     >
       <div class="flex flex-col justify-center px-6 py-8 md:px-8 lg:px-10 lg:py-10">
         <nav v-if="activeGroup" class="mb-4" :aria-label="t.catalogue.breadcrumb">
-          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+          <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 type-small text-muted">
             <li>{{ t.catalogue.products }}</li>
             <li aria-hidden="true" class="text-brand">›</li>
             <li>{{ props.category.label }}</li>
           </ol>
         </nav>
 
-        <h2 class="max-w-[22ch] text-[clamp(1.75rem,3.2cqw,2.75rem)] font-bold leading-[1.12] tracking-[-0.015em] text-heading">
+        <h2 class="max-w-[22ch] type-subtitle font-bold leading-[1.12] tracking-[-0.015em] text-heading">
           {{ focusLabel }}
         </h2>
 
@@ -134,10 +134,10 @@ const openSheet = async (entryId: string) => {
         <div
           v-for="spec in focusSpecs"
           :key="spec.label"
-          class="grid gap-x-8 gap-y-0.5 @lg:grid-cols-[12rem_minmax(0,1fr)]"
+          class="grid gap-x-8 gap-y-0.5 @lg:grid-cols-[clamp(12rem,12vw,15rem)_minmax(0,1fr)]"
         >
-          <dt class="text-base leading-7 text-muted">{{ spec.label }}</dt>
-          <dd class="text-base font-semibold leading-7 text-heading">{{ spec.value }}</dd>
+          <dt class="type-body leading-[1.6] text-muted">{{ spec.label }}</dt>
+          <dd class="type-body font-semibold leading-[1.6] text-heading">{{ spec.value }}</dd>
         </div>
       </dl>
     </ProductCatalogueSection>
@@ -158,7 +158,7 @@ const openSheet = async (entryId: string) => {
       </div>
 
       <details v-if="parentDescription.length" class="group mt-6 max-w-[72ch]">
-        <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 text-base font-semibold text-heading transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+        <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 type-body font-semibold text-heading transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
           <span>{{ t.catalogue.aboutCategory }} {{ props.category.label }}</span>
           <UIcon
             name="i-lucide-chevron-down"

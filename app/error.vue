@@ -91,7 +91,7 @@ const goTo = (to: string) => clearError({ redirect: to });
 
         <p
           v-if="company"
-          class="mt-[clamp(2rem,3vw,3.5rem)] flex flex-wrap gap-x-6 border-t border-line pt-4 text-[clamp(0.95rem,0.95vw,1.12rem)] text-muted"
+          class="mt-[clamp(2rem,3vw,3.5rem)] flex flex-wrap gap-x-6 type-body text-muted"
         >
           <span>
             {{ t.error.office }}

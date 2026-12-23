@@ -61,27 +61,25 @@ const cardNumber = (index: number) => String(index + 1).padStart(2, "0");
             :style="{ '--scope-icon': `url(${item.icon})` }"
           />
 
-          <p class="text-[clamp(1.05rem,1.31vw,1.57rem)] font-semibold leading-none text-brand">
+          <p class="type-lead font-semibold leading-none text-brand">
             {{ cardNumber(index) }}
           </p>
 
           <h3
-            class="mt-[clamp(1.5rem,2.3vw,2.75rem)] max-w-[9ch] text-[clamp(2rem,2.82vw,3.4rem)] font-bold leading-[1.12] tracking-[-0.015em] text-heading"
+            class="mt-[clamp(1.5rem,2.3vw,2.75rem)] max-w-[9ch] type-title font-bold leading-[1.12] tracking-[-0.015em] text-heading"
           >
             {{ item.title }}
           </h3>
 
-          <p class="mt-[clamp(1rem,1.5vw,1.8rem)] whitespace-pre-line text-[clamp(1rem,1.15vw,1.38rem)] leading-[1.42] text-muted">
+          <p class="mt-[clamp(1rem,1.5vw,1.8rem)] whitespace-pre-line type-body leading-[1.42] text-muted">
             {{ item.lead }}
           </p>
 
-          <div class="my-[clamp(1.5rem,2.1vw,2.5rem)] h-0.5 bg-line" />
-
-          <ul class="space-y-[clamp(0.4rem,0.55vw,0.65rem)]">
+          <ul class="mt-[clamp(1.5rem,2.1vw,2.5rem)] space-y-[clamp(0.4rem,0.55vw,0.65rem)]">
             <li
               v-for="point in item.points"
               :key="point"
-              class="flex gap-2 text-[clamp(1rem,1.15vw,1.38rem)] leading-[1.42] text-muted"
+              class="flex gap-2 type-body leading-[1.42] text-muted"
             >
               <span aria-hidden="true" class="text-brand">–</span>
               {{ point }}

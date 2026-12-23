@@ -88,7 +88,7 @@ const projectSchema = fundingField(z.object({
     }),
   })).default([]), {
     label: "Dane projektu",
-    description: "Tabela pod opisem: wartość, dofinansowanie, okres realizacji.",
+    description: "Ramka obok wprowadzenia: wartość, dofinansowanie, okres realizacji.",
   }),
 }), {
   label: "Projekt",

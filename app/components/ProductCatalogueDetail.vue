@@ -96,12 +96,12 @@ const hasProductScope = computed(() => {
           </div>
 
           <div class="flex flex-wrap items-end gap-x-5 gap-y-2">
-            <h3 class="text-[clamp(1.5rem,2.7cqw,2.25rem)] font-bold leading-[1.08] tracking-[-0.015em] text-heading">
+            <h3 class="type-subtitle font-bold leading-[1.08] tracking-[-0.015em] text-heading">
               {{ props.product.title }}
             </h3>
             <span
               v-if="props.product.modelCode && props.product.modelCode !== props.product.title"
-              class="pb-1 text-sm font-semibold text-muted"
+              class="pb-1 type-small font-semibold text-muted"
             >
               {{ props.product.modelCode }}
             </span>
@@ -137,10 +137,10 @@ const hasProductScope = computed(() => {
           <div
             v-for="spec in props.product.specs"
             :key="`${spec.label}-${spec.value}`"
-            class="grid gap-x-8 gap-y-0.5 @lg:grid-cols-[12rem_minmax(0,1fr)]"
+            class="grid gap-x-8 gap-y-0.5 @lg:grid-cols-[clamp(12rem,12vw,15rem)_minmax(0,1fr)]"
           >
-            <dt class="text-base leading-7 text-muted">{{ spec.label }}</dt>
-            <dd class="text-base font-semibold leading-7 text-heading">{{ spec.value }}</dd>
+            <dt class="type-body leading-[1.6] text-muted">{{ spec.label }}</dt>
+            <dd class="type-body font-semibold leading-[1.6] text-heading">{{ spec.value }}</dd>
           </div>
         </dl>
       </div>
@@ -153,7 +153,7 @@ const hasProductScope = computed(() => {
           <h4 class="design-subheading max-w-lg text-white">
             {{ overviewSection?.title || labels.applications }}
           </h4>
-          <p v-if="overviewSection?.body" class="mt-5 max-w-xl text-base leading-7 text-white/80">
+          <p v-if="overviewSection?.body" class="mt-5 max-w-xl type-body leading-[1.6] text-white/80">
             {{ overviewSection.body }}
           </p>
         </div>
@@ -166,7 +166,7 @@ const hasProductScope = computed(() => {
             <li
               v-for="item in purposeItems"
               :key="item"
-              class="flex gap-4 text-base font-semibold leading-6 text-heading"
+              class="flex gap-4 type-body font-semibold leading-[1.6] text-heading"
             >
               <span class="mt-2 size-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
               <span>{{ item }}</span>
@@ -210,24 +210,24 @@ const hasProductScope = computed(() => {
         </h4>
 
         <div class="grid gap-10 md:grid-cols-2 @3xl:pt-1">
-          <p v-if="props.product.lead" class="max-w-2xl text-base leading-7 text-muted md:col-span-2">
+          <p v-if="props.product.lead" class="max-w-2xl type-body leading-[1.6] text-muted md:col-span-2">
             {{ props.product.lead }}
           </p>
           <article
             v-for="section in narrativeSections"
             :key="section.title"
           >
-            <h5 class="text-xl font-bold leading-tight text-heading">
+            <h5 class="type-subheading font-bold leading-tight text-heading">
               {{ section.title }}
             </h5>
-            <p v-if="section.body" class="mt-4 max-w-2xl text-base leading-7 text-muted">
+            <p v-if="section.body" class="mt-4 max-w-2xl type-body leading-[1.6] text-muted">
               {{ section.body }}
             </p>
             <ul v-if="section.items.length" class="mt-6 grid gap-3">
               <li
                 v-for="item in section.items"
                 :key="item"
-                class="flex gap-3 text-sm font-semibold leading-6 text-heading"
+                class="flex gap-3 type-small font-semibold leading-[1.6] text-heading"
               >
                 <span class="mt-2 size-1.5 shrink-0 bg-brand" aria-hidden="true" />
                 <span>{{ item }}</span>
@@ -245,7 +245,7 @@ const hasProductScope = computed(() => {
         <div class="mt-7 overflow-x-auto">
           <table class="w-full min-w-lg border-collapse text-start">
             <thead>
-              <tr class="text-sm text-muted">
+              <tr class="type-small text-muted">
                 <th scope="col" class="px-4 py-3 text-start font-normal">{{ labels.parameter }}</th>
                 <th scope="col" class="px-4 py-3 text-start font-normal">{{ labels.value }}</th>
                 <th scope="col" class="px-4 py-3 text-start font-normal">{{ labels.unit }}</th>
@@ -255,7 +255,7 @@ const hasProductScope = computed(() => {
               <tr
                 v-for="row in props.product.technicalData"
                 :key="`${row.label}-${row.value}-${row.unit}`"
-                class="text-base leading-6 text-ink odd:bg-surface"
+                class="type-body leading-[1.6] text-ink odd:bg-surface"
               >
                 <th scope="row" class="rounded-s-detail px-4 py-3 text-start font-semibold">{{ row.label }}</th>
                 <td class="px-4 py-3 font-semibold tabular-nums">{{ row.value }}</td>
@@ -284,14 +284,14 @@ const hasProductScope = computed(() => {
             v-for="list in supportingLists"
             :key="list.title"
           >
-            <h5 class="text-lg font-bold leading-tight text-heading">
+            <h5 class="type-lead font-bold leading-tight text-heading">
               {{ list.title }}
             </h5>
             <ul class="mt-5 grid gap-3">
               <li
                 v-for="item in list.items"
                 :key="item"
-                class="flex gap-3 text-sm font-semibold leading-6 text-muted"
+                class="flex gap-3 type-small font-semibold leading-[1.6] text-muted"
               >
                 <span class="mt-2 size-1.5 shrink-0 bg-brand" aria-hidden="true" />
                 <span>{{ item }}</span>
@@ -300,7 +300,7 @@ const hasProductScope = computed(() => {
           </section>
 
           <section v-if="props.product.documents.length">
-            <h5 class="text-lg font-bold leading-tight text-heading">
+            <h5 class="type-lead font-bold leading-tight text-heading">
               {{ labels.documents }}
             </h5>
             <ul class="mt-5 grid gap-3">
@@ -309,7 +309,7 @@ const hasProductScope = computed(() => {
                   :href="document.file"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-start justify-between gap-5 text-sm font-bold leading-5 text-ink transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  class="flex items-start justify-between gap-5 type-small font-bold leading-snug text-ink transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   <span>{{ document.title }}</span>
                   <span class="shrink-0 text-xs uppercase text-brand">↗</span>
@@ -350,10 +350,10 @@ const hasProductScope = computed(() => {
               <p v-if="project.category" class="text-xs font-bold uppercase tracking-[0.14em] text-brand">
                 {{ project.category }}
               </p>
-              <h5 class="mt-3 text-xl font-bold leading-tight text-heading">
+              <h5 class="mt-3 type-subheading font-bold leading-tight text-heading">
                 {{ project.title }}
               </h5>
-              <p v-if="project.body" class="mt-4 text-sm leading-6 text-muted">
+              <p v-if="project.body" class="mt-4 type-small leading-[1.6] text-muted">
                 {{ project.body }}
               </p>
               <ul v-if="project.scope.length" class="mt-5 flex flex-wrap gap-2">
@@ -378,7 +378,7 @@ const hasProductScope = computed(() => {
           <h4 class="design-subheading text-white">
             {{ labels.enquiryTitle }}&nbsp;{{ props.product.title }}
           </h4>
-          <p class="mt-2 text-base leading-7 text-white/80">
+          <p class="mt-2 type-body leading-[1.6] text-white/80">
             {{ labels.enquiryBody }}
           </p>
         </div>

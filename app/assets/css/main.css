@@ -49,6 +49,33 @@
   );
 }
 
+/* Type scale of the site: every page text takes one of these sizes, `text-xs` (badges)
+   or `.design-heading`; only the hero title has its own. Values are written out because
+   `postcss/text-scale.mjs` has to see the units. px at a 1440 / 1920 px window: */
+@utility type-small { /* 14.4 / 17 */
+  font-size: clamp(0.9rem, 0.9vw, 1.06rem);
+}
+
+@utility type-body { /* 16.6 / 22 */
+  font-size: clamp(1rem, 1.15vw, 1.38rem);
+}
+
+@utility type-lead { /* 18.9 / 25 */
+  font-size: clamp(1.05rem, 1.31vw, 1.57rem);
+}
+
+@utility type-subheading { /* 22.4 / 29 */
+  font-size: clamp(1.4rem, 1.5vw, 1.8rem);
+}
+
+@utility type-subtitle { /* 30 / 40 */
+  font-size: clamp(1.75rem, 2.1vw, 2.5rem);
+}
+
+@utility type-title { /* 41 / 54 */
+  font-size: clamp(2rem, 2.82vw, 3.4rem);
+}
+
 /* Brand shades for Nuxt UI's `primary` (app.config.ts); 500 is the brand red.
    `static` keeps them emitted although only Nuxt UI's runtime styles use them. */
 @theme static {
@@ -292,14 +319,14 @@
 
   .design-lead {
     color: var(--color-muted);
-    font-size: clamp(1.05rem, 1.31vw, 1.57rem);
+    @apply type-lead;
     line-height: 1.6;
   }
 
   .design-subheading {
     max-width: none;
     color: var(--color-heading);
-    font-size: clamp(1.4rem, 1.5vw, 1.8rem);
+    @apply type-subheading;
     font-weight: 700;
     line-height: 1.25;
     letter-spacing: -0.01em;
@@ -307,7 +334,7 @@
 
   .design-body {
     color: var(--color-muted);
-    font-size: clamp(1rem, 1.15vw, 1.38rem);
+    @apply type-body;
     line-height: 1.6;
   }
 
@@ -343,7 +370,7 @@
     gap: 0.65em;
     border-radius: 9999px;
     padding-inline: clamp(1.5rem, 2.9vw, 3.45rem);
-    font-size: clamp(0.95rem, 1.05vw, 1.25rem);
+    @apply type-body;
     font-weight: 500;
     line-height: 1.2;
     transition:

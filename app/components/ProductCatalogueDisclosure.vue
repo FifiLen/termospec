@@ -40,10 +40,10 @@ const intro = computed(() => {
           </span>
         </div>
 
-        <h3 class="text-xl font-bold leading-tight text-heading md:text-2xl">
+        <h3 class="type-subheading font-bold leading-tight text-heading md:type-subtitle">
           {{ props.product.title }}
         </h3>
-        <p v-if="intro" class="mt-2 max-w-4xl text-sm leading-6 text-muted">
+        <p v-if="intro" class="mt-2 max-w-4xl type-small leading-[1.6] text-muted">
           {{ intro }}
         </p>
       </div>

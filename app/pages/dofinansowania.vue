@@ -23,7 +23,7 @@ await usePageSeo("dofinansowania");
       >
         <p
           v-if="project.eyebrow"
-          class="text-[clamp(0.8rem,0.92vw,1.1rem)] font-semibold uppercase leading-snug tracking-[0.18em] text-brand"
+          class="type-small font-semibold uppercase leading-snug tracking-[0.18em] text-brand"
         >
           {{ project.eyebrow }}
         </p>
@@ -34,27 +34,49 @@ await usePageSeo("dofinansowania");
           width="2016"
           sizes="sm:100vw md:100vw lg:1400px"
           format="webp"
-          class="mt-[clamp(1.5rem,2.1vw,2.5rem)] h-auto w-full max-w-[88rem] object-contain"
+          class="h-auto w-full max-w-[88rem] object-contain"
+          :class="project.eyebrow ? 'mt-[clamp(1.5rem,2.1vw,2.5rem)]' : ''"
           loading="lazy"
           decoding="async"
         />
 
-        <div class="my-[clamp(1.75rem,2.6vw,3.1rem)] h-0.5 bg-line" />
+        <!-- Amounts and dates come first; the long official description follows. -->
+        <div class="mt-[clamp(1.75rem,2.6vw,3.1rem)] grid gap-[clamp(1.5rem,4vw,4.8rem)] lg:grid-cols-[58fr_42fr]">
+          <div class="space-y-[clamp(1rem,1.3vw,1.55rem)]" :class="project.facts.length ? '' : 'lg:col-span-2 max-w-[64rem]'">
+            <p
+              v-for="(paragraph, paragraphIndex) in project.paragraphs"
+              :key="paragraphIndex"
+              :class="paragraph.emphasis ? 'design-lead font-semibold italic text-heading' : 'design-body'"
+            >
+              <template v-if="paragraph.emphasis">{{ t.funding.quotationMarks.join(paragraph.text) }}</template>
+              <template v-else>{{ paragraph.text }}</template>
+            </p>
+          </div>
 
-        <div class="max-w-[64rem] space-y-[clamp(1rem,1.3vw,1.55rem)]">
-          <p
-            v-for="(paragraph, paragraphIndex) in project.paragraphs"
-            :key="paragraphIndex"
-            :class="paragraph.emphasis ? 'design-lead font-semibold italic text-heading' : 'design-body'"
+          <ul
+            v-if="project.facts.length"
+            class="grid content-start gap-[clamp(1rem,1.3vw,1.55rem)] self-start rounded-box bg-surface p-[clamp(1.5rem,2vw,2.4rem)]"
           >
-            <template v-if="paragraph.emphasis">{{ t.funding.quotationMarks.join(paragraph.text) }}</template>
-            <template v-else>{{ paragraph.text }}</template>
-          </p>
+            <li v-for="fact in project.facts" :key="fact.label">
+              <template v-if="fact.value">
+                <span class="design-body block">{{ fact.label }}</span>
+                <span class="design-subheading block">{{ fact.value }}</span>
+              </template>
+              <span v-else class="design-body font-semibold text-heading">{{ fact.label }}</span>
+            </li>
+          </ul>
+        </div>
 
+        <!-- Two balanced columns; a section never splits between them. -->
+        <div
+          v-if="project.sections.length"
+          class="mt-[clamp(1.75rem,2.6vw,3.1rem)]"
+          :class="project.sections.length > 1 ? 'gap-[clamp(1.5rem,4vw,4.8rem)] lg:columns-2' : 'max-w-[64rem]'"
+        >
           <section
             v-for="(section, index) in project.sections"
             :key="`${projectIndex}-${index}`"
-            class="space-y-3 pt-2"
+            class="mb-[clamp(1.5rem,2.1vw,2.5rem)] break-inside-avoid space-y-3 last:mb-0"
           >
             <h2 v-if="section.title" class="design-subheading">
               {{ section.title }}
@@ -72,20 +94,6 @@ await usePageSeo("dofinansowania");
             </ul>
           </section>
         </div>
-
-        <ul v-if="project.facts.length" class="mt-[clamp(1.75rem,2.6vw,3.1rem)] max-w-[64rem] border-t-2 border-line">
-          <li
-            v-for="fact in project.facts"
-            :key="fact.label"
-            class="grid gap-1 border-b border-line py-[clamp(0.75rem,0.95vw,1.15rem)] text-[clamp(0.95rem,1.05vw,1.25rem)] leading-snug sm:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] sm:gap-6"
-          >
-            <template v-if="fact.value">
-              <span class="text-muted">{{ fact.label }}</span>
-              <span class="font-semibold text-heading">{{ fact.value }}</span>
-            </template>
-            <span v-else class="font-semibold text-heading sm:col-span-2">{{ fact.label }}</span>
-          </li>
-        </ul>
       </article>
     </div>
   </main>

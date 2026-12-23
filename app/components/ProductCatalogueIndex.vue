@@ -43,7 +43,7 @@ const emit = defineEmits<{
           :id="searchId"
           v-model="searchQuery"
           type="search"
-          class="h-12 w-full rounded-nested-5 border border-white/20 bg-black/10 pl-10 pr-3 text-sm font-medium text-white outline-none transition placeholder:text-white/85 focus:border-white focus:ring-2 focus:ring-white/60"
+          class="h-12 w-full rounded-nested-5 border border-white/20 bg-black/10 pl-10 pr-3 type-small font-medium text-white outline-none transition placeholder:text-white/85 focus:border-white focus:ring-2 focus:ring-white/60"
           :placeholder="t.catalogue.searchPlaceholder"
           autocomplete="off"
         />
@@ -61,10 +61,10 @@ const emit = defineEmits<{
           type="button"
           class="w-full px-5 py-4 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
           :class="props.activeCategorySlug === category.slug ? 'bg-white/15 text-white' : 'text-white hover:bg-white/10'"
-          :aria-current="props.activeCategorySlug === category.slug ? 'location' : undefined"
+          :aria-current="props.activeCategorySlug === category.slug ? 'page' : undefined"
           @click="emit('categoryExpanded', category.slug, true)"
         >
-          <span class="block text-[0.95rem] font-semibold leading-5">
+          <span class="block type-body font-semibold leading-snug">
             {{ category.label }}
           </span>
         </button>
@@ -90,7 +90,7 @@ const emit = defineEmits<{
               "
               :aria-current="props.activeCategorySlug === category.slug ? 'location' : undefined"
             >
-              <span class="block text-[0.95rem] font-semibold leading-5">
+              <span class="block type-body font-semibold leading-snug">
                 {{ category.label }}
               </span>
               <UIcon
@@ -108,9 +108,9 @@ const emit = defineEmits<{
                 <li v-for="group in category.groups" :key="group.slug">
                   <button
                     type="button"
-                    class="w-full py-3 pe-4 ps-7 text-left text-sm font-medium leading-5 transition-colors duration-200 max-lg:min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                    class="w-full py-3 pe-4 ps-7 text-left type-small font-medium leading-5 transition-colors duration-200 max-lg:min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                     :class="props.activeGroupSlug === group.slug ? 'bg-white/14 text-white' : 'text-white hover:bg-white/8'"
-                    :aria-current="props.activeGroupSlug === group.slug ? 'location' : undefined"
+                    :aria-current="props.activeGroupSlug === group.slug ? 'page' : undefined"
                     @click="emit('groupExpanded', category.slug, group.slug, true)"
                   >
                     {{ group.label }}
@@ -133,7 +133,7 @@ const emit = defineEmits<{
                   <template #default="{ open }">
                     <button
                       type="button"
-                      class="grid w-full grid-cols-[minmax(0,1fr)_1rem] items-center gap-2 py-3 pe-4 ps-7 text-left text-sm font-medium leading-5 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                      class="grid w-full grid-cols-[minmax(0,1fr)_1rem] items-center gap-2 py-3 pe-4 ps-7 text-left type-small font-medium leading-snug transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                       :class="props.activeGroupSlug === group.slug ? 'bg-white/12 text-white' : 'text-white hover:bg-white/8'"
                     >
                       <span>{{ group.label }}</span>
@@ -157,7 +157,7 @@ const emit = defineEmits<{
                       >
                         <button
                           type="button"
-                          class="w-full py-2 pe-4 ps-10 text-left text-sm font-medium leading-5 max-lg:min-h-11 transition-colors duration-200 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                          class="w-full py-2 pe-4 ps-10 text-left type-small font-medium leading-snug max-lg:min-h-11 transition-colors duration-200 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                           :class="props.activeEntryId === entry.id ? 'bg-white/14 text-white' : 'text-white'"
                           @click="emit('selectEntry', category.slug, group.slug, entry.id)"
                         >
@@ -179,7 +179,7 @@ const emit = defineEmits<{
                 >
                   <button
                     type="button"
-                    class="w-full py-2.5 pe-4 ps-7 text-left text-sm font-medium leading-5 max-lg:min-h-11 transition-colors duration-200 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
+                    class="w-full py-2.5 pe-4 ps-7 text-left type-small font-medium leading-snug max-lg:min-h-11 transition-colors duration-200 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                     :class="props.activeEntryId === entry.id ? 'bg-white/14 text-white' : 'text-white'"
                     @click="emit('selectEntry', category.slug, '', entry.id)"
                   >
@@ -192,7 +192,7 @@ const emit = defineEmits<{
         </UCollapsible>
       </div>
     </nav>
-    <p v-if="!props.categories.length" class="px-5 py-6 text-sm text-white" role="status">
+    <p v-if="!props.categories.length" class="px-5 py-6 type-small text-white" role="status">
       {{ t.catalogue.noProducts }}
     </p>
   </aside>

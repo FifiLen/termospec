@@ -26,10 +26,10 @@ const props = defineProps<{
       <path d="m13.2 12 7.2 7.2a1.6 1.6 0 0 1 0 2.2l-.2.2a1.6 1.6 0 0 1-2.2 0L10.8 14.4z" />
     </svg>
     <span>
-      <span class="block text-[clamp(0.85rem,1.02vw,1.22rem)] font-semibold uppercase leading-none tracking-[0.2em]">
+      <span class="block type-small font-semibold uppercase leading-none tracking-[0.2em]">
         {{ props.hotline.label }}
       </span>
-      <span class="mt-2 block whitespace-nowrap text-[clamp(1.35rem,2.1vw,2.5rem)] font-bold leading-tight">
+      <span class="mt-2 block whitespace-nowrap type-subheading sm:type-subtitle font-bold leading-tight">
         {{ props.hotline.phone }}
       </span>
     </span>

@@ -114,10 +114,10 @@ watch(filteredCategories, (categories) => {
         @click.stop="emit('navigate')"
       >
         <div class="shrink-0">
-          <h2 class="max-w-[28ch] text-2xl font-bold leading-tight tracking-[-0.01em] text-ink 2xl:text-3xl">
+          <h2 class="max-w-[28ch] type-subtitle font-bold leading-tight tracking-[-0.01em] text-ink">
             {{ previewLabel }}
           </h2>
-          <p v-if="activeEntry" class="mt-3 text-base font-medium text-muted">
+          <p v-if="activeEntry" class="mt-3 type-body font-medium text-muted">
             {{ activeEntry.label }}
           </p>
         </div>
@@ -137,16 +137,16 @@ watch(filteredCategories, (categories) => {
           />
         </div>
 
-        <div class="flex shrink-0 items-center justify-between gap-4 border-t border-line pt-5 text-sm font-medium text-ink transition-colors group-hover:text-brand">
+        <div class="flex shrink-0 items-center justify-between gap-4 pt-5 type-small font-medium text-ink transition-colors group-hover:text-brand">
           <span>{{ t.megaMenu.viewInCatalogue }}</span>
           <span aria-hidden="true">→</span>
         </div>
       </NuxtLink>
       <div v-else class="flex h-full flex-col items-center justify-center gap-5 p-8 text-center">
-        <p class="text-sm text-ink/62" role="status">
+        <p class="type-small text-ink/62" role="status">
           {{ props.categories.length ? t.catalogue.noResults : t.megaMenu.loading }}
         </p>
-        <NuxtLink :to="links.products" class="text-sm font-medium text-brand underline underline-offset-4" @click="emit('navigate')">
+        <NuxtLink :to="links.products" class="type-small font-medium text-brand underline underline-offset-4" @click="emit('navigate')">
           {{ t.megaMenu.fullCatalogue }}
         </NuxtLink>
       </div>

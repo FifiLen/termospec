@@ -22,12 +22,12 @@ const serviceNumber = (index: number) => String(index + 1).padStart(2, "0");
           : 'bg-surface text-heading hover:bg-ink hover:text-white'"
       >
         <p
-          class="text-base font-semibold leading-none"
+          class="type-body font-semibold leading-none"
           :class="service.key === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'"
         >
           {{ serviceNumber(index) }}
         </p>
-        <h3 class="mt-auto max-w-none pt-6 text-lg font-bold leading-tight text-current">
+        <h3 class="mt-auto max-w-none pt-6 type-lead font-bold leading-tight text-current">
           {{ service.label }}
         </h3>
         <span

@@ -575,7 +575,7 @@ onUnmounted(() => {
 
               <p
                 data-hero-reveal
-                class="mt-[clamp(1.25rem,1.95vw,2.35rem)] max-w-[clamp(18rem,30vw,36rem)] text-[clamp(1rem,1.245vw,1.5rem)] leading-[1.53] text-white"
+                class="mt-[clamp(1.25rem,1.95vw,2.35rem)] max-w-[clamp(18rem,30vw,36rem)] type-lead leading-[1.53] text-white"
               >
                 {{ slide.lead }}
               </p>
@@ -586,7 +586,7 @@ onUnmounted(() => {
               >
                 <NuxtLink
                   :to="slide.primaryLink.href"
-                  class="design-button min-h-[clamp(3rem,3.55vw,4.25rem)] px-[clamp(1.25rem,2vw,2.4rem)] text-[clamp(0.95rem,1.1vw,1.32rem)] bg-brand text-white hover:bg-white hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  class="design-button min-h-[clamp(3rem,3.55vw,4.25rem)] px-[clamp(1.25rem,2vw,2.4rem)] bg-brand text-white hover:bg-white hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {{ slide.primaryLink.label }}
                   <span aria-hidden="true">→</span>
@@ -595,7 +595,7 @@ onUnmounted(() => {
                 <NuxtLink
                   v-if="slide.secondaryLink?.label && slide.secondaryLink?.href"
                   :to="slide.secondaryLink.href"
-                  class="design-button min-h-[clamp(3rem,3.55vw,4.25rem)] px-[clamp(1.25rem,2.2vw,2.65rem)] text-[clamp(0.95rem,1.1vw,1.32rem)] border-[1.5px] border-white/90 text-white hover:border-white hover:bg-white hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  class="design-button min-h-[clamp(3rem,3.55vw,4.25rem)] px-[clamp(1.25rem,2.2vw,2.65rem)] border-[1.5px] border-white/90 text-white hover:border-white hover:bg-white hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {{ slide.secondaryLink.label }}
                   <span aria-hidden="true">→</span>
@@ -611,10 +611,10 @@ onUnmounted(() => {
                   :key="fact.value"
                   class="flex min-w-0 flex-col-reverse ps-[0.6rem] xl:shrink-0 xl:whitespace-nowrap"
                 >
-                  <dt class="mt-1 text-[clamp(0.75rem,0.78vw,0.94rem)] leading-snug text-white/85">
+                  <dt class="mt-1 type-small leading-snug text-white/85">
                     {{ fact.label }}
                   </dt>
-                  <dd class="text-[clamp(1.05rem,1.18vw,1.42rem)] font-semibold leading-tight text-white">
+                  <dd class="type-lead font-semibold leading-tight text-white">
                     {{ fact.value }}
                   </dd>
                 </div>
@@ -638,7 +638,7 @@ onUnmounted(() => {
               class="absolute inset-x-10 bottom-0 h-0.5 origin-left scale-x-0 bg-brand"
             />
 
-            <span class="ps-3 text-sm font-medium tabular-nums text-white sm:hidden" aria-hidden="true">
+            <span class="ps-3 type-small font-medium tabular-nums text-white sm:hidden" aria-hidden="true">
               {{ String(activeIndex + 1).padStart(2, '0') }}<span class="text-white/55"> / {{ String(props.slides.length).padStart(2, '0') }}</span>
             </span>
 
@@ -649,7 +649,7 @@ onUnmounted(() => {
                 type="button"
                 :aria-label="t.home.hero.show(index + 1)"
                 :aria-current="activeIndex === index ? 'true' : undefined"
-                class="grid size-[clamp(2.75rem,2.75vw,3.3rem)] place-items-center rounded-full text-[clamp(0.8rem,0.85vw,1rem)] font-medium tabular-nums transition-colors"
+                class="grid size-[clamp(2.75rem,2.75vw,3.3rem)] place-items-center rounded-full type-small font-medium tabular-nums transition-colors"
                 :class="
                   activeIndex === index
                     ? 'bg-white text-ink'
@@ -667,7 +667,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 :aria-label="t.home.hero.previous"
-                class="grid size-[clamp(2.75rem,2.65vw,3.2rem)] place-items-center rounded-full text-lg text-white transition-colors hover:bg-white hover:text-ink"
+                class="grid size-[clamp(2.75rem,2.65vw,3.2rem)] place-items-center rounded-full type-lead text-white transition-colors hover:bg-white hover:text-ink"
                 @click="showPreviousSlide"
               >
                 <span aria-hidden="true">←</span>
@@ -675,7 +675,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 :aria-label="t.home.hero.next"
-                class="grid size-[clamp(2.75rem,2.65vw,3.2rem)] place-items-center rounded-full bg-brand text-lg text-white transition-colors hover:bg-white hover:text-brand"
+                class="grid size-[clamp(2.75rem,2.65vw,3.2rem)] place-items-center rounded-full bg-brand type-lead text-white transition-colors hover:bg-white hover:text-brand"
                 @click="showNextSlide"
               >
                 <span aria-hidden="true">→</span>

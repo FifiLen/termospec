@@ -19,13 +19,13 @@ await usePageSeo("rodo");
           {{ rodo.intro }}
         </p>
 
-        <ol class="mt-[clamp(1.75rem,2.6vw,3.1rem)] max-w-[64rem] border-t-2 border-line">
+        <ol class="mt-[clamp(1.75rem,2.6vw,3.1rem)] max-w-[64rem]">
           <li
             v-for="(item, index) in rodo.items"
             :key="item"
-            class="grid gap-3 border-b border-line py-[clamp(1rem,1.3vw,1.55rem)] md:grid-cols-[clamp(3rem,4vw,4.8rem)_minmax(0,1fr)]"
+            class="grid gap-3 py-[clamp(0.75rem,0.95vw,1.15rem)] md:grid-cols-[clamp(3rem,4vw,4.8rem)_minmax(0,1fr)]"
           >
-            <span class="text-[clamp(1.05rem,1.31vw,1.57rem)] font-semibold leading-[1.4] text-brand">
+            <span class="type-lead font-semibold leading-[1.4] text-brand">
               {{ String(index + 1).padStart(2, "0") }}
             </span>
             <p class="design-body">

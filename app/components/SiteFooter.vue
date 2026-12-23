@@ -43,7 +43,7 @@ const utilityCards = computed(() => [
 const currentYear = new Date().getFullYear();
 
 // Shared by the link columns and the utility cards, so all footer labels match.
-const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leading-none tracking-tight text-white";
+const labelClass = "type-small font-bold uppercase leading-none tracking-tight text-white";
 </script>
 
 <template>
@@ -59,13 +59,13 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
             loading="lazy"
             class="h-auto w-[clamp(11rem,11.9vw,14.3rem)]"
           >
-          <p class="mt-[clamp(1.5rem,1.6vw,1.9rem)] max-w-[32rem] text-[clamp(1rem,1.05vw,1.25rem)] leading-[1.95] text-white/65">
+          <p class="mt-[clamp(1.5rem,1.6vw,1.9rem)] max-w-[32rem] type-body leading-[1.95] text-white/65">
             {{ t.footer.about }}
           </p>
 
           <address
             v-bind="studioEditable(props.company.id)"
-            class="mt-[clamp(1.5rem,2.1vw,2.5rem)] text-[clamp(0.95rem,0.92vw,1.1rem)] not-italic leading-[1.9] text-white/65"
+            class="mt-[clamp(1.5rem,2.1vw,2.5rem)] type-small not-italic leading-[1.9] text-white/65"
           >
             <span class="block">{{ t.footer.phone }} <a :href="telephoneHref(props.company.phone)" class="text-white hover:text-brand max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ props.company.phone }}</a></span>
             <span v-if="props.company.fax" class="block">{{ t.footer.fax }} <span class="text-white">{{ props.company.fax }}</span></span>
@@ -73,7 +73,7 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
             <span class="block text-white">{{ props.company.address.street }}, {{ props.company.address.postalCode }} {{ props.company.address.city }}, {{ props.company.address.country }}</span>
           </address>
 
-          <p v-bind="studioEditable(props.company.id)" class="mt-[clamp(1.5rem,2.6vw,3.1rem)] text-[clamp(0.85rem,0.92vw,1.1rem)] leading-relaxed text-white/55">
+          <p v-bind="studioEditable(props.company.id)" class="mt-[clamp(1.5rem,2.6vw,3.1rem)] type-small leading-relaxed text-white/55">
             <!-- Lines break only between entries, never inside a number. -->
             <template v-for="(detail, index) in registryDetails" :key="detail.label">
               <span class="whitespace-nowrap">{{ detail.label }} <span class="text-white/80">{{ detail.value }}</span><span v-if="index < registryDetails.length - 1" aria-hidden="true"> •</span></span>{{ " " }}
@@ -86,7 +86,7 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
             <h2 :class="labelClass">
               {{ group.title }}
             </h2>
-            <ul class="mt-[clamp(1rem,1.1vw,1.3rem)] text-[clamp(0.95rem,0.92vw,1.1rem)] leading-[2.5] text-white/65">
+            <ul class="mt-[clamp(1rem,1.1vw,1.3rem)] type-small leading-[2.5] text-white/65">
               <li v-for="link in group.links" :key="link.label">
                 <NuxtLink :to="link.to" class="transition-colors hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:min-w-11 max-xl:items-center">
                   {{ link.label }}
@@ -110,15 +110,15 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
               class="h-56 w-full object-cover object-[center_20%] sm:h-full"
             />
             <div class="px-[clamp(1.5rem,2.5vw,3rem)] py-[clamp(1.5rem,1.85vw,2.2rem)]">
-              <h2 class="max-w-none text-[clamp(1.4rem,1.5vw,1.8rem)] font-bold leading-[1.26] tracking-[-0.01em] text-white">
+              <h2 class="max-w-none type-subheading font-bold leading-[1.26] tracking-[-0.01em] text-white">
                 {{ t.footer.projectTitle }}
               </h2>
-              <p class="mt-4 text-[clamp(0.85rem,0.8vw,0.95rem)] leading-[1.7] text-white">
+              <p class="mt-4 type-small leading-[1.7] text-white">
                 {{ t.footer.projectBody }}
               </p>
               <NuxtLink
                 :to="links.contact"
-                class="mt-[clamp(1.25rem,1.3vw,1.6rem)] inline-flex min-h-[clamp(2.75rem,3vw,3.6rem)] items-center gap-2 rounded-full bg-ink px-[clamp(1.25rem,1.6vw,1.9rem)] text-[clamp(0.85rem,0.84vw,1rem)] font-medium text-white transition-colors hover:bg-white hover:text-ink"
+                class="mt-[clamp(1.25rem,1.3vw,1.6rem)] inline-flex min-h-[clamp(2.75rem,3vw,3.6rem)] items-center gap-2 rounded-full bg-ink px-[clamp(1.25rem,1.6vw,1.9rem)] type-small font-medium text-white transition-colors hover:bg-white hover:text-ink"
               >
                 {{ t.common.sendEnquiry }} <span aria-hidden="true">→</span>
               </NuxtLink>
@@ -135,7 +135,7 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
               <span class="block" :class="labelClass">
                 {{ card.eyebrow }}
               </span>
-              <span class="mt-3 flex items-center gap-2 text-[clamp(1.1rem,1.15vw,1.38rem)] font-bold text-white">
+              <span class="mt-3 flex items-center gap-2 type-body font-bold text-white">
                 {{ card.title }}
                 <span aria-hidden="true" class="text-brand transition-transform group-hover:translate-x-1">→</span>
               </span>
@@ -144,7 +144,7 @@ const labelClass = "text-[clamp(0.85rem,0.84vw,1rem)] font-bold uppercase leadin
         </div>
       </div>
 
-      <div class="mt-[clamp(2rem,2.1vw,2.5rem)] border-t border-white/25 pt-[clamp(1.25rem,1.6vw,1.9rem)] text-[clamp(0.85rem,0.92vw,1.1rem)] text-white/55">
+      <div class="mt-[clamp(2rem,2.1vw,2.5rem)] type-small text-white/55">
         <p>© {{ currentYear }} {{ bindOneLetterWords(props.company.legalName) }} {{ t.footer.rightsReserved }}</p>
       </div>
     </div>

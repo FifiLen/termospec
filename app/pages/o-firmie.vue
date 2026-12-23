@@ -48,7 +48,7 @@ await usePageSeo("oFirmie");
     <section v-if="profile" v-bind="studioEditable(about?.id)" :aria-label="t.about.profileLabel" class="pb-[clamp(3.5rem,4.1vw,5rem)]">
       <div class="design-shell grid gap-10 lg:grid-cols-[58fr_42fr] lg:gap-[clamp(2rem,4vw,4.8rem)]">
         <div>
-          <p class="text-[clamp(1.5rem,2.1vw,2.5rem)] font-bold leading-[1.35] tracking-[-0.01em] text-heading">
+          <p class="type-subheading lg:type-subtitle font-bold leading-[1.35] tracking-[-0.01em] text-heading">
             {{ profile.intro }}
           </p>
         </div>
@@ -57,8 +57,7 @@ await usePageSeo("oFirmie");
           <p class="design-body">
             {{ profile.servicesIntro }}
           </p>
-          <div class="my-[clamp(1.25rem,1.6vw,1.9rem)] h-0.5 bg-line" />
-          <ul class="grid gap-[clamp(0.5rem,0.75vw,0.9rem)]">
+          <ul class="mt-[clamp(1.25rem,1.6vw,1.9rem)] grid gap-[clamp(0.5rem,0.75vw,0.9rem)]">
             <li
               v-for="specialty in profile.specialties"
               :key="specialty"
@@ -83,14 +82,13 @@ await usePageSeo("oFirmie");
           class="flex flex-col rounded-card p-[clamp(1.75rem,3.85vw,4.6rem)]"
           :class="index === 0 ? 'bg-ink text-white' : 'bg-white text-heading'"
         >
-          <p class="text-[clamp(1.05rem,1.31vw,1.57rem)] font-semibold leading-none" :class="index === 0 ? 'text-white' : 'text-brand'">
+          <p class="type-lead font-semibold leading-none" :class="index === 0 ? 'text-white' : 'text-brand'">
             {{ String(index + 1).padStart(2, "0") }}
           </p>
-          <h2 class="mt-[clamp(1.5rem,2.3vw,2.75rem)] max-w-[16ch] text-[clamp(2rem,2.82vw,3.4rem)] font-bold leading-[1.12] tracking-[-0.015em] text-current">
+          <h2 class="mt-[clamp(1.5rem,2.3vw,2.75rem)] max-w-[16ch] type-title font-bold leading-[1.12] tracking-[-0.015em] text-current">
             {{ item.title }}
           </h2>
-          <div class="my-[clamp(1.5rem,2.1vw,2.5rem)] h-0.5" :class="index === 0 ? 'bg-white/15' : 'bg-line'" />
-          <p class="text-[clamp(1rem,1.15vw,1.38rem)] leading-[1.6]" :class="index === 0 ? 'text-white/80' : 'text-muted'">
+          <p class="mt-[clamp(1.25rem,1.6vw,1.9rem)] type-body leading-[1.6]" :class="index === 0 ? 'text-white/80' : 'text-muted'">
             {{ item.body }}
           </p>
         </article>
@@ -112,7 +110,7 @@ await usePageSeo("oFirmie");
             class="group relative flex flex-col ps-8 lg:ps-0"
           >
             <span aria-hidden="true" class="absolute inset-y-0 start-1.5 w-0.5 bg-line lg:hidden" />
-            <p class="text-[clamp(1.5rem,2.1vw,2.5rem)] font-bold leading-none text-brand">
+            <p class="type-subtitle font-bold leading-none text-brand">
               {{ milestone.year }}
             </p>
             <div aria-hidden="true" class="relative my-[clamp(1.25rem,1.6vw,1.9rem)] hidden h-0.5 bg-line lg:block lg:-me-[clamp(1rem,1.6vw,1.9rem)] lg:group-last:me-0">
@@ -120,10 +118,10 @@ await usePageSeo("oFirmie");
             </div>
             <span aria-hidden="true" class="absolute start-0 top-[0.35em] size-3.5 rounded-full bg-brand ring-4 ring-surface lg:hidden" />
             <article class="mt-4 flex-1 rounded-box bg-white p-[clamp(1.5rem,2vw,2.4rem)] lg:mt-0">
-              <h3 class="design-subheading text-[clamp(1.2rem,1.3vw,1.55rem)]">
+              <h3 class="design-subheading type-lead">
                 {{ milestone.title }}
               </h3>
-              <p v-if="milestone.body" class="mt-3 text-[clamp(0.95rem,0.98vw,1.18rem)] leading-[1.55] text-muted">
+              <p v-if="milestone.body" class="mt-3 type-body lg:type-small leading-[1.55] text-muted">
                 {{ milestone.body }}
               </p>
             </article>

@@ -43,7 +43,7 @@ defineExpose({
           <img src="/images/brand/termospec-logo-white.svg" draggable="false" alt="Termospec" width="229" height="33" class="h-auto w-32 sm:w-36">
         </NuxtLink>
 
-        <button type="button" class="grid size-11 place-items-center rounded-full bg-white/10 text-xl text-white transition-colors hover:bg-white/[0.16]" :aria-label="t.mobileMenu.close" @click="emit('navigate')">
+        <button type="button" class="grid size-11 place-items-center rounded-full bg-white/10 type-subheading text-white transition-colors hover:bg-white/[0.16]" :aria-label="t.mobileMenu.close" @click="emit('navigate')">
           ×
         </button>
       </div>
@@ -52,34 +52,34 @@ defineExpose({
         <NuxtLink
           data-mobile-menu-focus
           :to="links.about"
-          class="flex min-h-16 items-center justify-between rounded-box px-5 text-[1.7rem] font-medium tracking-[-0.035em] transition-colors"
+          class="flex min-h-16 items-center justify-between rounded-box px-5 type-subtitle font-medium tracking-[-0.035em] transition-colors"
           :class="route.path === links.about ? 'bg-white/10 text-white' : 'text-white/[0.86] hover:bg-white/[0.06]'"
           @click="emit('navigate')"
         >
-          <span>{{ t.mobileMenu.about }}</span><span class="text-base text-brand" aria-hidden="true">→</span>
+          <span>{{ t.mobileMenu.about }}</span><span class="type-body text-brand" aria-hidden="true">→</span>
         </NuxtLink>
 
         <div>
           <button
             type="button"
-            class="flex min-h-16 w-full items-center justify-between rounded-box px-5 text-left text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
+            class="flex min-h-16 w-full items-center justify-between rounded-box px-5 text-left type-subtitle font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
             :aria-expanded="isProductsOpen"
             aria-controls="mobile-products-list"
             @click="isProductsOpen = !isProductsOpen"
           >
-            <span>{{ t.mobileMenu.products }}</span><span class="text-xl text-white/38" aria-hidden="true">{{ isProductsOpen ? '−' : '+' }}</span>
+            <span>{{ t.mobileMenu.products }}</span><span class="type-subheading text-white/38" aria-hidden="true">{{ isProductsOpen ? '−' : '+' }}</span>
           </button>
           <div id="mobile-products-list" class="grid transition-[grid-template-rows] duration-300" :class="isProductsOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'" :inert="!isProductsOpen">
             <div class="overflow-hidden">
               <div class="mx-5 mb-4 rounded-box bg-white/[0.06] px-5 py-2">
-                <NuxtLink :to="links.products" class="flex min-h-11 items-center justify-between border-b border-white/10 text-sm font-semibold text-white" @click="emit('navigate')">
+                <NuxtLink :to="links.products" class="flex min-h-11 items-center justify-between type-small font-semibold text-white" @click="emit('navigate')">
                   {{ t.mobileMenu.fullCatalogue }} <span class="text-brand" aria-hidden="true">→</span>
                 </NuxtLink>
                 <NuxtLink
                   v-for="category in props.productCategories"
                   :key="category.slug"
                   :to="`${links.products}#${category.slug}`"
-                  class="block border-b border-white/[0.08] py-3 text-sm text-white/62 last:border-b-0 hover:text-white"
+                  class="block border-b border-white/[0.08] py-3 type-small text-white/62 last:border-b-0 hover:text-white"
                   @click="emit('navigate')"
                 >
                   {{ category.label }}
@@ -92,17 +92,17 @@ defineExpose({
         <div>
           <button
             type="button"
-            class="flex min-h-16 w-full items-center justify-between rounded-box px-5 text-left text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
+            class="flex min-h-16 w-full items-center justify-between rounded-box px-5 text-left type-subtitle font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
             :aria-expanded="isServicesOpen"
             aria-controls="mobile-services-list"
             @click="isServicesOpen = !isServicesOpen"
           >
-            <span>{{ t.mobileMenu.services }}</span><span class="text-xl text-white/38" aria-hidden="true">{{ isServicesOpen ? '−' : '+' }}</span>
+            <span>{{ t.mobileMenu.services }}</span><span class="type-subheading text-white/38" aria-hidden="true">{{ isServicesOpen ? '−' : '+' }}</span>
           </button>
           <div id="mobile-services-list" class="grid transition-[grid-template-rows] duration-300" :class="isServicesOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'" :inert="!isServicesOpen">
             <div class="overflow-hidden">
               <div class="mx-5 mb-4 rounded-box bg-white/[0.06] px-5 py-2">
-                <NuxtLink v-for="service in props.services" :key="service.slug" :to="service.href" class="block border-b border-white/[0.08] py-3 text-sm text-white/62 last:border-b-0 hover:text-white" @click="emit('navigate')">
+                <NuxtLink v-for="service in props.services" :key="service.slug" :to="service.href" class="block py-3 type-small text-white/62 hover:text-white" @click="emit('navigate')">
                   {{ service.label }}
                 </NuxtLink>
               </div>
@@ -110,29 +110,29 @@ defineExpose({
           </div>
         </div>
 
-        <NuxtLink :to="links.contact" class="flex min-h-16 items-center justify-between rounded-box px-5 text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]" @click="emit('navigate')">
-          <span>{{ t.mobileMenu.contact }}</span><span class="text-base text-white/38" aria-hidden="true">→</span>
+        <NuxtLink :to="links.contact" class="flex min-h-16 items-center justify-between rounded-box px-5 type-subtitle font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]" @click="emit('navigate')">
+          <span>{{ t.mobileMenu.contact }}</span><span class="type-body text-white/38" aria-hidden="true">→</span>
         </NuxtLink>
 
         <NuxtLink
           :to="links.concession"
-          class="flex min-h-16 items-center justify-between rounded-box px-5 text-[1.7rem] font-medium tracking-[-0.035em] transition-colors"
+          class="flex min-h-16 items-center justify-between rounded-box px-5 type-subtitle font-medium tracking-[-0.035em] transition-colors"
           :class="route.path === links.concession ? 'bg-white/10 text-white' : 'text-white/[0.86] hover:bg-white/[0.06]'"
           @click="emit('navigate')"
         >
-          <span>{{ t.mobileMenu.concession }}</span><span class="text-base text-white/38" aria-hidden="true">→</span>
+          <span>{{ t.mobileMenu.concession }}</span><span class="type-body text-white/38" aria-hidden="true">→</span>
         </NuxtLink>
 
         <button
           type="button"
           data-accessibility-trigger
-          class="flex min-h-16 w-full items-center justify-between rounded-box px-5 text-left text-[1.7rem] font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
+          class="flex min-h-16 w-full items-center justify-between rounded-box px-5 text-left type-subtitle font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
           aria-controls="accessibility-panel"
           aria-haspopup="dialog"
           aria-expanded="false"
           @click="emit('openAccessibility')"
         >
-          <span>{{ t.mobileMenu.accessibility }}</span><span class="text-base text-white/38" aria-hidden="true">→</span>
+          <span>{{ t.mobileMenu.accessibility }}</span><span class="type-body text-white/38" aria-hidden="true">→</span>
         </button>
       </nav>
 
@@ -142,7 +142,7 @@ defineExpose({
         class="mt-8 rounded-box bg-white/10 p-5 transition-colors hover:bg-white/[0.14]"
       >
         <span class="block text-xs text-white/65">{{ props.serviceHotline.label }}</span>
-        <span class="mt-2 block text-2xl font-medium tracking-[-0.025em] text-white">{{ props.serviceHotline.phone }}</span>
+        <span class="mt-2 block type-subtitle font-medium tracking-[-0.025em] text-white">{{ props.serviceHotline.phone }}</span>
       </a>
 
       <div class="mt-auto grid grid-cols-[auto_1fr] gap-3 pt-8">

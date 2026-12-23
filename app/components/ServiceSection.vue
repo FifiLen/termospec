@@ -25,11 +25,11 @@ const intro = computed(() => props.intro ?? props.service.intro);
     <div class="design-shell">
       <div class="grid gap-x-[clamp(2rem,4vw,4.8rem)] gap-y-8 lg:grid-cols-2">
         <div class="lg:py-[clamp(0.5rem,1vw,1.2rem)]" :class="props.image ? '' : 'lg:contents'">
-          <h2 :id="`${props.service.slug}-title`" class="design-heading text-[clamp(2rem,2.82vw,3.4rem)] leading-[1.12] tracking-[-0.015em]">
+          <h2 :id="`${props.service.slug}-title`" class="design-heading type-title leading-[1.12] tracking-[-0.015em]">
             {{ props.service.label }}
           </h2>
 
-          <div :class="props.image ? 'mt-[clamp(1.25rem,1.8vw,2.2rem)]' : ''">
+          <div :class="props.image ? 'mt-[clamp(1.25rem,1.8vw,2.2rem)]' : 'max-lg:mt-[clamp(1.25rem,1.8vw,2.2rem)]'">
             <div class="space-y-4">
               <p v-for="(paragraph, index) in intro" :key="paragraph" :class="index === 0 ? 'design-lead' : 'design-body'">
                 {{ paragraph }}

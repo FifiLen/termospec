@@ -48,7 +48,7 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
           v-if="hasProductContent(entry.details)"
           type="button"
           :aria-current="props.sheetEntryId === entry.id ? 'true' : undefined"
-          class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 text-sm font-semibold text-white transition-colors hover:bg-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 type-small font-semibold text-white transition-colors hover:bg-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           @click="emit('select', entry.id)"
         >
           {{ entry.label }}
@@ -59,7 +59,7 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
         <span
           v-else
           :id="entry.id"
-          class="inline-flex min-h-11 scroll-mt-[calc(var(--site-header-height)+6rem)] items-center rounded-full bg-surface px-4 text-sm font-semibold text-heading"
+          class="inline-flex min-h-11 scroll-mt-[calc(var(--site-header-height)+6rem)] items-center rounded-full bg-surface px-4 type-small font-semibold text-heading"
           :class="linkedEntryId === entry.id ? 'outline-2 outline-brand' : ''"
         >
           {{ entry.label }}
@@ -72,7 +72,7 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
         v-for="entry in extras"
         :id="entry.id"
         :key="entry.id"
-        class="flex scroll-mt-[calc(var(--site-header-height)+6rem)] gap-3 text-base font-semibold leading-6 text-heading"
+        class="flex scroll-mt-[calc(var(--site-header-height)+6rem)] gap-3 type-body font-semibold leading-[1.6] text-heading"
       >
         <span aria-hidden="true" class="text-brand">–</span>
         <a
@@ -87,7 +87,7 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
       </li>
     </ul>
 
-    <p v-if="models.length > authoredCount" class="mt-5 text-base text-muted">
+    <p v-if="models.length > authoredCount" class="mt-5 type-body text-muted">
       {{ authoredCount ? t.catalogue.otherModelsOnRequest : t.catalogue.allModelsOnRequest }}
     </p>
   </ProductCatalogueSection>

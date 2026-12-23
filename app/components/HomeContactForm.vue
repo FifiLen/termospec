@@ -83,19 +83,19 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
       >
         <h2
           id="contact-title"
-          class="max-w-none text-[clamp(2rem,2.3vw,2.75rem)] font-bold leading-tight tracking-[-0.015em] text-white"
+          class="max-w-none type-subtitle font-bold leading-tight tracking-[-0.015em] text-white"
         >
           {{ t.contact.title }}
         </h2>
-        <p class="mt-4 max-w-[42.5rem] text-[clamp(1.05rem,1.31vw,1.57rem)] leading-[1.6] text-white/85">
+        <p class="mt-4 max-w-[42.5rem] type-lead leading-[1.6] text-white/85">
           {{ t.contact.lead }}
         </p>
 
         <div
-          class="mt-[clamp(2.25rem,3.4vw,4.1rem)] grid gap-8 text-[clamp(1.05rem,1.31vw,1.57rem)] leading-[1.42] sm:grid-cols-[clamp(10rem,15.6vw,18.75rem)_minmax(0,1fr)] sm:gap-x-6 lg:max-xl:grid-cols-1"
+          class="mt-[clamp(2.25rem,3.4vw,4.1rem)] grid gap-8 type-lead leading-[1.42] sm:grid-cols-[clamp(10rem,15.6vw,18.75rem)_minmax(0,1fr)] sm:gap-x-6 lg:max-xl:grid-cols-1"
         >
           <div>
-            <h3 class="text-[clamp(1.3rem,1.44vw,1.73rem)] font-bold text-white">{{ t.contact.address }}</h3>
+            <h3 class="type-subheading font-bold text-white">{{ t.contact.address }}</h3>
             <p class="mt-4 text-white/90">
               {{ bindOneLetterWords(props.company.legalName) }}<br>
               {{ props.company.address.street }}<br>
@@ -103,7 +103,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
             </p>
           </div>
           <div>
-            <h3 class="text-[clamp(1.3rem,1.44vw,1.73rem)] font-bold text-white">{{ t.contact.details }}</h3>
+            <h3 class="type-subheading font-bold text-white">{{ t.contact.details }}</h3>
             <p class="mt-4 text-white/90">
               <a :href="`mailto:${props.company.email}`" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ props.company.email }}</a><br>
               <a :href="telephoneHref(props.company.phone)" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center whitespace-nowrap">{{ t.common.phonePrefix }} {{ props.company.phone }}</a>
@@ -126,23 +126,23 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
       >
         <h3
           id="contact-write-title"
-          class="text-[clamp(1.6rem,1.9vw,2.3rem)] font-bold leading-tight tracking-[-0.015em] text-heading"
+          class="type-subtitle font-bold leading-tight tracking-[-0.015em] text-heading"
         >
           {{ t.contact.writeTitle }}
         </h3>
-        <p class="mt-4 max-w-[38rem] text-[clamp(1rem,1.1vw,1.32rem)] leading-[1.6] text-muted">
+        <p class="mt-4 max-w-[38rem] type-body leading-[1.6] text-muted">
           {{ t.contact.writeLead }}
         </p>
 
         <div v-bind="studioEditable(props.topicsContentId)" class="mt-[clamp(1.75rem,2.3vw,2.75rem)]">
-          <p class="text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
+          <p class="type-small text-muted">
             {{ t.contact.topics }}
           </p>
           <ul class="mt-4 flex flex-wrap gap-x-2.5 gap-y-2">
             <li v-for="topic in props.topics" :key="topic">
               <a
                 :href="mailtoHref(t.contact.mailTopicSubject(topic))"
-                class="flex min-h-11 items-center rounded-full bg-field px-[clamp(1rem,1.3vw,1.55rem)] py-[clamp(0.75rem,0.95vw,1.1rem)] text-[clamp(0.8rem,0.72vw,0.88rem)] text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                class="flex min-h-11 items-center rounded-full bg-field px-[clamp(1rem,1.3vw,1.55rem)] py-[clamp(0.75rem,0.95vw,1.1rem)] type-small text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 {{ topic }}
               </a>
@@ -154,19 +154,19 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
           <div class="flex flex-wrap items-center gap-[clamp(0.75rem,1.2vw,1.4rem)]">
             <a
               :href="mailtoHref(t.contact.mailSubject)"
-              class="design-button min-h-[clamp(3.25rem,4.4vw,5.25rem)] px-[clamp(1.5rem,2.4vw,2.9rem)] bg-brand text-[clamp(1.05rem,1.2vw,1.45rem)] text-white hover:bg-ink"
+              class="design-button min-h-[clamp(3.25rem,4.4vw,5.25rem)] px-[clamp(1.5rem,2.4vw,2.9rem)] bg-brand text-white hover:bg-ink"
             >
               {{ t.contact.writeEmail }} <span aria-hidden="true">→</span>
             </a>
             <a
               :href="telephoneHref(props.company.phone)"
-              class="design-button min-h-[clamp(3.25rem,4.4vw,5.25rem)] px-[clamp(1.5rem,2.4vw,2.9rem)] bg-field text-[clamp(1.05rem,1.2vw,1.45rem)] text-ink hover:bg-ink hover:text-white"
+              class="design-button min-h-[clamp(3.25rem,4.4vw,5.25rem)] px-[clamp(1.5rem,2.4vw,2.9rem)] bg-field text-ink hover:bg-ink hover:text-white"
             >
               {{ t.contact.call }} {{ props.company.phone }}
             </a>
           </div>
 
-          <p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 ps-1.5 text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
+          <p class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 ps-1.5 type-small text-muted">
             <span>{{ t.contact.emailAddress }} <span class="font-medium text-ink">{{ props.company.email }}</span></span>
             <button
               type="button"
@@ -177,7 +177,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
             </button>
             <span class="sr-only" aria-live="polite">{{ copied ? t.contact.copiedStatus : "" }}</span>
           </p>
-          <p class="mt-1 ps-1.5 text-[clamp(0.85rem,0.78vw,0.95rem)] text-muted">
+          <p class="mt-1 ps-1.5 type-small text-muted">
             {{ t.contact.replyTime }}
           </p>
         </div>
@@ -194,7 +194,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
             v-else
             class="absolute inset-0 flex flex-col justify-center gap-[clamp(1rem,1.3vw,1.5rem)] px-[clamp(1.5rem,2.4vw,2.9rem)] py-6"
           >
-            <p class="flex items-center gap-3 text-[clamp(0.95rem,0.95vw,1.12rem)] leading-snug text-white">
+            <p class="flex items-center gap-3 type-body leading-snug text-white">
               <svg
                 class="size-7 shrink-0 text-brand"
                 viewBox="0 0 24 24"
@@ -213,7 +213,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
             <div class="flex flex-wrap gap-2.5">
               <button
                 type="button"
-                class="inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                class="inline-flex min-h-11 items-center rounded-full bg-white px-5 py-2.5 type-small font-medium text-ink transition-colors hover:bg-brand hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 @click="mapVisible = true"
               >
                 {{ t.contact.showMap }}
@@ -222,7 +222,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
                 :href="companyMapUrl(props.company)"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-brand hover:bg-brand"
+                class="inline-flex min-h-11 items-center rounded-full border border-white/30 px-5 py-2.5 type-small font-medium text-white transition-colors hover:border-brand hover:bg-brand"
               >
                 {{ t.contact.openGoogleMaps }}
               </a>
@@ -233,7 +233,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
             :href="companyMapUrl(props.company)"
             target="_blank"
             rel="noopener noreferrer"
-            class="absolute bottom-5 right-5 inline-flex min-h-11 items-center rounded-full bg-ink/90 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-sm transition-colors hover:bg-brand"
+            class="absolute bottom-5 right-5 inline-flex min-h-11 items-center rounded-full bg-ink/90 px-5 py-2.5 type-small font-medium text-white backdrop-blur-sm transition-colors hover:bg-brand"
           >
             {{ t.contact.openMaps }}
           </a>

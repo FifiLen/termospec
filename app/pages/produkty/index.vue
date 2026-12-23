@@ -321,7 +321,7 @@ await usePageSeo("produkty");
       >
         <span class="min-w-0">
           <span class="block text-xs font-bold uppercase tracking-[0.16em]">{{ t.catalogue.choose }}</span>
-          <span class="mt-1 line-clamp-3 text-sm font-semibold">
+          <span class="mt-1 line-clamp-3 type-small font-semibold">
             {{ activeGroup?.label ?? activeCategory?.label }}
           </span>
         </span>
@@ -361,7 +361,7 @@ await usePageSeo("produkty");
         />
 
         <div v-else class="min-h-[22rem] bg-white p-6 md:p-8 lg:p-10" role="status">
-          <p class="border-s-2 border-brand ps-4 text-base font-extrabold text-ink/62">
+          <p class="border-s-2 border-brand ps-4 type-body font-extrabold text-ink/62">
             {{ t.catalogue.noResults }}
           </p>
         </div>

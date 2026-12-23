@@ -31,7 +31,7 @@ const openMenu = ref<"products" | "services" | null>(null);
 
 // Between lg and xl (14" laptops with Windows scaling) the bar runs in a compact mode.
 const navLinkClass =
-  "whitespace-nowrap rounded-full px-2 py-2.5 text-[clamp(1rem,1.18vw,1.42rem)] font-bold transition-colors xl:px-[clamp(0.75rem,0.8vw,1rem)]";
+  "whitespace-nowrap rounded-full px-2 py-2.5 type-body font-bold transition-colors xl:px-[clamp(0.75rem,0.8vw,1rem)]";
 
 const focusProductMenu = async () => {
   openMenu.value = "products";
@@ -113,7 +113,7 @@ watch(() => route.fullPath, () => {
       <div class="flex items-center gap-2 xl:gap-3" @mouseenter="openMenu = null">
         <button
           type="button"
-          class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2.5 rounded-full bg-chip px-3 text-sm text-muted transition-colors hover:text-ink xl:px-4"
+          class="inline-flex min-h-11 min-w-11 items-center justify-center gap-2.5 rounded-full bg-chip px-3 type-small text-muted transition-colors hover:text-ink xl:px-4"
           @click="isSearchOpen = true"
         >
           <svg

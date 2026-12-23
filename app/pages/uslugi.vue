@@ -60,10 +60,10 @@ await usePageSeo("uslugi");
                 class="group flex h-full min-h-[clamp(11rem,13vw,15.5rem)] flex-col rounded-box p-[clamp(1.5rem,2vw,2.4rem)] transition-colors"
                 :class="service.key === 'serwis-24-7' ? 'bg-ink text-white hover:bg-brand' : 'bg-white text-heading hover:bg-ink hover:text-white'"
               >
-                <span class="text-[clamp(1rem,1.15vw,1.38rem)] font-semibold leading-none" :class="service.key === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">
+                <span class="type-body font-semibold leading-none" :class="service.key === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">
                   {{ serviceNumber(index) }}
                 </span>
-                <span class="mt-auto pt-8 text-[clamp(1.1rem,1.2vw,1.45rem)] font-bold leading-[1.25]">
+                <span class="mt-auto pt-8 type-body font-bold leading-[1.25]">
                   {{ service.label }}
                 </span>
                 <span aria-hidden="true" class="mt-4 transition-transform group-hover:translate-x-1" :class="service.key === 'serwis-24-7' ? 'text-white' : 'text-brand group-hover:text-white'">→</span>
@@ -100,7 +100,7 @@ await usePageSeo("uslugi");
         <div class="rounded-card bg-ink p-[clamp(1.75rem,3.85vw,4.6rem)] text-white">
           <div class="grid gap-x-[clamp(2rem,4vw,4.8rem)] gap-y-8 lg:grid-cols-2">
             <div>
-              <h2 :id="`${emergencyService.slug}-title`" class="design-heading text-[clamp(2rem,2.82vw,3.4rem)] leading-[1.12] tracking-[-0.015em] text-white">
+              <h2 :id="`${emergencyService.slug}-title`" class="design-heading type-title leading-[1.12] tracking-[-0.015em] text-white">
                 {{ emergencyService.label }}
               </h2>
               <div class="mt-[clamp(1.25rem,1.8vw,2.2rem)] space-y-4">
@@ -177,13 +177,13 @@ await usePageSeo("uslugi");
         <p v-for="paragraph in metalService.intro.slice(1)" :key="paragraph" class="design-body">{{ paragraph }}</p>
         <dl class="mt-[clamp(1.25rem,1.8vw,2.2rem)] grid gap-x-[clamp(1.25rem,2vw,2.4rem)] gap-y-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           <div v-for="process in metalProcesses" :key="process.name">
-            <dt class="design-subheading text-[clamp(1.2rem,1.3vw,1.55rem)] first-letter:uppercase">{{ process.name }}</dt>
+            <dt class="design-subheading type-lead first-letter:uppercase">{{ process.name }}</dt>
             <dd class="design-body mt-2">{{ process.description }}</dd>
           </div>
         </dl>
       </div>
 
-      <h3 class="mt-[clamp(2.5rem,4vw,4.8rem)] text-[clamp(1.5rem,2.1vw,2.5rem)] font-bold leading-[1.2] tracking-[-0.01em] text-heading">
+      <h3 class="mt-[clamp(2.5rem,4vw,4.8rem)] type-subtitle font-bold leading-[1.2] tracking-[-0.01em] text-heading">
         {{ t.services.machinesTitle }}
       </h3>
       <ServiceMachines class="mt-[clamp(1.25rem,1.8vw,2.2rem)]" :machines="metalService.machines" />
@@ -199,13 +199,13 @@ await usePageSeo("uslugi");
       <div class="design-shell">
         <div class="grid gap-10 rounded-card bg-ink p-[clamp(1.75rem,3.85vw,4.6rem)] text-white lg:grid-cols-[58fr_42fr] lg:items-center lg:gap-[clamp(2rem,4vw,4.8rem)]">
           <div>
-            <h2 id="services-contact-title" class="max-w-[24ch] text-[clamp(2rem,2.3vw,2.75rem)] font-bold leading-tight tracking-[-0.015em] text-white">
+            <h2 id="services-contact-title" class="max-w-[24ch] type-subtitle font-bold leading-tight tracking-[-0.015em] text-white">
               {{ t.services.contactTitle }}
             </h2>
             <p
               v-if="company"
               v-bind="studioEditable(company.id)"
-              class="mt-[clamp(1.5rem,2.1vw,2.5rem)] text-[clamp(1.05rem,1.31vw,1.57rem)] leading-[1.6] text-white/90"
+              class="mt-[clamp(1.5rem,2.1vw,2.5rem)] type-lead leading-[1.6] text-white/90"
             >
               <a :href="telephoneHref(company.phone)" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ t.common.phonePrefix }} {{ company.phone }}</a><br>
               <a :href="`mailto:${company.email}`" class="hover:text-white max-xl:inline-flex max-xl:min-h-11 max-xl:items-center">{{ company.email }}</a>
