@@ -14,9 +14,10 @@ import type { ProductTranslationPackage } from "../schemas/product-translation.t
 
 const repositoryRoot = process.cwd();
 
+// A complete product sheet kept outside the site content.
 const readTs150 = async () => {
   const source = await readFile(
-    path.join(repositoryRoot, "content/products/agregaty-tlokowe-ts-150.yml"),
+    path.join(repositoryRoot, "tests/fixtures/product-ts-150.yml"),
     "utf8",
   );
 
@@ -111,12 +112,12 @@ test("translation import rejects stale packages and changed numbers", async () =
   }
 });
 
-test("saved TS-150 English draft matches and merges with the current Polish source", async () => {
+test("saved English sheet matches and merges with its Polish source", async () => {
   const source = await readTs150();
   const savedTranslation = JSON.parse(await readFile(
     path.join(
       repositoryRoot,
-      "content/product-translations/en/agregaty-tlokowe-ts-150.json",
+      "tests/fixtures/product-ts-150.en.json",
     ),
     "utf8",
   )) as unknown;

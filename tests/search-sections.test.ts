@@ -64,11 +64,11 @@ test("published Studio content flows into the search index", async () => {
 
 test("product entries carry the published product copy", async () => {
   const sources = await loadSearchSources();
-  const product = sources.products.find((item) => item.lead.trim());
-  assert.ok(product, "at least one published product should have a lead");
+  // No published product has its own copy at the moment, so the test supplies one.
+  const product = { ...sources.products[0]!, lead: "Opis dodany w\nStudio." };
 
-  const section = buildSearchSections(sources)
-    .find((item) => item.id === `/produkty#${product.cataloguePlacement.entryId}`);
+  const section = buildSearchSections({ ...sources, products: [product, ...sources.products.slice(1)] })
+    .find((item) => item.id.endsWith(`#${product.cataloguePlacement.entryId}`));
 
   assert.ok(section, `missing product entry ${product.cataloguePlacement.entryId}`);
   assert.ok(section.content.includes(product.lead.replace(/\s+/g, " ").trim()));

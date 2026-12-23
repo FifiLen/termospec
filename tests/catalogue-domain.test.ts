@@ -193,7 +193,7 @@ test("only placed records with authored copy count as product content", async ()
     path.join(repositoryRoot, "content/products/agregaty-tlokowe-ts-200.yml"),
   );
   const authoredRecord = await readYaml<CatalogueProductRecord>(
-    path.join(repositoryRoot, "content/products/agregaty-tlokowe-ts-150.yml"),
+    path.join(repositoryRoot, "tests/fixtures/product-ts-150.yml"),
   );
 
   assert.equal(hasProductContent(undefined), false);
