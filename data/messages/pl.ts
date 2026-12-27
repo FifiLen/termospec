@@ -138,6 +138,8 @@ export const pl = {
     lead: "Prześlij podstawowe informacje o\u00a0instalacji, obiekcie lub zakresie prac. Wiadomość trafi bezpośrednio do inżyniera odpowiedzialnego za kontakt techniczny.",
     address: "Adres",
     details: "Kontakt",
+    eDelivery: "Adres do doręczeń elektronicznych",
+    eDeliveryRegister: "wpisany do Bazy Adresów Elektronicznych:",
     writeTitle: "Napisz do nas",
     writeLead: "W\u00a0wiadomości podaj lokalizację obiektu lub instalacji i\u00a0krótki opis zakresu prac. Wybierz temat, a\u00a0program pocztowy otworzy gotową wiadomość.",
     topics: "Zakres zapytania technicznego",

@@ -16,7 +16,7 @@ const { t, links } = useSiteLocale();
 const menuButton = ref<HTMLButtonElement | null>(null);
 
 defineExpose({
-  focusMenuButton: () => menuButton.value?.focus(),
+  focusMenuButton: (options: FocusOptions) => menuButton.value?.focus(options),
 });
 </script>
 

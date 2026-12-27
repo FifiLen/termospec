@@ -129,6 +129,8 @@ Change a term here first, then everywhere it is used.
 | województwo śląskie | Śląskie Voivodeship |
 | KRS / NIP / REGON | kept as `KRS`, `NIP`, `REGON` (in prose: National Court Register (KRS), tax identification number (NIP)) |
 | kapitał zakładowy | share capital |
+| adres do doręczeń elektronicznych | electronic delivery address |
+| Baza Adresów Elektronicznych (BAE) | Polish Electronic Address Database (BAE) |
 | ogólne rozporządzenie o ochronie danych (RODO) | General Data Protection Regulation (GDPR) |
 | art. 6 ust. 1 lit. b | Article 6(1)(b) |
 | organ nadzorczy | supervisory authority |

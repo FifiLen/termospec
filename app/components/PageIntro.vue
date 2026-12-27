@@ -13,7 +13,7 @@ defineProps<{
     <div class="design-shell">
       <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-end lg:gap-0">
         <div>
-          <h1 :id="titleId" class="design-heading max-w-[24ch] text-balance">
+          <h1 :id="titleId" class="design-heading type-title leading-[1.12] tracking-[-0.015em] max-w-[24ch] text-balance">
             {{ title }}
           </h1>
         </div>

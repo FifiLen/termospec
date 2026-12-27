@@ -68,6 +68,16 @@ export const companySchema = z.object({
     label: "E-mail",
     description: "Adres kontaktowy widoczny w stopce i sekcji kontaktowej.",
   }),
+  eDeliveryAddress: companyField(
+    z.string()
+      .trim()
+      .regex(/^(?:AE:PL-\d{5}-\d{5}-[A-Z]{5}-\d{2})?$/, "Podaj adres w formacie AE:PL-00000-00000-AAAAA-00")
+      .optional(),
+    {
+      label: "Adres do doręczeń elektronicznych",
+      description: "Adres z Bazy Adresów Elektronicznych, widoczny w sekcji kontaktowej. Puste pole ukrywa go na stronie.",
+    },
+  ),
   serviceHotline: companyField(z.object({
     label: companyField(z.string().trim().min(1, "Podaj nazwę infolinii"), {
       label: "Nazwa",

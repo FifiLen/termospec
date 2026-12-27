@@ -19,7 +19,7 @@ await usePageSeo("oFirmie");
       class="pb-[clamp(3.5rem,4.1vw,5rem)] pt-[calc(var(--site-header-height)+clamp(3rem,5vw,6rem))]"
     >
       <div class="design-shell">
-        <h1 id="about-title" class="design-heading max-w-[28ch] text-balance">
+        <h1 id="about-title" class="design-heading type-title leading-[1.12] tracking-[-0.015em] max-w-[28ch] text-balance">
           {{ profile.title }}
         </h1>
 
@@ -97,7 +97,7 @@ await usePageSeo("oFirmie");
 
     <section v-if="milestones.length" v-bind="studioEditable(about?.id)" :id="locale === 'en' ? 'history' : 'historia'" aria-labelledby="history-title" class="scroll-mt-[var(--site-header-height)] pt-[clamp(1.5rem,2vw,2.4rem)] pb-[clamp(3.5rem,4.1vw,5rem)]">
       <div class="design-shell">
-        <h2 id="history-title" class="design-heading">
+        <h2 id="history-title" class="design-heading type-title leading-[1.12] tracking-[-0.015em]">
           <template v-for="(line, index) in t.about.historyTitle" :key="line">
             <br v-if="index" class="hidden lg:inline">{{ ` ${line}` }}
           </template>

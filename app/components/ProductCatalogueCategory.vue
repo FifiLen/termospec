@@ -84,11 +84,11 @@ const openSheet = async (entryId: string) => {
 <template>
   <article
     :id="props.category.slug"
-    class="@container scroll-mt-[calc(var(--site-header-height)+1rem)] bg-white"
+    class="@container scroll-mt-[calc(var(--site-header-height)+1rem)] max-lg:scroll-mt-[calc(var(--site-header-height)+var(--catalogue-bar)+1.5rem)] bg-white"
   >
     <header
       :id="activeGroup?.slug"
-      class="grid scroll-mt-[calc(var(--site-header-height)+1rem)] pb-4 lg:pb-6"
+      class="grid scroll-mt-[calc(var(--site-header-height)+1rem)] max-lg:scroll-mt-[calc(var(--site-header-height)+var(--catalogue-bar)+1.5rem)] pb-4 lg:pb-6"
       :class="focusRender ? 'lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.95fr)]' : ''"
     >
       <div class="flex flex-col justify-center px-6 py-8 md:px-8 lg:px-10 lg:py-10">
@@ -111,7 +111,8 @@ const openSheet = async (entryId: string) => {
           {{ t.catalogue.inPreparation }}
         </p>
 
-        <NuxtLink :to="links.contact" class="design-button mt-7 self-start bg-brand text-white hover:bg-ink">
+        <!-- Below `lg` the link is in `ProductCatalogueBar`, which stays on the screen. -->
+        <NuxtLink :to="links.contact" class="design-button mt-7 max-lg:hidden self-start bg-brand text-white hover:bg-ink">
           {{ t.common.sendEnquiry }} <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>
@@ -198,7 +199,7 @@ const openSheet = async (entryId: string) => {
       v-if="sheetEntry?.details"
       :id="sheetEntry.id"
       :key="sheetEntry.id"
-      class="scroll-mt-[calc(var(--site-header-height)+1rem)]"
+      class="scroll-mt-[calc(var(--site-header-height)+1rem)] max-lg:scroll-mt-[calc(var(--site-header-height)+var(--catalogue-bar)+1.5rem)]"
     >
       <ProductCatalogueDetail
         :product="sheetEntry.details"

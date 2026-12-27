@@ -30,8 +30,8 @@ const isProductsOpen = ref(route.path.startsWith(links.value.products));
 const isServicesOpen = ref(route.path === links.value.services);
 
 defineExpose({
-  focusFirstItem: () => {
-    panel.value?.querySelector<HTMLElement>("[data-mobile-menu-focus]")?.focus();
+  focusFirstItem: (options: FocusOptions) => {
+    panel.value?.querySelector<HTMLElement>("[data-mobile-menu-focus]")?.focus(options);
   },
 });
 </script>

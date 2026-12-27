@@ -12,6 +12,7 @@ export default defineEventHandler(async (event) => {
     phone: company.phone,
     fax: company.fax,
     email: company.email,
+    eDeliveryAddress: company.eDeliveryAddress,
     serviceHotline: company.serviceHotline,
     registry: company.registry,
   };

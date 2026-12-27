@@ -120,7 +120,8 @@ export default defineNuxtConfig({
   },
   image: {
     quality: 80,
-    // Tailwind defaults plus `xs` (small phones) and `3xl` (full-bleed 1920 px hero).
+    // Tailwind defaults plus `xs` (small phones), `3xl` (full-bleed 1920 px hero)
+    // and `4xl` (high-density screens).
     // Vercel image optimization only serves these widths.
     screens: {
       'xs': 480,
@@ -130,6 +131,7 @@ export default defineNuxtConfig({
       'xl': 1280,
       '2xl': 1536,
       '3xl': 1920,
+      '4xl': 2560,
     },
   },
   // Host Grotesk is downloaded at build time and served from /_fonts (no Google Fonts request).

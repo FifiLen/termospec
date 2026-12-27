@@ -37,8 +37,8 @@ export default defineNuxtPlugin((nuxtApp) => {
       lerp: 0.105,
       wheelMultiplier: 0.92,
       touchMultiplier: 1,
+      // The room for the header comes from `scroll-mt-*` of the target.
       anchors: {
-        offset: -96,
         lerp: 0.12,
       },
       stopInertiaOnNavigate: true,

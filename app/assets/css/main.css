@@ -338,8 +338,8 @@
     line-height: 1.6;
   }
 
-  /* Headquarters composite (`zakres-siedziba-termospec.webp`, 1775 x 570): the
-     photo starts 105 px below the top of the file and only the roof rises above
+  /* Headquarters composite (`zakres-siedziba-termospec.webp`, 3550 x 1140): the
+     photo starts 210 px below the top of the file and only the roof rises above
      it. The mask rounds the photo with the card radius at every width: a centre
      column, a middle band and one quarter circle per corner. */
   .headquarters-cutout {

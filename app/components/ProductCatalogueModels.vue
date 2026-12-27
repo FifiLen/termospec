@@ -61,7 +61,7 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
         <span
           v-else
           :id="entry.id"
-          class="inline-flex min-h-11 scroll-mt-[calc(var(--site-header-height)+6rem)] items-center rounded-full bg-surface px-4 type-small font-semibold text-heading"
+          class="inline-flex min-h-11 scroll-mt-[calc(var(--site-header-height)+6rem)] max-lg:scroll-mt-[calc(var(--site-header-height)+var(--catalogue-bar)+2rem)] items-center rounded-full bg-surface px-4 type-small font-semibold text-heading"
           :class="linkedEntryId === entry.id ? 'outline-2 outline-brand' : ''"
         >
           {{ entry.label }}
@@ -74,7 +74,7 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
         v-for="entry in extras"
         :id="entry.id"
         :key="entry.id"
-        class="flex scroll-mt-[calc(var(--site-header-height)+6rem)] gap-3 type-body font-semibold leading-[1.6] text-heading"
+        class="flex scroll-mt-[calc(var(--site-header-height)+6rem)] max-lg:scroll-mt-[calc(var(--site-header-height)+var(--catalogue-bar)+2rem)] gap-3 type-body font-semibold leading-[1.6] text-heading"
       >
         <span aria-hidden="true" class="text-brand">–</span>
         <NuxtLink

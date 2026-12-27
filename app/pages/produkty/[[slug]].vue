@@ -90,9 +90,33 @@ watch(() => selection.value?.categorySlug, (categorySlug) => {
   }
 });
 
-// Below `lg` the index collapses behind a selector button and closes after a choice.
+// Below `lg` the index opens from the bar under the header and closes after a choice.
 const isIndexOpen = ref(false);
 const indexId = useId();
+const catalogueNavigation = ref<HTMLElement | null>(null);
+const catalogueBar = ref<{ focus: () => void } | null>(null);
+
+const toggleIndex = () => {
+  isIndexOpen.value = !isIndexOpen.value;
+
+  // At the top of the page the bar is still below its place under the header; moving it
+  // there first gives the index the full height of the screen.
+  const navigation = catalogueNavigation.value;
+  if (isIndexOpen.value && navigation) {
+    const distance = navigation.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(navigation).top);
+
+    if (distance > 1) {
+      window.scrollBy({ top: distance, behavior: "smooth" });
+    }
+  }
+};
+
+const closeIndex = () => {
+  if (isIndexOpen.value) {
+    isIndexOpen.value = false;
+    catalogueBar.value?.focus();
+  }
+};
 
 const focusCatalogue = async () => {
   await nextTick();
@@ -161,53 +185,61 @@ await useCatalogueSeo(openBranch);
 </script>
 
 <template>
-  <main class="min-h-[100svh] bg-surface pb-[clamp(3.5rem,4.1vw,5rem)] pt-[calc(var(--site-header-height)+clamp(2rem,3vw,3.6rem))] text-ink">
+  <main class="min-h-[100svh] bg-surface [--catalogue-bar:calc(3.5rem*var(--text-scale)+2.75rem)] pb-[clamp(3.5rem,4.1vw,5rem)] pt-[calc(var(--site-header-height)+clamp(2rem,3vw,3.6rem))] text-ink">
     <!-- Lower than PageIntro, so the catalogue stays in the first screen. -->
     <header class="design-shell pb-[clamp(1.5rem,2.1vw,2.5rem)]">
       <!-- On a category or family page its own name is the main heading. -->
-      <component :is="openBranch ? 'p' : 'h1'" id="catalogue-title" class="design-heading">
+      <component
+        :is="openBranch ? 'p' : 'h1'"
+        id="catalogue-title"
+        class="design-heading type-title leading-[1.12] tracking-[-0.015em]"
+      >
         {{ t.catalogue.title }}
       </component>
     </header>
 
     <section
-      class="design-shell grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[clamp(18rem,19vw,23rem)_minmax(0,1fr)] lg:gap-[clamp(1.25rem,1.6vw,1.9rem)]"
+      class="design-shell flex flex-col gap-4 lg:grid lg:items-start lg:grid-cols-[clamp(18rem,19vw,23rem)_minmax(0,1fr)] lg:gap-[clamp(1.25rem,1.6vw,1.9rem)]"
       aria-labelledby="catalogue-title"
     >
-      <button
-        type="button"
-        class="flex min-h-14 w-full items-center justify-between gap-4 rounded-card bg-brand px-5 py-3 text-left text-white lg:hidden"
-        :aria-expanded="isIndexOpen"
-        :aria-controls="indexId"
-        @click="isIndexOpen = !isIndexOpen"
+      <!-- Below `lg` the bar stays under the header and the index opens over the content, so
+           both are at hand anywhere on the page; `before` hides the copy that would show in the
+           gap between them. From `lg` up the index is a column. -->
+      <div
+        ref="catalogueNavigation"
+        class="sticky top-[calc(var(--site-header-height)+0.5rem)] z-30 max-lg:before:absolute max-lg:before:inset-x-0 max-lg:before:-top-6 max-lg:before:h-12 max-lg:before:bg-surface lg:contents"
+        @keydown.esc="closeIndex"
       >
-        <span class="min-w-0">
-          <span class="block text-xs font-bold uppercase tracking-[0.16em]">{{ t.catalogue.choose }}</span>
-          <span class="mt-1 line-clamp-3 type-small font-semibold">
-            {{ activeGroup?.label ?? activeCategory?.label }}
-          </span>
-        </span>
-        <UIcon
-          name="i-lucide-chevron-down"
-          class="size-5 shrink-0 transition-transform duration-200 motion-reduce:transition-none"
-          :class="isIndexOpen ? 'rotate-180' : ''"
+        <div
+          v-if="isIndexOpen"
+          class="fixed inset-0 bg-ink/45 lg:hidden"
           aria-hidden="true"
+          @click="isIndexOpen = false"
         />
-      </button>
 
-      <ProductCatalogueIndex
-        :id="indexId"
-        v-model:search-query="searchQuery"
-        :categories="filteredCategories"
-        :active-category-slug="activeCategory?.slug ?? ''"
-        :active-group-slug="activeGroup?.slug ?? ''"
-        :expanded-category-slug="expandedCategorySlug"
-        depth="families"
-        class="rounded-card lg:sticky lg:top-[calc(var(--site-header-height)+1.5rem)] lg:max-h-[calc(100svh-var(--site-header-height)-3rem)]"
-        :class="isIndexOpen ? '' : 'max-lg:hidden'"
-        @category-expanded="setCategoryExpanded"
-        @follow="isIndexOpen = false"
-      />
+        <ProductCatalogueBar
+          ref="catalogueBar"
+          class="relative lg:hidden"
+          :label="activeGroup?.label ?? activeCategory?.label"
+          :open="isIndexOpen"
+          :controls="indexId"
+          @toggle="toggleIndex"
+        />
+
+        <ProductCatalogueIndex
+          :id="indexId"
+          v-model:search-query="searchQuery"
+          :categories="filteredCategories"
+          :active-category-slug="activeCategory?.slug ?? ''"
+          :active-group-slug="activeGroup?.slug ?? ''"
+          :expanded-category-slug="expandedCategorySlug"
+          depth="families"
+          class="rounded-card max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:mt-2 max-lg:max-h-[calc(100svh-var(--site-header-height)-var(--catalogue-bar)-2rem)] lg:sticky lg:top-[calc(var(--site-header-height)+1.5rem)] lg:max-h-[calc(100svh-var(--site-header-height)-3rem)]"
+          :class="isIndexOpen ? '' : 'max-lg:hidden'"
+          @category-expanded="setCategoryExpanded"
+          @follow="isIndexOpen = false"
+        />
+      </div>
 
       <div class="min-w-0 overflow-clip rounded-card bg-white">
         <ProductCatalogueCategory

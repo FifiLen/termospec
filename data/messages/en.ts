@@ -129,6 +129,8 @@ export const en: Messages = {
     lead: "Send us basic information about your system, site or scope of work. Your message will go directly to the engineer responsible for technical enquiries.",
     address: "Address",
     details: "Contact",
+    eDelivery: "Electronic delivery address",
+    eDeliveryRegister: "entered in the Polish Electronic Address Database (BAE):",
     writeTitle: "Write to us",
     writeLead: "Tell us where the site or system is located and briefly describe the scope of work. Choose a topic and your e-mail program will open a ready-made message.",
     topics: "Subject of your technical enquiry",

@@ -20,6 +20,7 @@ const searchCopy = {
     contact: "Kontakt",
     phone: "Telefon",
     fax: "Faks",
+    eDelivery: "Adres do doręczeń elektronicznych",
     about: "O firmie",
     profile: "Profil firmy",
     history: "Historia firmy",
@@ -43,6 +44,7 @@ const searchCopy = {
     contact: "Contact",
     phone: "Telephone",
     fax: "Fax",
+    eDelivery: "Electronic delivery address",
     about: "About us",
     profile: "Company profile",
     history: "Company history",
@@ -70,6 +72,7 @@ interface SearchCompany {
   address: { street: string; postalCode: string; city: string; country: string };
   phone: string;
   fax?: string;
+  eDeliveryAddress?: string;
   email: string;
   serviceHotline: { label: string; phone: string };
   registry: { krs: string; nip: string; regon: string };
@@ -230,6 +233,7 @@ const homeSections = (sources: SearchSources, copy: SearchCopy): SearchSection[]
           `${copy.phone}: ${company.phone}.`,
           company.fax && `${copy.fax}: ${company.fax}.`,
           `E-mail: ${company.email}.`,
+          company.eDeliveryAddress && `${copy.eDelivery}: ${company.eDeliveryAddress}.`,
           `${company.serviceHotline.label}: ${company.serviceHotline.phone}.`,
           `KRS ${company.registry.krs}, NIP ${company.registry.nip}, REGON ${company.registry.regon}.`,
         ))]

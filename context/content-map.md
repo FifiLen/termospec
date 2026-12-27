@@ -48,6 +48,7 @@ Company identity and contact details live in the Studio-editable `content/compan
 - `address` — `ul. Górnicza 10`, `44-240`, `Żory`, `Polska`
 - `phone` — office `+48 (32) 435 80 50`; `fax` — `+48 (32) 435 80 50 wew. 16` (optional, hidden when empty)
 - `email` — `biuro@termospec.pl`
+- `eDeliveryAddress` — `AE:PL-53302-50533-WRASA-16`, the address for electronic delivery from the Polish Electronic Address Database (navy contact panel and search; optional, hidden when empty)
 - `serviceHotline` — `Serwis 24/7`, `+48 603 899 165` (ServiceHotline button on `/uslugi` and the homepage contact panel, mobile menu card)
 - `registry` — KRS `0000109147`, NIP `PL6422590547`, REGON `276184836`, share capital `100.000 PLN` (footer)
 

@@ -14,23 +14,17 @@ withDefaults(
   },
 );
 
-interface MobileBarHandle {
-  focusMenuButton: () => void;
-}
-
-interface MobileMenuHandle {
-  focusFirstItem: () => void;
-}
 const route = useRoute();
 const { links } = useSiteLocale();
-const mobileBar = ref<MobileBarHandle | null>(null);
-const mobileMenu = ref<MobileMenuHandle | null>(null);
+const mobileBar = ref<{ focusMenuButton: (options: FocusOptions) => void } | null>(null);
+const mobileMenu = ref<{ focusFirstItem: (options: FocusOptions) => void } | null>(null);
 const isScrolled = ref(false);
 const isMobileMenuOpen = ref(false);
 const isAccessibilityOpen = ref(false);
 useAccessibilityPreferences();
 const isHeroOverlay = computed(() =>
   route.path === links.value.home && !isScrolled.value && !isMobileMenuOpen.value);
+const focusOptions = useKeyboardFocus();
 let previousDocumentOverflow = "";
 let desktopBreakpoint: MediaQueryList | null = null;
 const updateScrollState = () => {
@@ -49,7 +43,7 @@ const closeMobileMenu = (restoreFocus = false) => {
   isMobileMenuOpen.value = false;
 
   if (restoreFocus) {
-    nextTick(() => mobileBar.value?.focusMenuButton());
+    nextTick(() => mobileBar.value?.focusMenuButton(focusOptions()));
   }
 };
 
@@ -101,7 +95,7 @@ watch(
   mobileMenu,
   (menu) => {
     if (isMobileMenuOpen.value) {
-      menu?.focusFirstItem();
+      menu?.focusFirstItem(focusOptions());
     }
   },
   { flush: "post" },

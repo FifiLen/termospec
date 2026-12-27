@@ -74,7 +74,7 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
   <section
     :id="locale === 'en' ? 'contact' : 'kontakt'"
     aria-labelledby="contact-title"
-    class="bg-surface py-[clamp(3.5rem,3.75vw,4.5rem)]"
+    class="scroll-mt-[var(--site-header-height)] bg-surface py-[clamp(3.5rem,3.75vw,4.5rem)]"
   >
     <div class="design-shell grid gap-5 lg:grid-cols-[812fr_925fr] lg:gap-[clamp(1.5rem,2.15vw,2.6rem)]">
       <div
@@ -110,6 +110,13 @@ onBeforeUnmount(() => clearTimeout(copiedTimer));
               <template v-if="props.company.fax">
                 <br><span class="whitespace-nowrap">{{ t.common.faxPrefix }} {{ faxParts[0] }}</span><template v-if="faxParts[1]">{{ " " }}<span class="whitespace-nowrap">{{ faxParts[1] }}</span></template>
               </template>
+            </p>
+          </div>
+          <div v-if="props.company.eDeliveryAddress" class="sm:col-span-full">
+            <h3 class="type-subheading font-bold text-white">{{ t.contact.eDelivery }}</h3>
+            <p class="mt-4 text-white/90">
+              {{ t.contact.eDeliveryRegister }}<br>
+              {{ props.company.eDeliveryAddress }}
             </p>
           </div>
         </div>

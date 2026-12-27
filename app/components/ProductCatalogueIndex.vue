@@ -49,7 +49,7 @@ const emit = defineEmits<{
           :id="searchId"
           v-model="searchQuery"
           type="search"
-          class="h-12 w-full rounded-nested-5 border border-white/20 bg-black/10 pl-10 pr-3 type-small font-medium text-white outline-none transition placeholder:text-white/85 focus:border-white focus:ring-2 focus:ring-white/60"
+          class="h-12 w-full rounded-nested-5 border border-white/20 bg-black/10 pl-10 pr-3 type-small max-lg:type-body font-medium text-white outline-none transition placeholder:text-white/85 focus:border-white focus:ring-2 focus:ring-white/60"
           :placeholder="t.catalogue.searchPlaceholder"
           autocomplete="off"
         />
