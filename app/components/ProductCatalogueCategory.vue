@@ -65,6 +65,12 @@ const focusLabel = computed(() => {
   return activeGroup.value?.label ?? props.category.label;
 });
 
+// A model without a sheet has only the data of its family, so its link opens the family from
+// the top: name, picture and parameters (client report, 2026-12-29).
+const modelAnchors = computed(() => focusEntries.value.filter((entry) => {
+  return entry.kind !== "description" && !hasProductContent(entry.details);
+}));
+
 // Only models with an authored sheet open one; the first is shown by default.
 const sheetEntry = computed(() => {
   const authored = selectableCatalogueEntries(focusEntries.value).filter((entry) => {
@@ -84,8 +90,16 @@ const openSheet = async (entryId: string) => {
 <template>
   <article
     :id="props.category.slug"
-    class="@container scroll-mt-[calc(var(--site-header-height)+1rem)] max-lg:scroll-mt-[calc(var(--site-header-height)+var(--catalogue-bar)+1.5rem)] bg-white"
+    class="@container relative scroll-mt-[calc(var(--site-header-height)+1rem)] max-lg:scroll-mt-[calc(var(--site-header-height)+var(--catalogue-bar)+1.5rem)] bg-white"
   >
+    <span
+      v-for="entry in modelAnchors"
+      :id="entry.id"
+      :key="entry.id"
+      class="absolute top-0 scroll-mt-[calc(var(--site-header-height)+1rem)] max-lg:scroll-mt-[calc(var(--site-header-height)+var(--catalogue-bar)+1.5rem)]"
+      aria-hidden="true"
+    />
+
     <header
       :id="activeGroup?.slug"
       class="grid scroll-mt-[calc(var(--site-header-height)+1rem)] max-lg:scroll-mt-[calc(var(--site-header-height)+var(--catalogue-bar)+1.5rem)] pb-4 lg:pb-6"
@@ -102,7 +116,7 @@ const openSheet = async (entryId: string) => {
 
         <component
           :is="props.isPage ? 'h1' : 'h2'"
-          class="max-w-[22ch] type-subtitle font-bold leading-[1.12] tracking-[-0.015em] text-heading"
+          class="max-w-[24ch] type-subtitle uppercase font-bold leading-[1.12] tracking-[-0.015em] text-heading"
         >
           {{ focusLabel }}
         </component>

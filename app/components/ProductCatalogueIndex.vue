@@ -7,7 +7,6 @@ const props = defineProps<{
   categories: ProductNavigationCategory[];
   activeCategorySlug: string;
   activeGroupSlug: string;
-  activeEntryId?: string;
   expandedCategorySlug: string;
   expandedGroupSlug?: string;
   // `families` stops at device families and links to their pages; models are chosen in the
@@ -165,8 +164,7 @@ const emit = defineEmits<{
                       >
                         <button
                           type="button"
-                          class="w-full py-2 pe-4 ps-10 text-left type-small font-medium leading-snug max-lg:min-h-11 transition-colors duration-200 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-                          :class="props.activeEntryId === entry.id ? 'bg-white/14 text-white' : 'text-white'"
+                          class="w-full py-2 pe-4 ps-10 text-left type-small font-medium leading-snug max-lg:min-h-11 transition-colors duration-200 text-white hover:bg-white/8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                           @click="emit('selectEntry', category.slug, group.slug, entry.id)"
                         >
                           {{ entry.label }}
@@ -187,8 +185,7 @@ const emit = defineEmits<{
                 >
                   <button
                     type="button"
-                    class="w-full py-2.5 pe-4 ps-7 text-left type-small font-medium leading-snug max-lg:min-h-11 transition-colors duration-200 hover:bg-white/8 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-                    :class="props.activeEntryId === entry.id ? 'bg-white/14 text-white' : 'text-white'"
+                    class="w-full py-2.5 pe-4 ps-7 text-left type-small font-medium leading-snug max-lg:min-h-11 transition-colors duration-200 text-white hover:bg-white/8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
                     @click="emit('selectEntry', category.slug, '', entry.id)"
                   >
                     {{ entry.label }}

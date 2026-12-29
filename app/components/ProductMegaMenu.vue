@@ -16,7 +16,7 @@ const searchQuery = ref("");
 const filteredCategories = computed(() => {
   return filterCatalogueCategories(props.categories, searchQuery.value);
 });
-const selection = ref({ categorySlug: "", groupSlug: "", entryId: "" });
+const selection = ref({ categorySlug: "", groupSlug: "" });
 const expandedCategorySlug = ref("");
 const expandedGroupSlug = ref("");
 
@@ -26,10 +26,6 @@ const activeCategory = computed(() => filteredCategories.value.find((category) =
 const activeGroup = computed(() => activeCategory.value?.groups.find((group) => {
   return group.slug === selection.value.groupSlug;
 }));
-const activeEntry = computed(() => {
-  return (activeGroup.value?.entries ?? activeCategory.value?.entries ?? [])
-    .find((entry) => entry.id === selection.value.entryId);
-});
 // The menu opens with every main category collapsed (client request, 2026-12-18).
 // Until the visitor picks a branch, the preview shows the first category.
 const previewCategory = computed(() => {
@@ -44,22 +40,26 @@ const previewRender = computed(() => {
 const previewLabel = computed(() => activeGroup.value?.label ?? previewCategory.value?.label);
 const previewTarget = computed(() => {
   const slug = activeGroup.value?.slug || previewCategory.value?.slug;
-  if (!slug) return links.value.products;
-
-  const page = cataloguePath(locale.value, slug);
-  return activeEntry.value ? `${page}#${activeEntry.value.id}` : page;
+  return slug ? cataloguePath(locale.value, slug) : links.value.products;
 });
 
-const selectBranch = (categorySlug: string, groupSlug = "", entryId = "") => {
+const selectBranch = (categorySlug: string, groupSlug = "") => {
   const next = resolveCatalogueSelection(filteredCategories.value, {
     categorySlug,
     groupSlug,
-    entryId,
+    entryId: "",
   });
   if (!next) return;
   selection.value = next;
   expandedCategorySlug.value = next.categorySlug;
   expandedGroupSlug.value = next.groupSlug;
+};
+
+// A model has no preview of its own: the menu showed only its name and the picture of the
+// family (client report, 2026-12-29). Choosing one opens the page with the parameters.
+const openEntry = (categorySlug: string, groupSlug: string, entryId: string) => {
+  emit("navigate");
+  void navigateTo(`${cataloguePath(locale.value, groupSlug || categorySlug)}#${entryId}`);
 };
 
 const setCategoryExpanded = (categorySlug: string, open: boolean) => {
@@ -75,9 +75,9 @@ watch(filteredCategories, (categories) => {
   // Keep the list collapsed until the visitor opens a branch or searches.
   if (!selection.value.categorySlug && !searchQuery.value.trim()) return;
 
-  const next = resolveCatalogueSelection(categories, selection.value);
+  const next = resolveCatalogueSelection(categories, { ...selection.value, entryId: "" });
   if (!next) {
-    selection.value = { categorySlug: "", groupSlug: "", entryId: "" };
+    selection.value = { categorySlug: "", groupSlug: "" };
     expandedCategorySlug.value = "";
     expandedGroupSlug.value = "";
     return;
@@ -101,13 +101,12 @@ watch(filteredCategories, (categories) => {
       :categories="filteredCategories"
       :active-category-slug="selection.categorySlug"
       :active-group-slug="selection.groupSlug"
-      :active-entry-id="selection.entryId"
       :expanded-category-slug="expandedCategorySlug"
       :expanded-group-slug="expandedGroupSlug"
       class="min-h-0 rounded-nested-4"
       @category-expanded="setCategoryExpanded"
       @group-expanded="setGroupExpanded"
-      @select-entry="selectBranch"
+      @select-entry="openEntry"
     />
 
     <div class="min-h-0 min-w-0 overflow-y-auto overscroll-contain">
@@ -121,9 +120,6 @@ watch(filteredCategories, (categories) => {
           <h2 class="max-w-[28ch] type-subtitle font-bold leading-tight tracking-[-0.01em] text-ink">
             {{ previewLabel }}
           </h2>
-          <p v-if="activeEntry" class="mt-3 type-body font-medium text-muted">
-            {{ activeEntry.label }}
-          </p>
         </div>
 
         <div class="my-5 flex min-h-0 flex-1 items-center justify-center">

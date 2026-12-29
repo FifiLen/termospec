@@ -206,11 +206,16 @@ test("key parameters only repeat figures from the client descriptions", async ()
     path.join(repositoryRoot, "content/catalogue.yml"),
   );
   const figures = (value: string) => value.match(/\d+(?:,\d+)?/g) ?? [];
+  // Sent by the client as a list of parameters (e-mail of 2026-12-29), not in the text.
+  const listedByClient: Record<string, string[]> = { "wymienniki-ciepla": ["160", "4000"] };
   let checked = 0;
 
   for (const category of catalogue.categories) {
     for (const branch of [category, ...category.groups]) {
-      const source = new Set(figures((branch.description ?? []).join(" ")));
+      const source = new Set([
+        ...figures((branch.description ?? []).join(" ")),
+        ...(listedByClient[branch.slug] ?? []),
+      ]);
 
       for (const spec of branch.specs ?? []) {
         assert.ok(spec.label.trim() && spec.value.trim(), `${branch.slug}: empty parameter`);

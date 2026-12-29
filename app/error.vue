@@ -67,7 +67,7 @@ const goTo = (to: string) => clearError({ redirect: to });
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand">
           {{ copy.eyebrow }}
         </p>
-        <h1 id="error-title" class="design-heading type-title leading-[1.12] tracking-[-0.015em] mt-4">
+        <h1 id="error-title" class="design-heading type-title leading-[1.12] tracking-[-0.015em] uppercase mt-4">
           {{ copy.title }}
         </h1>
         <p class="design-lead mt-5 max-w-[46rem]">

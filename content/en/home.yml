@@ -2,7 +2,7 @@ hero:
   slides:
     - title: |-
         Air conditioning
-        for mining and industry.
+        for mining and industry
       lead: We create engineering solutions designed to work in demanding conditions, both in mines and in industrial installations on the surface.
       presentation: nakladka
       image:
@@ -25,7 +25,7 @@ hero:
         href: /en/products
     - title: |-
         Central mine cooling
-        and water pressure reduction systems.
+        and water pressure reduction systems
       lead: Full control of water temperature, flow and pressure underground.
       presentation: nakladka
       image:
@@ -48,7 +48,7 @@ hero:
         href: /en/products
     - title: |-
         High-performance
-        heat exchangers.
+        heat exchangers
       lead: We offer a wide range of heat exchangers for very demanding operating and ambient conditions.
       presentation: nakladka
       image:
@@ -71,7 +71,7 @@ hero:
         href: /en/products/heat-exchangers
     - title: |-
         Professional
-        steel processing.
+        steel processing
       lead: We offer machining, laser cutting and laser blanking, both for series production and for single parts.
       presentation: nakladka
       image:
@@ -90,7 +90,7 @@ hero:
       primaryLink:
         label: view services
         href: /en/services
-    - title: From design to system maintenance.
+    - title: From design to system maintenance
       lead: We combine design capabilities, equipment manufacture, commissioning, servicing and post-service support.
       presentation: nakladka
       image:

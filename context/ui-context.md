@@ -70,20 +70,24 @@ Type scale (owner decision, 2026-12-22). Every page text uses one of these sizes
 | Class | px at 1440 / 1920 | Use |
 | --- | --- | --- |
 | `text-xs` | 12 / 12 | language switch, badges |
-| `type-small` | 14.4 / 17 | labels, captions, pills, footer links |
-| `type-body`, `.design-body`, `.design-button` | 16.6 / 22 | copy, lists, navigation, every button |
-| `type-lead`, `.design-lead` | 18.9 / 25 | intros, small card titles |
-| `type-subheading`, `.design-subheading` | 22.4 / 29 | headings inside a section |
-| `type-subtitle` | 30 / 40 | panel titles, timeline years, catalogue family |
-| `type-title` | 41 / 54 | page titles outside the homepage (client request, 2026-12-23), service names, large card titles |
-| `.design-heading` | 55 / 73 | homepage section headings |
-| hero title | 70 / 93 | homepage slides only |
+| `type-small` | 15.2 / 16.8 | labels, captions, pills, footer links |
+| `type-body`, `.design-body`, `.design-button` | 18.2 / 20.8 | copy, lists, navigation, every button |
+| `type-lead`, `.design-lead` | 20.4 / 23.6 | intros, small card titles |
+| `type-subheading`, `.design-subheading` | 24 / 27.5 | headings inside a section |
+| `type-subtitle` | 33 / 38 | panel titles, timeline years, catalogue family |
+| `type-title` | 44 / 52 | page titles outside the homepage (client request, 2026-12-23), service names, large card titles |
+| `.design-heading` | 58 / 70 | homepage section headings |
+| hero title | 53–61 / 58–74 (follows the window height) | homepage slides only |
+
+Text has to react to the browser zoom (client request, 2026-12-29). A size in `vw` alone cancels it, so every step is `clamp(min rem, fixed px + vw, max rem)` with about half of the size in the fixed part; `tests/text-zoom.test.ts` checks this.
+
+Slide titles and page titles are in capitals (class `uppercase`; content files keep normal spelling) and headings have no full stop at the end (client request, 2026-12-29). Section headings inside a page stay in sentence case.
 
 Exceptions with fixed Tailwind sizes: the search dialog, the display-settings panel and Studio tools.
 
 No divider lines on the pages (owner decision, 2026-12-22): lists, cards, the footer and menus are separated by white space. What remains is the rule above the hero facts (client's PSD), the timeline axis on `/o-firmie`, the category separators in the red catalogue index and the search dialog.
 
-Cross-browser rules (client report of text shifting between Edge and Chrome): the page scrollbar has a fixed styled width (12 px `::-webkit-scrollbar` in Chromium/Safari, `scrollbar-width: thin` in Firefox) so every browser gets the same content width; do not add `scrollbar-width`/`scrollbar-color` for Chromium, as that switches the styled bar off. Do not set `text-rendering: geometricPrecision` (it changes glyph widths per engine). Text whose font size depends on the window height (`svh`) must get its width in `em`, as the hero title does (`lg:max-w-[9.5em]`), so line breaks do not depend on the browser's toolbar height.
+Cross-browser rules (client report of text shifting between Edge and Chrome): the page scrollbar has a fixed styled width (12 px `::-webkit-scrollbar` in Chromium/Safari, `scrollbar-width: thin` in Firefox) so every browser gets the same content width; do not add `scrollbar-width`/`scrollbar-color` for Chromium, as that switches the styled bar off. Do not set `text-rendering: geometricPrecision` (it changes glyph widths per engine). Text whose font size depends on the window height (`svh`) must get its width in `em`, as the hero title does (`lg:max-w-[11.5em]`), so line breaks do not depend on the browser's toolbar height.
 
 Polish text rules: one-letter words stay with the next word, `–` is the only dash, and quotation marks are `„…”`. Content from Studio gets non-breaking spaces at render time from `withPolishTypography` (`app/utils/typography.ts`), so never put them in `content/`; copy written directly in a template uses `&nbsp;`.
 

@@ -161,6 +161,14 @@ categories:
   - number: "04"
     label: Wymienniki ciepła
     slug: wymienniki-ciepla
+    description:
+      - "Wymienniki ciepła płaszczowo-rurowe służą do przekazywania energii cieplnej pomiędzy dwoma mediami bez ich bezpośredniego mieszania. Stosowane są w przemysłowych instalacjach chłodniczych i technologicznych, między innymi do chłodzenia lub podgrzewania mediów roboczych."
+    specs:
+      - { label: "Maksymalne ciśnienie robocze", value: "do 160 bar" }
+      - { label: "Moce wymiany ciepła", value: "do 4000 kW" }
+      - { label: "Konstrukcja", value: "płaszczowo-rurowa" }
+      - { label: "Wykonania", value: "dostosowane do rodzaju medium i warunków pracy" }
+      - { label: "Parametry i rozwiązania konstrukcyjne", value: "możliwość indywidualnego doboru" }
     render:
       src: /images/products/catalogue-renders/wymienniki-ciepla-rdzen-rurowy.jpg
       alt: Przemysłowy wymiennik ciepła Termospec z widocznym rdzeniem rurowym

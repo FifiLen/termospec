@@ -2,7 +2,7 @@ hero:
   slides:
     - title: |-
         Systemy klimatyzacji
-        dla górnictwa i przemysłu.
+        dla górnictwa i przemysłu
       lead: Tworzymy rozwiązania techniczne przeznaczone do pracy w wymagających warunkach, zarówno kopalnianych, jak i powierzchniowych instalacjach przemysłowych.
       presentation: nakladka
       image:
@@ -25,7 +25,7 @@ hero:
         href: /produkty
     - title: |-
         Klimatyzacja centralna kopalń
-        i systemy redukcji ciśnienia wody.
+        i systemy redukcji ciśnienia wody
       lead: Pełna kontrola temperatury, przepływu i ciśnienia wody pod ziemią.
       presentation: nakladka
       image:
@@ -48,7 +48,7 @@ hero:
         href: /produkty
     - title: |-
         Wysoko wydajne
-        wymienniki ciepła.
+        wymienniki ciepła
       lead: Oferujemy szeroką gamę wymienników ciepła dla bardzo wymagających warunków pracy i otoczenia.
       presentation: nakladka
       image:
@@ -71,7 +71,7 @@ hero:
         href: /produkty/wymienniki-ciepla
     - title: |-
         Profesjonalna
-        obróbka stali.
+        obróbka stali
       lead: Oferujemy obróbkę skrawaniem, wycinanie i wykrawanie laserowe, zarówno dla serii, jak i dla pojedynczych elementów.
       presentation: nakladka
       image:
@@ -90,7 +90,7 @@ hero:
       primaryLink:
         label: zobacz ofertę
         href: /uslugi
-    - title: Od projektu do utrzymania instalacji.
+    - title: Od projektu do utrzymania instalacji
       lead: Łączymy zaplecze projektowe, produkcję urządzeń, uruchomienia oraz obsługę serwisową i poserwisową.
       presentation: nakladka
       image:

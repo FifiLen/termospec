@@ -51,29 +51,33 @@
 
 /* Type scale of the site: every page text takes one of these sizes, `text-xs` (badges)
    or `.design-heading`; only the hero title has its own. Values are written out because
-   `postcss/text-scale.mjs` has to see the units. px at a 1440 / 1920 px window: */
-@utility type-small { /* 14.4 / 17 */
-  font-size: clamp(0.9rem, 0.9vw, 1.06rem);
+   `postcss/text-scale.mjs` has to see the units.
+   The fixed px part makes text follow the browser zoom (client request, 2026-12-29): a
+   size set in vw alone cancels it, because zooming in narrows the window by as much as it
+   enlarges the text. Keep that part at about half of the size at 1920 px.
+   px at a 1440 / 1920 px window: */
+@utility type-small { /* 15.2 / 16.8 */
+  font-size: clamp(0.9rem, 10.4px + 0.333vw, 1.06rem);
 }
 
-@utility type-body { /* 16.6 / 22 */
-  font-size: clamp(1rem, 1.15vw, 1.38rem);
+@utility type-body { /* 18.2 / 20.8 */
+  font-size: clamp(1rem, 10.4px + 0.542vw, 1.38rem);
 }
 
-@utility type-lead { /* 18.9 / 25 */
-  font-size: clamp(1.05rem, 1.31vw, 1.57rem);
+@utility type-lead { /* 20.4 / 23.6 */
+  font-size: clamp(1.05rem, 10.8px + 0.667vw, 1.57rem);
 }
 
-@utility type-subheading { /* 22.4 / 29 */
-  font-size: clamp(1.4rem, 1.5vw, 1.8rem);
+@utility type-subheading { /* 24 / 27.5 */
+  font-size: clamp(1.4rem, 13.5px + 0.73vw, 1.8rem);
 }
 
-@utility type-subtitle { /* 30 / 40 */
-  font-size: clamp(1.75rem, 2.1vw, 2.5rem);
+@utility type-subtitle { /* 33 / 38 */
+  font-size: clamp(1.75rem, 18px + 1.042vw, 2.5rem);
 }
 
-@utility type-title { /* 41 / 54 */
-  font-size: clamp(2rem, 2.82vw, 3.4rem);
+@utility type-title { /* 44 / 52 */
+  font-size: clamp(2rem, 20px + 1.667vw, 3.4rem);
 }
 
 /* Brand shades for Nuxt UI's `primary` (app.config.ts); 500 is the brand red.
@@ -303,7 +307,7 @@
   .design-heading {
     max-width: none;
     color: var(--color-heading);
-    font-size: clamp(2.35rem, 3.8vw, 4.55rem);
+    font-size: clamp(2.35rem, 23px + 2.448vw, 4.55rem);
     font-weight: 700;
     line-height: 1.19;
     letter-spacing: -0.012em;
@@ -1420,16 +1424,6 @@ html[data-accessibility-text-size] [data-hero-content] :is(h2, p) {
 
 html[data-accessibility-text-size] :is(main, footer) .whitespace-nowrap {
   white-space: normal;
-}
-
-/* The hero grows with enlarged text, as it already does below 64rem. */
-html[data-accessibility-text-size] [data-hero-stack] {
-  position: relative;
-  display: grid;
-}
-
-html[data-accessibility-text-size] [data-hero-content] {
-  position: relative;
 }
 
 html[data-accessibility-contrast="high"] {

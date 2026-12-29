@@ -160,6 +160,14 @@ categories:
   - number: "04"
     label: Heat exchangers
     slug: heat-exchangers
+    description:
+      - "Shell-and-tube heat exchangers transfer heat between two media without mixing them directly. They are used in industrial refrigeration and process systems, for example to cool or heat working media."
+    specs:
+      - { label: "Maximum working pressure", value: "up to 160 bar" }
+      - { label: "Heat transfer capacity", value: "up to 4000 kW" }
+      - { label: "Design", value: "shell-and-tube" }
+      - { label: "Versions", value: "matched to the type of medium and operating conditions" }
+      - { label: "Parameters and design solutions", value: "can be selected individually" }
     render:
       src: /images/products/catalogue-renders/wymienniki-ciepla-rdzen-rurowy.jpg
       alt: Termospec industrial heat exchanger with the tube bundle visible

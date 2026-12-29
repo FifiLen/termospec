@@ -192,7 +192,7 @@ await useCatalogueSeo(openBranch);
       <component
         :is="openBranch ? 'p' : 'h1'"
         id="catalogue-title"
-        class="design-heading type-title leading-[1.12] tracking-[-0.015em]"
+        class="design-heading type-title leading-[1.12] tracking-[-0.015em] uppercase"
       >
         {{ t.catalogue.title }}
       </component>

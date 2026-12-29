@@ -128,7 +128,7 @@ export const pl = {
     },
     scope: {
       // Lines of the heading on a desktop.
-      title: ["Rozwiązania techniczne", "dla wymagających", "instalacji."],
+      title: ["Rozwiązania techniczne", "dla wymagających", "instalacji"],
       // Follows the company name.
       lead: "łączy projektowanie, produkcję, serwis i\u00a0utrzymanie systemów wykorzystywanych w\u00a0przemyśle, górnictwie oraz infrastrukturze technicznej.",
     },
@@ -168,7 +168,7 @@ export const pl = {
     profileLabel: "Profil firmy",
     approachLabel: "Podejście do współpracy",
     viewServices: "zobacz usługi",
-    historyTitle: ["Trzy dekady", "konsekwentnego rozwoju."],
+    historyTitle: ["Trzy dekady", "konsekwentnego rozwoju"],
   },
   services: {
     title: "Usługi",

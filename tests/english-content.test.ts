@@ -74,9 +74,14 @@ for (const file of translatedFiles) {
 test("key parameters in the English catalogue repeat figures from its descriptions", async () => {
   type Branch = { slug: string; description?: string[]; specs?: Array<{ value: string }>; groups?: Branch[] };
   const { categories } = await readContent("en/catalogue.yml") as { categories: Branch[] };
+  // Sent by the client as a list of parameters (e-mail of 2026-12-29), not in the text.
+  const listedByClient: Record<string, string[]> = { "heat-exchangers": ["160", "4000"] };
 
   for (const branch of categories.flatMap((category) => [category, ...(category.groups ?? [])])) {
-    const source = new Set(figures((branch.description ?? []).join(" "), "en"));
+    const source = new Set([
+      ...figures((branch.description ?? []).join(" "), "en"),
+      ...(listedByClient[branch.slug] ?? []),
+    ]);
 
     for (const spec of branch.specs ?? []) {
       for (const figure of figures(spec.value, "en")) {

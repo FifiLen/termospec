@@ -31,7 +31,8 @@ const title = computed(() => {
     : t.value.catalogue.modelsInCategory(models.value.length);
 });
 
-// A menu or search link can point at a model without a sheet; mark it in the list.
+// A menu or search link can point at a model without a sheet; mark it in the list. Its
+// anchor is at the top of `ProductCatalogueCategory`.
 // The hash is unknown during prerendering, so it is read after mounting.
 const route = useRoute();
 const isMounted = ref(false);
@@ -60,8 +61,7 @@ const linkedEntryId = computed(() => isMounted.value ? route.hash.slice(1) : "")
         </button>
         <span
           v-else
-          :id="entry.id"
-          class="inline-flex min-h-11 scroll-mt-[calc(var(--site-header-height)+6rem)] max-lg:scroll-mt-[calc(var(--site-header-height)+var(--catalogue-bar)+2rem)] items-center rounded-full bg-surface px-4 type-small font-semibold text-heading"
+          class="inline-flex min-h-11 items-center rounded-full bg-surface px-4 type-small font-semibold text-heading"
           :class="linkedEntryId === entry.id ? 'outline-2 outline-brand' : ''"
         >
           {{ entry.label }}

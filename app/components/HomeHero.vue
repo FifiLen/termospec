@@ -533,15 +533,15 @@ onUnmounted(() => {
         </article>
       </div>
 
-      <!-- Below lg the slides share one grid cell, so the hero grows with the tallest slide instead of clipping it. -->
-      <div data-hero-stack class="relative z-10 grid min-h-[inherit] lg:absolute lg:inset-0 lg:block">
+      <!-- The slides share one grid cell, so in a low window the hero grows with the tallest slide instead of pushing its title under the header. -->
+      <div class="relative z-10 grid min-h-[inherit]">
         <article
           v-for="(slide, index) in props.slides"
           :key="`content-${index}`"
           data-hero-content
           :aria-hidden="activeIndex !== index"
           :inert="activeIndex !== index"
-          class="relative [grid-area:1/1] lg:absolute lg:inset-0"
+          class="relative [grid-area:1/1]"
           :class="index > 0 ? 'invisible' : 'hero-entrance'"
         >
           <div
@@ -555,7 +555,7 @@ onUnmounted(() => {
               <h2
                 data-hero-reveal
                 :aria-label="slide.title.replace('\n', ' ')"
-                class="max-w-[clamp(17rem,46vw,55rem)] lg:max-w-[9.5em] text-[clamp(2.4rem,min(4.84vw,8.6svh),5.8rem)] font-bold leading-[0.99] tracking-[-0.018em] text-white"
+                class="max-w-[clamp(17rem,46vw,55rem)] lg:max-w-[11.5em] text-[clamp(1.9rem,min(24px+2.6vw,12px+5.5svh),5.4rem)] font-bold uppercase leading-[1.06] tracking-[-0.018em] text-white"
               >
                 <span
                   v-for="(line, lineIndex) in slide.title.split('\n')"
@@ -689,7 +689,7 @@ onUnmounted(() => {
 
 <style scoped>
 .hero-stage {
-  --hero-gap: clamp(1.5rem, 5svh, 3.5rem);
+  --hero-gap: clamp(1.25rem, 3.4svh, 3.5rem);
 }
 
 /* Entrance of the first slide. In CSS, so the text does not wait for the scripts. */

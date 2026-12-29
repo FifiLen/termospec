@@ -120,7 +120,7 @@ export const en: Messages = {
       status: (number, total) => `Slide ${number} of ${total}:`,
     },
     scope: {
-      title: ["Engineering solutions", "for demanding", "installations."],
+      title: ["Engineering solutions", "for demanding", "installations"],
       lead: "combines the design, manufacture, servicing and maintenance of systems used in industry, mining and technical infrastructure.",
     },
   },
@@ -158,7 +158,7 @@ export const en: Messages = {
     profileLabel: "Company profile",
     approachLabel: "How we work with customers",
     viewServices: "view services",
-    historyTitle: ["Three decades", "of consistent development."],
+    historyTitle: ["Three decades", "of consistent development"],
   },
   services: {
     title: "Services",

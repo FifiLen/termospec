@@ -44,7 +44,7 @@ await usePageSeo("uslugi");
     >
       <div class="design-shell">
         <div class="grid gap-8 lg:grid-cols-[58fr_42fr] lg:items-start lg:gap-0">
-          <h1 id="services-title" class="design-heading type-title leading-[1.12] tracking-[-0.015em]">
+          <h1 id="services-title" class="design-heading type-title leading-[1.12] tracking-[-0.015em] uppercase">
             {{ t.services.title }}
           </h1>
 

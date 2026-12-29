@@ -19,7 +19,7 @@ await usePageSeo("oFirmie");
       class="pb-[clamp(3.5rem,4.1vw,5rem)] pt-[calc(var(--site-header-height)+clamp(3rem,5vw,6rem))]"
     >
       <div class="design-shell">
-        <h1 id="about-title" class="design-heading type-title leading-[1.12] tracking-[-0.015em] max-w-[28ch] text-balance">
+        <h1 id="about-title" class="design-heading type-title leading-[1.12] tracking-[-0.015em] uppercase max-w-[32ch] text-balance">
           {{ profile.title }}
         </h1>
 
