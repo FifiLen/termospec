@@ -49,7 +49,7 @@ export const pl = {
     services: "usługi",
     contact: "kontakt",
     concession: "koncesja",
-    accessibility: "dostosuj widok",
+    accessibility: "ustawienia dostępności",
   },
   megaMenu: {
     productsLabel: "Katalog produktów – podgląd",
@@ -91,8 +91,8 @@ export const pl = {
     contentGroup: "Strony i treści",
   },
   accessibility: {
-    title: "Dostosuj widok",
-    close: "Zamknij panel dostosowania widoku",
+    title: "Ustawienia dostępności",
+    close: "Zamknij ustawienia dostępności",
     textSize: "Rozmiar tekstu",
     textSizes: { default: "Zwykły", large: "Większy", largest: "Największy" },
     highContrast: {

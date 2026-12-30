@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { cataloguePath } from "~~/data/locales";
+import { cataloguePath, fundingLogos } from "~~/data/locales";
 import type {
   ProductNavigationCategory,
   ServiceNavigationItem,
@@ -128,7 +128,7 @@ defineExpose({
         <button
           type="button"
           data-accessibility-trigger
-          class="flex min-h-16 w-full items-center justify-between rounded-box px-5 text-left type-subtitle font-medium tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
+          class="flex min-h-16 w-full items-center justify-between gap-3 rounded-box px-5 py-2 text-left type-subtitle font-medium leading-tight tracking-[-0.035em] text-white/[0.86] transition-colors hover:bg-white/[0.06]"
           aria-controls="accessibility-panel"
           aria-haspopup="dialog"
           aria-expanded="false"
@@ -147,10 +147,11 @@ defineExpose({
         <span class="mt-2 block type-subtitle font-medium tracking-[-0.025em] text-white">{{ props.serviceHotline.phone }}</span>
       </a>
 
-      <div class="mt-auto grid grid-cols-[auto_1fr] gap-3 pt-8">
-        <SiteLanguageSwitcher on-dark />
-        <NuxtLink :to="links.funding" class="grid min-h-14 place-items-center overflow-hidden rounded-box bg-white px-4 transition-colors hover:bg-chip" :aria-label="t.common.fundingLink" @click="emit('navigate')">
-          <NuxtImg src="/images/brand/dofinansowane-przez-ue.png" :alt="t.common.fundingLogoAlt" width="423" height="93" class="h-auto w-40" />
+      <!-- Centred, not stretched: a taller neighbour would turn the round switch into an oval. -->
+      <div class="mt-auto flex items-center justify-between gap-3 pt-8">
+        <SiteLanguageSwitcher on-dark class="shrink-0" />
+        <NuxtLink :to="links.funding" class="flex min-h-13 min-w-0 items-center rounded-box bg-white px-5 transition-colors hover:bg-chip" :aria-label="t.common.fundingLink" @click="emit('navigate')">
+          <NuxtImg :src="fundingLogos[locale].src" :width="fundingLogos[locale].width" :height="fundingLogos[locale].height" :alt="t.common.fundingLogoAlt" class="h-auto w-40 min-w-0" />
         </NuxtLink>
       </div>
     </div>

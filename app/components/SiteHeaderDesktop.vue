@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { fundingLogos } from "~~/data/locales";
 import type {
   ProductNavigationCategory,
   ServiceNavigationItem,
@@ -23,7 +24,7 @@ const emit = defineEmits<{
 }>();
 
 const route = useRoute();
-const { t, links } = useSiteLocale();
+const { locale, t, links } = useSiteLocale();
 const { open: isSearchOpen } = useContentSearch();
 // The pointer closes the panel on every other item of the bar. Focus does not: the panel
 // follows the whole bar in tab order, so closing it there would cut off keyboard users.
@@ -167,7 +168,7 @@ watch(() => route.fullPath, () => {
           :aria-label="t.common.fundingLink"
           class="ms-1 inline-flex min-h-11 shrink-0 items-center transition-opacity hover:opacity-75 xl:ms-2"
         >
-          <NuxtImg src="/images/brand/dofinansowane-przez-ue.png" :alt="t.common.fundingLogoAlt" width="423" height="93" class="h-auto w-[clamp(8.25rem,13vw,13.5rem)]" />
+          <NuxtImg :src="fundingLogos[locale].src" :width="fundingLogos[locale].width" :height="fundingLogos[locale].height" :alt="t.common.fundingLogoAlt" class="h-auto w-[clamp(8.25rem,13vw,13.5rem)]" />
         </NuxtLink>
       </div>
     </div>

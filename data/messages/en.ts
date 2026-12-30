@@ -42,7 +42,7 @@ export const en: Messages = {
     services: "services",
     contact: "contact",
     concession: "concession",
-    accessibility: "display settings",
+    accessibility: "accessibility settings",
   },
   megaMenu: {
     productsLabel: "Product catalogue – preview",
@@ -84,8 +84,8 @@ export const en: Messages = {
     contentGroup: "Pages and content",
   },
   accessibility: {
-    title: "Display settings",
-    close: "Close display settings",
+    title: "Accessibility settings",
+    close: "Close accessibility settings",
     textSize: "Text size",
     textSizes: { default: "Normal", large: "Larger", largest: "Largest" },
     highContrast: {

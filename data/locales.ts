@@ -65,6 +65,13 @@ const siteLinks = (locale: Locale) => ({
 
 export const localizedLinks = { pl: siteLinks("pl"), en: siteLinks("en") };
 
+// The EU funding mark in the header. The English file is the official one of the European
+// Commission; do not redraw or recolour it. The alt texts are in `data/messages/`.
+export const fundingLogos = {
+  pl: { src: "/images/brand/dofinansowane-przez-ue.png", width: 423, height: 93 },
+  en: { src: "/images/brand/co-funded-by-the-eu.png", width: 450, height: 96 },
+} satisfies Record<Locale, { src: string; width: number; height: number }>;
+
 // Values of the `hreflang`, `lang` and Open Graph attributes.
 export const openGraphLocales: Record<Locale, string> = { pl: "pl_PL", en: "en_GB" };
 
