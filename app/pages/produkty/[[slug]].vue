@@ -84,15 +84,12 @@ const activeGroup = computed(() => {
 // The main page keeps the index collapsed (client request, 2026-12-18); an open category
 // and search results are expanded.
 const expandedCategorySlug = ref(openBranch.value?.category.slug ?? "");
-const expandedGroupSlug = ref(openBranch.value?.group?.slug ?? "");
 watch([
   () => selection.value?.categorySlug,
-  () => selection.value?.groupSlug,
   () => Boolean(searchQuery.value.trim()),
-], ([categorySlug, groupSlug, isSearching]) => {
+], ([categorySlug, isSearching]) => {
   if (slug.value || isSearching) {
     expandedCategorySlug.value = categorySlug ?? "";
-    expandedGroupSlug.value = groupSlug ?? "";
   }
 });
 
@@ -136,23 +133,14 @@ const focusCatalogue = async () => {
 };
 
 // Opening a category with families also reveals them in the index, so the page stays put.
-// A category without families has its own link; its arrow only shows the models.
 let staysInPlace = false;
 const setCategoryExpanded = (categorySlug: string, open: boolean) => {
   expandedCategorySlug.value = open ? categorySlug : "";
 
-  const hasFamilies = productNavigation.value.some((category) => {
-    return category.slug === categorySlug && category.groups.length;
-  });
-
-  if (open && hasFamilies && openBranch.value?.category.slug !== categorySlug) {
+  if (open && openBranch.value?.category.slug !== categorySlug) {
     staysInPlace = true;
     void navigateTo(cataloguePath(locale.value, categorySlug));
   }
-};
-
-const setGroupExpanded = (_categorySlug: string, groupSlug: string, open: boolean) => {
-  expandedGroupSlug.value = open ? groupSlug : "";
 };
 
 // Keeps the router's own history entry and updates its address: on leaving the page
@@ -248,13 +236,9 @@ await useCatalogueSeo(openBranch);
           :active-category-slug="activeCategory?.slug ?? ''"
           :active-group-slug="activeGroup?.slug ?? ''"
           :expanded-category-slug="expandedCategorySlug"
-          :expanded-group-slug="expandedGroupSlug"
-          :active-entry-id="openEntryId"
-          links-to-pages
           class="rounded-card max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:mt-2 max-lg:max-h-[calc(100svh-var(--site-header-height)-var(--catalogue-bar)-2rem)] lg:sticky lg:top-[calc(var(--site-header-height)+1.5rem)] lg:max-h-[calc(100svh-var(--site-header-height)-3rem)]"
           :class="isIndexOpen ? '' : 'max-lg:hidden'"
           @category-expanded="setCategoryExpanded"
-          @group-expanded="setGroupExpanded"
           @follow="isIndexOpen = false"
         />
       </div>

@@ -196,8 +196,6 @@ export const pl = {
     searchPlaceholder: "Szukaj typu lub kategorii",
     categories: "Główne kategorie produktów",
     familiesIn: (category: string) => `Rodziny w kategorii ${category}`,
-    typesInFamily: (family: string) => `Typy w podkategorii ${family}`,
-    typesInCategory: (category: string) => `Typy w kategorii ${category}`,
     noProducts: "Brak pasujących produktów.",
     breadcrumb: "Ścieżka w katalogu",
     products: "Produkty",

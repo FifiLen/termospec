@@ -18,7 +18,6 @@ const filteredCategories = computed(() => {
 });
 const selection = ref({ categorySlug: "", groupSlug: "" });
 const expandedCategorySlug = ref("");
-const expandedGroupSlug = ref("");
 
 const activeCategory = computed(() => filteredCategories.value.find((category) => {
   return category.slug === selection.value.categorySlug;
@@ -43,50 +42,28 @@ const previewTarget = computed(() => {
   return slug ? cataloguePath(locale.value, slug) : links.value.products;
 });
 
-const selectBranch = (categorySlug: string, groupSlug = "") => {
-  const next = resolveCatalogueSelection(filteredCategories.value, {
-    categorySlug,
-    groupSlug,
-    entryId: "",
-  });
-  if (!next) return;
-  selection.value = next;
-  expandedCategorySlug.value = next.categorySlug;
-  expandedGroupSlug.value = next.groupSlug;
-};
-
-// A model has no preview of its own: the menu showed only its name and the picture of the
-// family (client report, 2026-12-29). Choosing one opens the page with the parameters.
-const openEntry = (categorySlug: string, groupSlug: string, entryId: string) => {
-  emit("navigate");
-  void navigateTo(`${cataloguePath(locale.value, groupSlug || categorySlug)}#${entryId}`);
+// Pointing at a category or family changes the preview; a click on a family opens its page.
+const showPreview = (categorySlug: string, groupSlug: string) => {
+  selection.value = { categorySlug, groupSlug };
 };
 
 const setCategoryExpanded = (categorySlug: string, open: boolean) => {
-  if (open) selectBranch(categorySlug);
-  else expandedCategorySlug.value = "";
-};
-const setGroupExpanded = (categorySlug: string, groupSlug: string, open: boolean) => {
-  if (open) selectBranch(categorySlug, groupSlug);
-  else expandedGroupSlug.value = "";
+  expandedCategorySlug.value = open ? categorySlug : "";
+  if (open) showPreview(categorySlug, "");
 };
 
 watch(filteredCategories, (categories) => {
+  const isSearching = Boolean(searchQuery.value.trim());
+
   // Keep the list collapsed until the visitor opens a branch or searches.
-  if (!selection.value.categorySlug && !searchQuery.value.trim()) return;
+  if (!selection.value.categorySlug && !isSearching) return;
 
   const next = resolveCatalogueSelection(categories, { ...selection.value, entryId: "" });
-  if (!next) {
-    selection.value = { categorySlug: "", groupSlug: "" };
-    expandedCategorySlug.value = "";
-    expandedGroupSlug.value = "";
-    return;
-  }
-  const categoryChanged = selection.value.categorySlug !== next.categorySlug;
-  const groupChanged = selection.value.groupSlug !== next.groupSlug;
-  selection.value = next;
-  if (categoryChanged) expandedCategorySlug.value = next.categorySlug;
-  if (categoryChanged || groupChanged) expandedGroupSlug.value = next.groupSlug;
+  selection.value = {
+    categorySlug: next?.categorySlug ?? "",
+    groupSlug: next?.groupSlug ?? "",
+  };
+  if (isSearching) expandedCategorySlug.value = selection.value.categorySlug;
 }, { immediate: true });
 </script>
 
@@ -102,11 +79,10 @@ watch(filteredCategories, (categories) => {
       :active-category-slug="selection.categorySlug"
       :active-group-slug="selection.groupSlug"
       :expanded-category-slug="expandedCategorySlug"
-      :expanded-group-slug="expandedGroupSlug"
       class="min-h-0 rounded-nested-4"
       @category-expanded="setCategoryExpanded"
-      @group-expanded="setGroupExpanded"
-      @select-entry="openEntry"
+      @highlight="showPreview"
+      @follow="emit('navigate')"
     />
 
     <div class="min-h-0 min-w-0 overflow-y-auto overscroll-contain">

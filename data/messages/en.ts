@@ -186,8 +186,6 @@ export const en: Messages = {
     searchPlaceholder: "Search by type or category",
     categories: "Main product categories",
     familiesIn: (category) => `Product families in ${category}`,
-    typesInFamily: (family) => `Types in ${family}`,
-    typesInCategory: (category) => `Types in ${category}`,
     noProducts: "No matching products.",
     breadcrumb: "Catalogue breadcrumb",
     products: "Products",
