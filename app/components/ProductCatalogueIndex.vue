@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { cataloguePath } from "~~/data/locales";
 import type { ProductNavigationCategory } from "~~/types/navigation";
 import { selectableCatalogueEntries } from "~/utils/product-catalogue";
 
@@ -9,21 +8,21 @@ const props = defineProps<{
   activeGroupSlug: string;
   expandedCategorySlug: string;
   expandedGroupSlug?: string;
-  // `families` stops at device families and links to their pages; models are chosen in the
-  // catalogue content.
-  depth?: "families" | "models";
+  activeEntryId?: string;
+  // On `/produkty` names are links to the pages; in the mega-menu they change its preview.
+  linksToPages?: boolean;
 }>();
 
 const searchQuery = defineModel<string>("searchQuery", { default: "" });
 const searchId = useId();
 // Every catalogue address carries the data of the whole catalogue, so its links load it on
 // hover or touch (`prefetch-on`), not for each visible link.
-const { locale, t } = useSiteLocale();
+const { t } = useSiteLocale();
 const emit = defineEmits<{
   categoryExpanded: [categorySlug: string, open: boolean];
   groupExpanded: [categorySlug: string, groupSlug: string, open: boolean];
   selectEntry: [categorySlug: string, groupSlug: string, entryId: string];
-  // A link to a category or family page was used.
+  // A link to a category, family or model was used.
   follow: [];
 }>();
 </script>
@@ -61,19 +60,18 @@ const emit = defineEmits<{
         :key="category.slug"
         class="border-b border-white/15 last:border-b-0"
       >
-        <NuxtLink
-          v-if="props.depth === 'families' && !category.groups.length"
-          :to="cataloguePath(locale, category.slug)"
-          prefetch-on="interaction"
-          class="block w-full px-5 py-4 text-left transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-          :class="props.activeCategorySlug === category.slug ? 'bg-white/15 text-white' : 'text-white hover:bg-white/10'"
-          :aria-current="props.activeCategorySlug === category.slug ? 'page' : undefined"
-          @click="emit('follow')"
-        >
-          <span class="block type-body font-semibold leading-snug">
-            {{ category.label }}
-          </span>
-        </NuxtLink>
+        <ProductCatalogueIndexBranch
+          v-if="props.linksToPages && !category.groups.length"
+          :slug="category.slug"
+          :label="category.label"
+          :entries="category.entries"
+          :models-label="t.catalogue.typesInCategory(category.label)"
+          :is-active="props.activeCategorySlug === category.slug"
+          :active-entry-id="props.activeEntryId"
+          :open="props.expandedCategorySlug === category.slug"
+          @update:open="emit('categoryExpanded', category.slug, $event)"
+          @follow="emit('follow')"
+        />
 
         <UCollapsible
           v-else
@@ -110,18 +108,20 @@ const emit = defineEmits<{
 
           <template #content>
             <div class="border-t border-white/15 bg-black/10 py-1.5">
-              <ul v-if="props.depth === 'families'" :aria-label="t.catalogue.familiesIn(category.label)">
+              <ul v-if="props.linksToPages" :aria-label="t.catalogue.familiesIn(category.label)">
                 <li v-for="group in category.groups" :key="group.slug">
-                  <NuxtLink
-                    :to="cataloguePath(locale, group.slug)"
-                    prefetch-on="interaction"
-                    class="block w-full py-3 pe-4 ps-7 text-left type-small font-medium leading-snug transition-colors duration-200 max-lg:min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
-                    :class="props.activeGroupSlug === group.slug ? 'bg-white/14 text-white' : 'text-white hover:bg-white/8'"
-                    :aria-current="props.activeGroupSlug === group.slug ? 'page' : undefined"
-                    @click="emit('follow')"
-                  >
-                    {{ group.label }}
-                  </NuxtLink>
+                  <ProductCatalogueIndexBranch
+                    is-family
+                    :slug="group.slug"
+                    :label="group.label"
+                    :entries="group.entries"
+                    :models-label="t.catalogue.typesInFamily(group.label)"
+                    :is-active="props.activeGroupSlug === group.slug"
+                    :active-entry-id="props.activeEntryId"
+                    :open="props.expandedGroupSlug === group.slug"
+                    @update:open="emit('groupExpanded', category.slug, group.slug, $event)"
+                    @follow="emit('follow')"
+                  />
                 </li>
               </ul>
 
